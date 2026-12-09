@@ -1,20 +1,24 @@
 {
   "id": "product-sense",
   "title": "Product sense: design and improve",
-  "summary": "How to answer \"design a product for X\" or \"improve product Y\": clarify, pick a user segment, find and rank pains, generate solutions, weigh trade-offs and name a metric, with a worked example.",
-  "minutes": 11,
+  "summary": "How to answer \"design a product for X\" or \"improve product Y\": clarify, pick a user segment, find and rank pains, generate solutions, weigh trade-offs and name a metric, with a worked example and an AI-flavoured variant.",
+  "minutes": 12,
   "level": "beginner",
   "youWillLearn": [
     "The shape of a strong product sense answer, from clarifying questions to a success metric",
     "Why you pick <b>one user segment</b> and <b>one pain</b> instead of solving for everyone",
     "How to generate several solutions and choose between them out loud",
-    "How the same structure handles \"improve product Y\""
+    "How the same structure handles \"improve product Y\"",
+    "What interviewers expect in late-2026 guides, and how to answer an AI prompt with an <b>eval</b>-based success metric"
   ],
   "glossary": {
     "product sense": "The interview round where you design or improve a product, starting from users and their problems.",
     "user segment": "A group of users who share a situation and a need, such as parents of young children or people who live alone.",
     "pain point": "A specific problem or frustration a user has today, in their own words.",
     "guardrail metric": "A number you watch to make sure a change does not quietly hurt something else, such as cost, waste or complaints.",
+    "problem space": "Everything about the users, their situation and their pains, explored before any solution is chosen.",
+    "MVP": "Minimum viable product: the smallest version that delivers the core value from start to finish, so you can learn if it works.",
+    "eval": "A repeatable test of an AI feature: real example inputs, each output checked pass or fail against what good looks like.",
     "CIRCLES": "Lewis Lin's checklist for product design questions: comprehend, identify the customer, report needs, cut through by prioritizing, list solutions, evaluate trade-offs, summarize."
   },
   "metrics": [
@@ -97,7 +101,7 @@
       ],
       "callout": {
         "type": "tip",
-        "text": "For \"improve product Y\", the first question changes: what is Y's goal, and who uses it today? Then pick a segment of its current users and follow the same path."
+        "text": "An interview guide from late 2026 says Google now scores this part as its own competency, \"Problem Space Understanding\". Time spent mapping the <span class=\"term\">problem space</span> before solutions earns points; it is not a delay."
       },
       "changes": [
         "~ Arrow You ↔ Interviewer: questions and answers",
@@ -122,6 +126,10 @@
         "List a few <span class=\"term\" data-term=\"user segment\">user segments</span>: busy parents, students on a budget, young professionals living alone. Pick one and give a reason.",
         "You pick Solo Cooks (young professionals who live alone): they want to cook, often order delivery instead, and few products are built for one person's kitchen."
       ],
+      "callout": {
+        "type": "tip",
+        "text": "For \"improve product Y\", the first question changes: what is Y's goal, and who uses it today? Then pick a segment of its current users and follow the same path."
+      },
       "changes": [
         "+ Solo Cooks: the one user segment you chose",
         "~ Interviewer back to normal; the Q&A is done",
@@ -173,6 +181,10 @@
         "Now Ideas return, aimed at one pain. A: snap your fridge, get three 20-minute recipes. B: a weekly plan with a grocery list for one. C: a recipe chat bot.",
         "Trade-offs out loud: A hits the 7 p.m. moment and is small to test. B needs a planning habit. You choose A, with B later."
       ],
+      "callout": {
+        "type": "tip",
+        "text": "Late-2026 guides say Meta interviewers expect an end-to-end <span class=\"term\">MVP</span> (the smallest version that works start to finish), named competitors, and why this company should build it. Say all three for your pick."
+      },
       "changes": [
         "+ Ideas: three solutions for one pain",
         "~ Pains back to normal",
@@ -201,7 +213,7 @@
       "code": {
         "language": "text",
         "filename": "whiteboard.txt",
-        "code": "Goal: people cook more meals at home (assumed startup)\n\nSegment: solo young professionals (want to cook,\n  default to delivery, few products for one person)\nPains: 1. what to cook with what I have at 7 p.m.  <- pick\n       2. food spoils when shopping for one\n       3. cooking feels slow after work\nIdeas: A. fridge photo -> 3 recipes under 20 min  <- pick\n       B. weekly plan + grocery list for one (later)\n       C. recipe chat bot (unclear edge over A)\nTrade-off: A is small to test; B needs a habit change\nMetric: home-cooked meals / active user / week\nGuardrail: recipes started but abandoned\nFirst test: 20 users, 2 weeks, count meals cooked",
+        "code": "Goal: people cook more meals at home (assumed startup)\n\nSegment: solo young professionals (want to cook,\n  default to delivery, few products for one person)\nPains: 1. what to cook with what I have at 7 p.m.  <- pick\n       2. food spoils when shopping for one\n       3. cooking feels slow after work\nIdeas: A. fridge photo -> 3 recipes under 20 min  <- pick\n       B. weekly plan + grocery list for one (later)\n       C. recipe chat bot (unclear edge over A)\nTrade-off: A is small to test; B needs a habit change\nMVP: photo -> 3 recipes -> cook mode -> \"I cooked it\"\nRivals: delivery apps, recipe sites; edge: uses my fridge\nMetric: home-cooked meals / active user / week\nGuardrail: recipes started but abandoned\nFirst test: 20 users, 2 weeks, count meals cooked",
         "caption": "Every line traces back to the segment and the pain you chose."
       },
       "changes": [
@@ -223,6 +235,36 @@
       }
     },
     {
+      "title": "An AI prompt: success needs an eval",
+      "chapter": "example",
+      "body": [
+        "Some prompts now name AI: \"design an agent that plans dinners for people who live alone.\" Walk the same path: segment, pains, solutions, trade-offs. What changes is how you prove it works.",
+        "Add an <span class=\"term\">eval</span>: real requests, each plan checked pass or fail, with a bar to clear before launch. Usage alone cannot show the plans are good."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "ai-variant.txt",
+        "code": "Prompt: design an agent that plans dinners for one\nOutcome: home-cooked meals / active user / week\nEval set: 100 real requests from test users\nPass/fail checks on every plan:\n  - uses only listed ingredients plus pantry basics\n  - every recipe under 20 minutes\n  - no ingredient the user said they avoid\nBar: 95% of plans pass before a wider launch\nGuardrail: plans started but abandoned",
+        "caption": "The outcome metric stays; the eval says whether the agent's output is good enough."
+      },
+      "callout": {
+        "type": "tip",
+        "text": "Another AI-flavoured prompt: \"usage of our AI assistant is down, why?\" That is an execution case (lesson 3), with answer quality as one more suspect."
+      },
+      "changes": [
+        "~ Ideas: now an AI agent",
+        "~ Metric: adds an eval pass-rate bar"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Same path, but the metric gains a quality bar for the agent's output.",
+        "nodes": [
+          { "id": "ideas", "status": "active", "pill": "agent" },
+          { "id": "metric", "pill": "eval bar" }
+        ]
+      }
+    },
+    {
       "title": "Staying broad to stay safe",
       "chapter": "watch-out",
       "body": [
@@ -235,7 +277,7 @@
       },
       "changes": [
         "~ Solo Cooks and Pains: warning, left unchosen",
-        "~ Metric back to normal"
+        "~ Ideas and Metric: back to the cooking app, normal"
       ],
       "scene": {
         "extends": "previous",
@@ -243,7 +285,8 @@
         "nodes": [
           { "id": "users", "status": "warn" },
           { "id": "pains", "status": "warn" },
-          { "id": "metric", "status": "normal" }
+          { "id": "ideas", "status": "normal", "pill": "pick A" },
+          { "id": "metric", "status": "normal", "pill": null }
         ]
       }
     },
@@ -251,7 +294,7 @@
       "title": "Recap: one user, one pain, one bet",
       "chapter": "recap",
       "body": [
-        "Clarify the goal and state assumptions. Pick one segment and one ranked pain. Generate several solutions, choose one with its trade-offs, and name a metric plus a guardrail.",
+        "Clarify the goal and state assumptions. Pick one segment and one ranked pain. Generate several solutions, choose one with its trade-offs, and name a metric plus a guardrail. For AI products, add an eval bar.",
         "The interviewer is watching how you narrow a fog into a bet, not whether you found the perfect app."
       ],
       "changes": [
@@ -277,11 +320,11 @@
   ],
   "quiz": [
     {
-      "question": "The prompt is \"Design a product for people who travel for work.\" Your first idea is a smart packing app. What do you say first?",
+      "question": "The prompt: \"Design an AI agent that helps small clinics book appointments.\" You have chosen a segment, a pain and an agent. How do you define success?",
       "options": [
-        { "text": "Describe the packing app's main screens so the interviewer sees your idea early.", "why": "You would be building on a guess about who the user is and what hurts. That is the solution-first trap." },
-        { "text": "Ask a couple of clarifying questions about the goal, then propose a few traveler segments to choose from.", "correct": true, "why": "Clarifying and segmenting first means every later idea is anchored to a real user and problem." },
-        { "text": "List every feature a business traveler could want, so you cover all cases.", "why": "Breadth without a choice shows no judgment. Interviewers want to see you narrow down." }
+        { "text": "An outcome metric such as appointments booked without staff help, plus an eval: real requests checked pass or fail, with a bar to clear before launch.", "correct": true, "why": "The outcome says whether it matters; the eval says whether the agent's output is good enough to trust. AI answers need both." },
+        { "text": "Number of conversations with the agent per week.", "why": "Usage can rise while the agent books the wrong slots. It says nothing about whether the output is right." },
+        { "text": "The underlying model's score on a public benchmark.", "why": "A model benchmark tests the model in general, not your product on your users' requests. Product evals use your own real cases." }
       ]
     },
     {
@@ -304,8 +347,8 @@
   "takeaways": [
     "A product sense answer walks one path: <b>clarify</b>, segment, pains, prioritize, solutions, trade-offs, <b>metric</b>.",
     "Pick <b>one user segment</b> and <b>one pain</b>, and say why. Choosing is the skill being tested.",
-    "Generate two or three solutions before choosing one, and say what you gave up.",
-    "End with a success metric and a <b>guardrail metric</b>, then a short summary.",
+    "Generate two or three solutions, choose one, and say what you gave up. Show it as an end-to-end <b>MVP</b> with named competitors and why this company should build it.",
+    "End with a success metric and a <b>guardrail metric</b>. For an AI product, add an <b>eval</b>: pass-or-fail checks on real requests, with a bar to clear.",
     "For \"improve product Y\", start from Y's goal and its current users, then follow the same path."
   ]
 }

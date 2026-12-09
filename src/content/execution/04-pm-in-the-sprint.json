@@ -1,13 +1,14 @@
 {
   "id": "pm-in-the-sprint",
   "title": "The PM in the sprint",
-  "summary": "Payroll export is in its first sprint and you disappear for three days. You learn what the PM brings to each ritual, why fast answers matter more than status updates, and why you are not the team's project manager.",
-  "minutes": 10,
+  "summary": "Payroll export's first sprint: you vanish for three days. What the PM brings to each ritual, why fast answers matter, how not to be the bottleneck when AI speeds delivery, and why you are not the project manager.",
+  "minutes": 11,
   "level": "beginner",
   "youWillLearn": [
     "What a PM brings to <b>refinement</b>, <b>planning</b>, <b>standup</b>, the <b>demo</b> and the <b>retro</b>",
     "How the same job works in <b>Kanban</b>, without sprints",
     "Why being reachable for questions is part of the job",
+    "How not to become the bottleneck when AI speeds up delivery",
     "Why you are not the team's project manager"
   ],
   "glossary": {
@@ -17,7 +18,8 @@
     "sprint goal": "One sentence saying what the sprint should achieve for users, so the team can make trade-offs without asking.",
     "sprint review": "The meeting at the end of a sprint where the team shows what it built and gets feedback; often called the demo.",
     "retro": "Short for retrospective: the team's meeting at the end of a sprint to improve how it works together.",
-    "product owner": "The Scrum role that owns what the team works on and in what order. At many companies the PM plays it."
+    "product owner": "The Scrum role that owns what the team works on and in what order. At many companies the PM plays it, though dedicated product owner jobs are shrinking.",
+    "validated problem": "A customer problem you have checked with real evidence, like interviews or usage data, so the team can start on it with confidence."
   },
   "metrics": [
     { "id": "blocked", "label": "Blocked tickets", "icon": "alert" },
@@ -93,6 +95,10 @@
         "filename": "pm-sprint-week.md",
         "code": "Ritual       How often     What you bring\nRefinement   weekly        stories with the why; answers\nPlanning     sprint start  priority and a sprint goal\nStandup      daily         listen for product questions\nDemo         sprint end    a customer, or their feedback\nRetro        sprint end    yourself, as one team member\nAnytime      -             answers within a few hours",
         "caption": "Your part in each ritual. The last line matters most."
+      },
+      "callout": {
+        "type": "tip",
+        "text": "Names change; the work stays. Marty Cagan wrote in late 2026 that the dedicated product owner role is \"already being phased out\". Teresa Torres expects Scrum may fade too, but planning, aligning, reviewing and measuring do not."
       },
       "changes": [
         "~ You back in focus; Marco dimmed",
@@ -198,6 +204,34 @@
       }
     },
     {
+      "title": "When the team builds faster than you decide",
+      "chapter": "how",
+      "body": [
+        "Lena's engineers use AI coding tools, and slice two lands in four days instead of ten. The Backlog (the list of ideas and requests) holds only one <span class=\"term\">validated problem</span>.",
+        "Marty Cagan's point: when building is cheap, discovery is the bottleneck. Keep a few validated problems ready, answer in hours, and keep talking to cafés every week."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Feed a fast team unchecked ideas and you get what Cagan calls a turbo-charged feature factory: more output, no more outcomes."
+      },
+      "changes": [
+        "− Marco: out of the picture",
+        "+ Backlog: the list of ideas, with one validated problem",
+        "~ Arrow Backlog → You: the next problem, barely ready"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The team's speed now depends on what is ready in the Backlog.",
+        "remove": ["marco"],
+        "nodes": [
+          { "id": "backlog", "x": 1.8, "y": 0.6, "label": "Backlog", "icon": "list", "kind": "data", "status": "warn", "pill": { "text": "1 ready", "tone": "bad" } }
+        ],
+        "edges": [
+          { "from": "backlog", "to": "you", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
       "title": "Demo: show it to the people it is for",
       "chapter": "how",
       "body": [
@@ -207,16 +241,19 @@
       "changes": [
         "+ Rosa: café owner, tries the slice at the demo",
         "+ Arrow Lena ↔ Rosa: the demo and her feedback",
-        "~ Sprint pill: goal set → goal met"
+        "~ Sprint pill: goal set → goal met",
+        "~ Backlog and its arrow dimmed"
       ],
       "scene": {
         "extends": "previous",
         "caption": "The team hears straight from the owner it built for.",
         "nodes": [
           { "id": "sprint", "pill": { "text": "goal met", "tone": "good" } },
+          { "id": "backlog", "status": "dim" },
           { "id": "rosa", "x": 9.4, "y": 7.4, "label": "Rosa", "icon": "user", "kind": "person", "status": "active" }
         ],
         "edges": [
+          { "id": "backlog>you", "status": "dim", "packet": false },
           { "from": "lena", "to": "rosa", "packet": { "kind": "response", "direction": "both", "returns": "data" } }
         ]
       }
@@ -282,10 +319,11 @@
       "chapter": "recap",
       "body": [
         "Three days away left three tickets stuck. In each ritual you bring the why: stories in refinement, a goal in planning, an ear at standup, a customer at the demo, yourself at the retro.",
-        "Between rituals, answer fast. Leave the plan and the how to the team."
+        "Between rituals, answer fast and keep validated problems ready. Leave the plan and the how to the team."
       ],
       "changes": [
         "~ You back to normal; Lena and Omar back in focus",
+        "~ Backlog back in focus: three validated problems ready",
         "~ Arrows: questions in, answers out"
       ],
       "scene": {
@@ -294,9 +332,11 @@
         "nodes": [
           { "id": "you", "status": "normal" },
           { "id": "lena", "status": "normal" },
-          { "id": "omar", "status": "normal" }
+          { "id": "omar", "status": "normal" },
+          { "id": "backlog", "status": "ok", "pill": { "text": "3 ready", "tone": "good" } }
         ],
         "edges": [
+          { "id": "backlog>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
           { "id": "you>omar", "status": "normal", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
           { "id": "you>sprint", "status": "normal", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
           { "id": "sprint>lena", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
@@ -314,11 +354,11 @@
       ]
     },
     {
-      "question": "In sprint planning Lena's team sizes the chain export at eight days. You think it is four. What is your move?",
+      "question": "With AI coding tools, Lena's team finishes the sprint's work in six days and asks what is next. The Backlog holds only ideas nobody has checked with owners. What do you do?",
       "options": [
-        { "text": "Ask what drives the eight days, and whether a smaller slice would meet the sprint goal.", "correct": true, "why": "The team owns the estimate. You own the goal, so you look for a smaller way to meet it." },
-        { "text": "Push for four days; you have built exports before.", "why": "Overriding the people doing the work damages trust, and their estimate likely includes things you cannot see from outside." },
-        { "text": "Accept eight and move on without comment.", "why": "You can ask questions about scope. Silent acceptance misses the chance to find a smaller slice." }
+        { "text": "Bring Lena and an engineer onto owner calls this week, prototype the riskiest idea, and set a weekly discovery rhythm so problems stay ready.", "correct": true, "why": "Discovery is now the bottleneck. Involving the team turns spare capacity into learning, and a steady rhythm keeps validated problems ahead of the build." },
+        { "text": "Hand them the top three unchecked ideas so nobody sits idle.", "why": "Fast building on unchecked ideas is a turbo-charged feature factory: more output, and no more outcomes." },
+        { "text": "Ask them to wait for the next sprint planning.", "why": "It wastes days of capacity and keeps you as the bottleneck. The answer is more discovery, not more waiting." }
       ]
     },
     {
@@ -332,9 +372,9 @@
   ],
   "takeaways": [
     "In each ritual the PM brings the <b>why</b>: stories in refinement, a <b>sprint goal</b> in planning, a customer at the demo.",
-    "Standup is the team's sync, not your status report. Listen for product questions you can answer.",
-    "Being <b>reachable</b> is part of the job: answer in hours, and name a stand-in when you are away.",
+    "Standup is the team's sync, not your status report. Being <b>reachable</b> is part of the job: answer in hours, and name a stand-in when you are away.",
+    "When AI speeds up delivery, do not be the <b>bottleneck</b>: keep validated problems ready and keep talking to customers every week.",
     "In the <b>retro</b> you are one team member. Ask what you did that slowed the team down.",
-    "You are not the team's <b>project manager</b>: the team owns its plan and the how; you own priority, goal and outcome."
+    "You are not the team's <b>project manager</b>, and the dedicated product owner role is fading. Ritual names may change; you still own priority, goal and outcome."
   ]
 }

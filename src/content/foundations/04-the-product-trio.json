@@ -2,12 +2,13 @@
   "id": "the-product-trio",
   "title": "The product trio",
   "summary": "Why the PM, the designer and the engineering lead discover and decide together, who has the final call on what, and why you no longer own the how.",
-  "minutes": 10,
+  "minutes": 11,
   "level": "beginner",
   "youWillLearn": [
     "What it costs to write a full spec alone and hand it over the wall",
     "What a <b>product trio</b> is, and why engineers belong in discovery from day one",
     "Who owns what: the PM the problem and priority, design the experience, engineering the how",
+    "What you pick up when there is no dedicated designer or researcher, and what still needs a specialist",
     "The ex-engineer trap: dictating the technical solution or reviewing the code"
   ],
   "glossary": {
@@ -16,6 +17,7 @@
     "product trio": "The PM, the product designer and the engineering lead, deciding together what to build. Teresa Torres made the term popular.",
     "discovery": "The work of finding out which problems are worth solving and which solutions will work, before building them for real.",
     "spike": "A short, time-boxed technical experiment to answer one question, like whether an idea is buildable or what it would cost.",
+    "researcher": "A user researcher: a specialist who plans and runs studies with customers, such as interviews and usability tests, and turns them into findings.",
     "decision note": "A few lines that record what the team decided, why, who owns which part, and when to revisit it."
   },
   "metrics": [
@@ -234,6 +236,37 @@
       }
     },
     {
+      "title": "No Omar? Roles stretch, they don't merge",
+      "chapter": "how",
+      "body": [
+        "You are lucky to have Omar. Lenny Rachitsky's late-2026 job-market report counted 3.8 open PM roles for every design role. Many trios have no dedicated designer or <span class=\"term\">researcher</span>.",
+        "Sherif Mansour of Atlassian says roles are <b>expanding, not merging</b>. You stretch into interviews and rough design; a specialist still owns the hard parts."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "no-designer-split.md",
+        "code": "If the trio has no designer or researcher\n\nYou pick up                  Bring in a specialist for\nStory-based interviews       Studies you will bet big on\nSynthesis of what you heard  Research with legal or ethics risk\nRough flows and sketches     The design system and visual style\nAI prototypes to test ideas  Accessibility review\nQuick usability tests        Complex flows with many states",
+        "caption": "Left column: good enough to learn from. Right column: borrow a specialist, even for a day."
+      },
+      "changes": [
+        "~ Omar dimmed: picture the trio with no designer",
+        "~ You pill: problem → wider role",
+        "~ Arrows to Omar dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Without a designer, the PM's part of the trio grows; the trio does not shrink to one.",
+        "nodes": [
+          { "id": "you", "pill": "wider role" },
+          { "id": "omar", "status": "dim", "pill": null }
+        ],
+        "edges": [
+          { "id": "you>omar", "status": "dim", "packet": false },
+          { "id": "omar>lena", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
       "title": "The trio's week, on one page",
       "chapter": "example",
       "body": [
@@ -248,7 +281,8 @@
       },
       "changes": [
         "+ Trio Notes: the weekly routine and decision log",
-        "~ Pills cleared: the owners now live in the note"
+        "~ Pills cleared: the owners now live in the note",
+        "~ Omar back in focus"
       ],
       "scene": {
         "extends": "previous",
@@ -344,6 +378,14 @@
       ]
     },
     {
+      "question": "Your next team has no designer and no researcher. Owners keep missing the swap approval button. What do you do?",
+      "options": [
+        { "text": "Wait until the company hires a designer.", "why": "That could take months while owners keep struggling. A quick sketch and test is well within a PM's reach." },
+        { "text": "Sketch two placements, test them with five owners, and ask a designer from another team to review the winner.", "correct": true, "why": "Roles expand: you pick up rough design and quick tests, and borrow a specialist for the part that needs one." },
+        { "text": "Redesign the whole app's look yourself while you are at it.", "why": "A visual language and design system is specialist work. Done alone, it leaves an inconsistent product." }
+      ]
+    },
+    {
       "question": "Lena plans to have the phone app check for new swap requests every minute. You know a push-based approach would be cleaner. What do you do?",
       "options": [
         { "text": "Ask what a one-minute delay means for Rosa and Theo, share what you know, and leave the choice to Lena.", "correct": true, "why": "You bring the user impact and a good question. The how and its tradeoffs are Lena's to own." },
@@ -354,8 +396,8 @@
   ],
   "takeaways": [
     "A spec written alone and handed <b>over the wall</b> hides feasibility problems until they are expensive to fix.",
-    "A <b>product trio</b> (PM, designer, engineering lead) does discovery together, so all three hear customers first-hand.",
-    "Engineers in discovery often spot <b>cheaper solutions</b>, because they know what the system already has.",
+    "A <b>product trio</b> (PM, designer, engineering lead) does discovery together. All three hear customers first-hand, and engineers often spot <b>cheaper solutions</b>.",
+    "With no dedicated designer or researcher, roles <b>expand, not merge</b>: you pick up interviews, sketches and quick tests, and borrow a specialist for the hard parts.",
     "Ownership is split: the PM owns <b>problem and priority</b>, design the <b>experience</b>, engineering <b>the how</b> and feasibility. The PM is not the boss.",
     "As an ex-engineer, ask sharp technical questions, but do not <b>dictate the how</b> or review the code."
   ]

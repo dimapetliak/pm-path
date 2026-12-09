@@ -1,13 +1,14 @@
 {
   "id": "the-pm-interview-loop",
   "title": "The PM interview loop",
-  "summary": "Before you were Shiftly's PM, you had to get the job: what a typical PM interview loop contains, what each round tests, and how companies mix them.",
+  "summary": "Before you were Shiftly's PM, you had to get the job: what a typical PM interview loop contains, what each round tests, how companies mix them, and the AI-era rounds some loops now add.",
   "minutes": 10,
   "level": "beginner",
   "youWillLearn": [
     "The rounds of a typical PM <b>loop</b>: recruiter screen, product sense, execution, strategy, behavioral, and sometimes a take-home or technical round",
     "What each round is really testing",
     "How larger companies, startups and internal moves mix the same rounds differently",
+    "Which newer rounds some AI-era loops add: <b>live prototyping</b>, AI system design and take-homes with AI-use rules",
     "Why a PM loop grades your reasoning, not a correct answer"
   ],
   "glossary": {
@@ -19,7 +20,8 @@
     "execution round": "The interview round about metrics and delivery: diagnosing a drop, defining success, weighing trade-offs.",
     "behavioral interview": "A round about what you did in real past situations, such as a conflict, a failure or a hard decision.",
     "take-home": "A written exercise you do on your own time, such as a one-page plan, and often present afterwards.",
-    "debrief": "The meeting after a loop where the interviewers compare notes and recommend a decision."
+    "debrief": "The meeting after a loop where the interviewers compare notes and recommend a decision.",
+    "live prototyping": "An interview round where you build a small working prototype with an AI tool while the interviewer watches and asks why."
   },
   "metrics": [
     { "id": "rounds", "label": "Rounds mapped", "icon": "list", "unit": "of 6" }
@@ -159,8 +161,8 @@
       "title": "Strategy and behavioral rounds",
       "chapter": "how",
       "body": [
-        "A <b>strategy</b> round asks about markets: \"should we enter Y?\" or \"how big is this market?\". It tests whether you connect product choices to the business. Lesson 4 covers it.",
-        "The <span class=\"term\">behavioral interview</span> asks about your past: \"tell me about a time you disagreed with your manager\". Priya runs it. Lesson 5 covers it."
+        "A <b>strategy</b> round asks about markets: \"should we enter Y?\" or \"how big is this market?\". It tests whether you connect product choices to the business. Lesson 5 covers it.",
+        "The <span class=\"term\">behavioral interview</span> asks about your past: \"tell me about a time you disagreed with your manager\". Priya runs it. Lesson 6 covers it."
       ],
       "changes": [
         "~ Priya back in focus: she runs the behavioral round",
@@ -185,9 +187,13 @@
       "title": "Sometimes a take-home or technical round",
       "chapter": "how",
       "body": [
-        "Some loops add a <span class=\"term\">take-home</span>: a written exercise, like a one-page plan for a feature, that you present later. Others add a technical round: can you discuss a system and its trade-offs with engineers?",
-        "At Shiftly, Lena (an engineering lead) runs that round. It has no coding. For you, it is home ground."
+        "Some loops add a <span class=\"term\">take-home</span>: a written exercise, like a one-page plan, that you present later. Aakash Gupta's late-2026 playbook puts it at 16-31% of hiring processes, more often at growth-stage startups and AI-native companies.",
+        "Others add a technical round. At Shiftly, Lena (an engineering lead) runs it, with no coding. For you, it is home ground."
       ],
+      "callout": {
+        "type": "warn",
+        "text": "Read each take-home's AI rule. Some companies forbid AI tools unless told otherwise, and some graders run answers through AI-text detectors. What scores is judgment a prompt could not produce for anyone else."
+      },
       "changes": [
         "+ Lena: engineering lead, runs the technical round",
         "~ Priya back to normal",
@@ -207,35 +213,36 @@
       }
     },
     {
-      "title": "Same rounds, mixed differently",
+      "title": "Bigger loops now add AI rounds",
       "chapter": "example",
       "body": [
-        "You also land a loop at a larger company. Its mix differs: more rounds, more interviewers, and a <span class=\"term\">debrief</span> where they compare notes. Startups often run fewer rounds and lean on a take-home and a founder chat.",
-        "Internal moves, like yours, also weigh your track record. Your prep sheet maps both loops."
+        "You also land a loop with a larger company's AI team. Interview guides from late 2026 describe newer rounds like these.",
+        "Meta's \"Product Sense with AI\" pairs a 30-minute case with 30 minutes of <span class=\"term\">live prototyping</span>, graded on how you direct and critique the AI. Google's AI orgs add prototyping and AI system design rounds. Lesson 4 covers them."
       ],
       "code": {
         "language": "text",
         "filename": "loop-prep.md",
-        "code": "Two loops, three weeks to prepare\n\nRound            Shiftly (internal)    Larger company\nRecruiter screen yes                   yes\nProduct sense    1, senior PM          2 rounds\nExecution        1, senior PM          1 round\nStrategy         1, senior PM          inside product sense\nBehavioral       1, Priya              2 rounds\nTechnical        1, Lena, no coding    none\nDecision         Priya, after debrief  debrief, then review\n\nEach week: 3 product cases aloud, 2 metric cases,\n1 estimation, rehearse 6 STAR stories.",
+        "code": "Two loops, three weeks to prepare\n\nRound          Shiftly (internal)  Larger co, AI team\nRecruiter      yes                 yes\nProduct sense  1, senior PM        case + live prototype\nExecution      1, senior PM        1 round\nStrategy       1, senior PM        inside product sense\nBehavioral     1, Priya            2 rounds\nTechnical      1, Lena, no coding  AI system design\nArchitecture   none                product architecture\nTake-home      none                maybe: check AI rule\n\nEach week: 3 product cases aloud, 2 metric cases,\n1 estimation, 2 timed AI builds, 6 STAR stories.",
         "caption": "Ask the recruiter for the round list, then practice in proportion to it."
       },
       "changes": [
-        "~ Arrows now carry notes back from each round",
-        "+ Arrow Loop → Priya: the debrief",
-        "~ Priya active: she decides; her round's arrow dimmed"
+        "~ Loop: AI rounds added at the larger company",
+        "~ Interviewer active: runs the AI round",
+        "~ Priya and Lena dimmed"
       ],
       "scene": {
         "extends": "previous",
-        "caption": "Notes from every round flow to the debrief, and Priya decides.",
+        "caption": "The same loop, with newer AI rounds added by the interviewer.",
         "nodes": [
-          { "id": "priya", "status": "active" },
-          { "id": "lena", "status": "normal" }
+          { "id": "loop", "status": "active", "pill": "+ AI rounds" },
+          { "id": "interviewer", "status": "active" },
+          { "id": "priya", "status": "dim" },
+          { "id": "lena", "status": "dim" }
         ],
         "edges": [
-          { "id": "interviewer>loop", "packet": { "kind": "data" } },
-          { "id": "lena>loop", "packet": { "kind": "data" } },
-          { "id": "priya>loop", "packet": false, "status": "dim" },
-          { "from": "loop", "to": "priya", "id": "debrief", "packet": { "kind": "data", "speed": "slow" } }
+          { "id": "interviewer>loop", "packet": { "kind": "request", "direction": "both" } },
+          { "id": "priya>loop", "status": "dim", "packet": false },
+          { "id": "lena>loop", "status": "dim", "packet": false }
         ]
       }
     },
@@ -252,32 +259,30 @@
       },
       "changes": [
         "~ You: reciting a script",
-        "~ Priya, Interviewer and Lena dimmed"
+        "~ Interviewer dimmed; Loop back to normal"
       ],
       "scene": {
         "extends": "previous",
         "caption": "A recited script fits no particular question.",
         "nodes": [
           { "id": "you", "status": "warn" },
-          { "id": "priya", "status": "dim" },
           { "id": "interviewer", "status": "dim" },
-          { "id": "lena", "status": "dim" }
+          { "id": "loop", "status": "normal" }
         ],
         "edges": [
-          { "id": "interviewer>loop", "status": "dim", "packet": false },
-          { "id": "lena>loop", "status": "dim", "packet": false },
-          { "id": "debrief", "status": "dim", "packet": false }
+          { "id": "interviewer>loop", "status": "dim", "packet": false }
         ]
       }
     },
     {
-      "title": "Recap: six lenses, one question",
+      "title": "Recap: many lenses, one question",
       "chapter": "recap",
       "body": [
-        "A PM loop is a recruiter screen plus rounds on product sense, execution, strategy and your past, sometimes with a take-home or technical round. Each tests one side of the same question: will you make good product decisions with others?",
+        "A PM loop is a recruiter screen plus rounds on product sense, execution, strategy and your past, sometimes with a take-home, a technical round or an AI round. Notes from every round meet in a <span class=\"term\">debrief</span>, and Priya decides.",
         "Ask for the round list, practice out loud, and reason in the open."
       ],
       "changes": [
+        "+ Arrow Loop → Priya: the debrief",
         "~ You ready",
         "~ Recruiter, Priya, Interviewer and Lena back in focus"
       ],
@@ -295,7 +300,7 @@
           { "id": "recruiter>you", "packet": { "kind": "request", "speed": "slow" } },
           { "id": "interviewer>loop", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
           { "id": "lena>loop", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
-          { "id": "debrief", "status": "normal", "packet": { "kind": "data", "speed": "slow" } }
+          { "from": "loop", "to": "priya", "id": "debrief", "packet": { "kind": "data", "speed": "slow" } }
         ]
       }
     }
@@ -318,11 +323,11 @@
       ]
     },
     {
-      "question": "Your friend says, \"Every PM loop is the same, so prepare exactly like I did at my company.\" What is true?",
+      "question": "A friend who became a PM a few years ago says, \"Prepare exactly like I did.\" Your recruiter's list includes a product sense round with live prototyping. What is true?",
       "options": [
-        { "text": "Partly: the rounds are common, but companies mix and weight them differently, so check this loop's list.", "correct": true, "why": "The building blocks repeat, but larger companies, startups and internal moves combine them differently." },
-        { "text": "True: every company runs the same six rounds in the same order.", "why": "The rounds are common patterns, not a standard. Some loops skip strategy, add a take-home, or fold rounds together." },
-        { "text": "False: PM loops are so different that preparing is pointless.", "why": "The patterns repeat enough that structured practice pays off; you only need to adjust the mix." }
+        { "text": "The classic rounds still matter, but this loop adds a newer one, so practice a case and a timed build out loud.", "correct": true, "why": "The building blocks repeat, but mixes change. Some AI-era loops add live prototyping, AI system design or take-homes, so prepare for this loop's list." },
+        { "text": "Your friend is right: PM rounds do not change, so the prototyping part will barely count.", "why": "Guides from late 2026 describe these rounds as graded on how you direct and critique the AI. Skipping practice leaves a whole round to chance." },
+        { "text": "Drop case practice and spend the three weeks building side projects with AI tools.", "why": "Building alone does not train the case half, or narrating your choices, and the other rounds still weigh heavily in the decision." }
       ]
     }
   ],
@@ -330,7 +335,7 @@
     "A PM <b>loop</b> usually combines a recruiter screen, product sense, execution, strategy and behavioral rounds, sometimes with a take-home or technical round.",
     "Each round is a lens on one question: will this person make good product decisions with others, without full information?",
     "Companies mix rounds differently. <b>Ask the recruiter</b> for the round list and practice in proportion.",
-    "Interviewers grade your <b>reasoning out loud</b>: assumptions, structure and a committed choice, not a memorized answer.",
-    "Use frameworks as a checklist in your head, not a script you recite."
+    "Some AI-era loops add <b>live prototyping</b>, AI system design or take-homes with AI-use rules. Treat company formats as snapshots and check the current list.",
+    "Interviewers grade your <b>reasoning out loud</b>: assumptions, structure and a committed choice, not a recited framework."
   ]
 }

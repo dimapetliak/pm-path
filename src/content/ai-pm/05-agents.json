@@ -1,0 +1,367 @@
+{
+  "id": "agents",
+  "title": "Agents: when the AI acts, not just drafts",
+  "summary": "A barista calls in sick at 6 a.m. and Rosa spends 50 minutes texting staff. The AI draft rota grows into an agent that fills the gap itself, and you decide what it may do, how it is checked and how it is undone.",
+  "minutes": 12,
+  "level": "intermediate",
+  "youWillLearn": [
+    "What changes when an AI <b>acts</b> through tools instead of writing a draft",
+    "How to set an <b>autonomy level</b> per action, with approvals and undo",
+    "Why agents need <b>narrow permissions</b>, an <b>audit trail</b> and fixed steps instead of one big prompt",
+    "How to evaluate whole <b>traces</b>, and why each new model means rework"
+  ],
+  "glossary": {
+    "agent": "An AI system that is given a goal and tools, and takes actions in a loop until the goal is met.",
+    "tool": "A function an agent is allowed to call, like sending a message or adding a shift.",
+    "autonomy level": "How much an agent may do on its own for one kind of action: suggest, act after approval, act and report, or act alone.",
+    "audit trail": "A permanent record of every step an agent took, what it saw and why, so people can check and reverse it.",
+    "state machine": "A fixed set of steps and the rules for moving between them, run by plain code.",
+    "trace": "The full record of one agent run: every step, tool call, message and reply, in order."
+  },
+  "metrics": [
+    { "id": "fill", "label": "Time to fill", "icon": "clock", "unit": "min" },
+    { "id": "auto", "label": "Autonomy", "icon": "unlock" },
+    { "id": "trace", "label": "Trace evals", "icon": "check", "unit": "%" }
+  ],
+  "steps": [
+    {
+      "title": "AI drafts, Rosa decides",
+      "chapter": "setup",
+      "body": [
+        "The AI draft rota beta runs for 50 cafés. The AI Model (the language model) writes a draft; Rosa (who owns a 14-person café) reviews it and publishes the Rota, the week's shifts.",
+        "Her 14 staff, like Theo, see their shifts on the phone app. The AI only writes; Rosa makes every decision. You, the PM, plan what comes next."
+      ],
+      "metrics": {
+        "fill": "not known",
+        "auto": "drafts",
+        "trace": "none"
+      },
+      "scene": {
+        "caption": "The model drafts, Rosa publishes the Rota, and staff get their shifts.",
+        "nodes": [
+          { "id": "rota", "x": 4.8, "y": 0.6, "label": "Rota", "icon": "calendar", "kind": "data" },
+          { "id": "rosa", "x": 1.0, "y": 4.0, "label": "Rosa", "icon": "user", "kind": "person" },
+          { "id": "model", "x": 4.8, "y": 4.0, "label": "AI Model", "icon": "sparkle", "kind": "ai" },
+          { "id": "staff", "x": 8.6, "y": 4.0, "label": "14 staff", "icon": "users", "kind": "person", "shape": "crowd" },
+          { "id": "you", "x": 1.0, "y": 7.6, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "model", "to": "rosa", "packet": { "kind": "response" } },
+          { "from": "rosa", "to": "rota", "route": "y-first", "packet": { "kind": "response" } },
+          { "from": "rota", "to": "staff", "route": "x-first", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "6:10 on a Saturday: a gap",
+      "chapter": "problem",
+      "body": [
+        "Dani, a barista, calls in sick for the 7 a.m. opening. Rosa texts staff one by one, waits for replies, then edits the Rota by hand. It takes 50 minutes, about three Saturdays a month.",
+        "The draft model cannot help: it plans next week, not this morning. Rosa asks: \"Can the AI do the texting for me?\""
+      ],
+      "changes": [
+        "− AI Model: it plans weeks, not this morning",
+        "~ Rosa error: texting staff at dawn",
+        "~ Time to fill not known → 50 min"
+      ],
+      "metrics": {
+        "fill": { "value": 50, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Rosa texts staff herself, one at a time, before the café opens.",
+        "remove": ["model"],
+        "nodes": [
+          { "id": "rosa", "status": "error" }
+        ],
+        "edges": [
+          { "from": "rosa", "to": "staff", "status": "error", "packet": { "kind": "error", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "An agent acts; a draft only suggests",
+      "chapter": "idea",
+      "body": [
+        "An <span class=\"term\">agent</span> is a model given a goal and <span class=\"term\" data-term=\"tool\">tools</span>: functions it may call, like reading availability, messaging staff or editing the Rota. It loops: decide, act, check, repeat.",
+        "Lena (the engineering lead on your team) sketches a Gap Agent. Now a mistake is not a draft Rosa ignores; it is a text already sent."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "A draft is a note left on Rosa's desk. An agent is an assistant holding her phone and the rota: very helpful, and every slip is real."
+      },
+      "changes": [
+        "+ Gap Agent: a model with tools that acts toward a goal",
+        "~ Rosa back to normal",
+        "~ Arrows: the agent texts staff and edits the Rota"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The Gap Agent sits between Rosa, her staff and the Rota, and acts on all three.",
+        "remove": ["rosa>staff"],
+        "nodes": [
+          { "id": "rosa", "status": "normal" },
+          { "id": "agent", "x": 4.8, "y": 4.0, "label": "Gap Agent", "icon": "robot", "kind": "ai", "status": "active" }
+        ],
+        "edges": [
+          { "from": "rosa", "to": "agent", "arrow": "both", "packet": { "kind": "request", "direction": "both" } },
+          { "from": "agent", "to": "staff", "packet": { "kind": "request", "direction": "both" } },
+          { "from": "agent", "to": "rota", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "Choose what it may do alone",
+      "chapter": "how",
+      "body": [
+        "Set an <span class=\"term\">autonomy level</span> per action: suggest, act after approval, act and report, or act alone. Pick it by what a mistake costs and if it can be undone.",
+        "A text cannot be unsent, so Rosa approves the shortlist in one tap. Adding the shift is easy to reverse, so the agent does it and offers her Undo."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "This is the human in the loop from \"Finding good AI use cases\", set per action instead of per feature. Raise a level only when weeks of traces show the agent has earned it."
+      },
+      "changes": [
+        "~ Autonomy drafts → ask first",
+        "~ Rosa active: one tap approves the shortlist",
+        "~ Gap Agent back to normal"
+      ],
+      "metrics": {
+        "auto": { "value": "ask first", "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Nothing goes to staff until Rosa taps approve.",
+        "nodes": [
+          { "id": "rosa", "status": "active" },
+          { "id": "agent", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "rosa>agent", "label": "approve" }
+        ]
+      }
+    },
+    {
+      "title": "Narrow tools, not the master key",
+      "chapter": "how",
+      "body": [
+        "The agent gets only the tools this job needs: read this café's availability, message this café's staff, add one shift today. It cannot delete shifts, change pay or contact anyone else.",
+        "Each tool checks its own limits in code. A confused model, or a tricky staff reply, still cannot step outside them."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: hand the agent the internal admin API and a service token; it is quicker to build. PM instinct: list the actions the agent may take as product decisions, and make the rest impossible."
+      },
+      "changes": [
+        "~ Rosa dimmed",
+        "~ Arrows to staff and Rota labelled: the agent's only write tools"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Two narrow tools, each with limits checked in code.",
+        "nodes": [
+          { "id": "rosa", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "rosa>agent", "label": null, "status": "dim", "packet": false },
+          { "id": "agent>staff", "label": "message", "status": "ok" },
+          { "id": "agent>rota", "label": "add shift", "status": "ok" }
+        ]
+      }
+    },
+    {
+      "title": "Every action leaves a trail",
+      "chapter": "how",
+      "body": [
+        "Each step goes to the Audit Log: what the agent saw, which tool it called, why, and which model version ran. Rosa reads it as a timeline: \"Asked Theo and Ana 6:12. Theo said yes 6:19. Added Theo 7-3.\"",
+        "When something looks wrong, the <span class=\"term\">audit trail</span> answers \"why did it do that?\" and points Undo at the right change."
+      ],
+      "changes": [
+        "+ Audit Log: a record of every step the agent takes",
+        "~ Rosa back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Every step the agent takes is written down as it happens.",
+        "nodes": [
+          { "id": "rosa", "status": "normal" },
+          { "id": "log", "x": 4.8, "y": 7.6, "label": "Audit Log", "icon": "log", "kind": "data", "shape": "stack", "status": "active" }
+        ],
+        "edges": [
+          { "id": "rosa>agent", "status": "normal", "packet": { "kind": "request", "direction": "both" } },
+          { "from": "agent", "to": "log", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Fixed steps beat one big prompt",
+      "chapter": "how",
+      "body": [
+        "Lena's first version was one long prompt: \"fill the gap, be fair, follow the rules\". In tests it sometimes texted the same person twice, or skipped Rosa's approval.",
+        "Version two is a <span class=\"term\">state machine</span>: fixed steps (find, approve, message, wait, confirm, update) moved along by code. The model only does the fuzzy parts, like ranking who to ask."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Product Talk's case study of Your360, an AI voice agent (Oct 2026), describes the same move: one big prompt replaced by state machines, so each step can be tested on its own."
+      },
+      "changes": [
+        "~ Gap Agent active: six fixed steps, run by code",
+        "~ Audit Log back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Inside the agent, code decides the order of steps; the model fills in judgment.",
+        "nodes": [
+          { "id": "agent", "status": "active", "pill": "6 steps" },
+          { "id": "log", "status": "normal" }
+        ]
+      }
+    },
+    {
+      "title": "Evaluate the whole run, not the end",
+      "chapter": "how",
+      "body": [
+        "One agent run is a <span class=\"term\">trace</span>: every step, tool call and reply. The end can look right while a step went wrong, like a shift added before Rosa approved. So your yes/no checks cover every step.",
+        "Like Your360, you turn failed runs into test personas: \"replies maybe\", \"two people say yes at once\". The state machine passes 94%."
+      ],
+      "changes": [
+        "~ Audit Log and You active: traces feed the eval",
+        "~ Gap Agent back to normal",
+        "~ Trace evals none → 94%"
+      ],
+      "metrics": {
+        "trace": { "value": 94, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Whole traces flow from the Audit Log to you, step by step.",
+        "nodes": [
+          { "id": "agent", "status": "normal" },
+          { "id": "log", "status": "active" },
+          { "id": "you", "status": "active" }
+        ],
+        "edges": [
+          { "from": "log", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "The Gap Agent's one-page spec",
+      "chapter": "example",
+      "body": [
+        "You write the spec on one page. Every line is a product decision: what the agent may do, what needs Rosa, and how you measure it.",
+        "In a 20-café beta, the time to fill a same-day gap drops from 50 minutes to 12. Rosa approves from bed."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "gap-agent-spec.md",
+        "code": "Gap Agent v1: fill a same-day gap           Owner: PM\nGoal: cover one shift today, this café only\nSteps (code): find -> Rosa approves list (1 tap)\n  -> text up to 3 -> first yes wins, others told\n  -> add shift, tell Rosa, Undo for 24 h\nTools: read availability, text café staff,\n  add one shift today. Nothing else.\nNever: delete shifts, touch pay, other cafés\nLog: every step, tool, reason, model version\nEvals: 60 runs from failed sessions, in CI\n  + nightly sample of live traces. Bar: 90%\nRaise autonomy: only after 4 weeks over bar\nKill switch: flag off per café or for all\nNew model: re-run all evals before switching",
+        "caption": "Goal, steps, tools, limits, logs and evals: the whole agent on one screen."
+      },
+      "changes": [
+        "~ Time to fill 50 → 12 min",
+        "~ Audit Log back to normal"
+      ],
+      "metrics": {
+        "fill": { "value": 12, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The spec covers every arrow in the picture.",
+        "nodes": [
+          { "id": "log", "status": "normal" }
+        ]
+      }
+    },
+    {
+      "title": "A new model, a broken agent",
+      "chapter": "watch-out",
+      "body": [
+        "A new model comes out. Lena switches: faster and cheaper, but nightly trace evals drop to 81%. It now adds the shift after the first \"maybe\".",
+        "In Aakash Gupta's newsletter (Nov 2026), Salesforce's head of AI engineering describes agents as a loop (observe, build, test, evaluate, deploy), reworked per model. Budget for evals and logs before the build."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Agents also drift as their context changes: new tools, longer histories, new café rules. Watch live traces, not only the test set."
+      },
+      "changes": [
+        "~ Gap Agent warn: new model, new mistakes",
+        "~ Trace evals 94% → 81%",
+        "~ You back to normal"
+      ],
+      "metrics": {
+        "trace": { "value": 81, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Same code, new model, and the traces show new mistakes.",
+        "nodes": [
+          { "id": "agent", "status": "warn" },
+          { "id": "you", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "log>you", "status": "warn", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: let it act, within limits",
+      "chapter": "recap",
+      "body": [
+        "An agent acts, so its mistakes are real. Set autonomy per action, by cost and undo. Give it narrow tools, log every step, and build it as fixed steps, not one big prompt.",
+        "Evaluate whole traces, build tests from failed runs, and re-run evals for every new model. Here Lena's rework brings traces back to 95%."
+      ],
+      "changes": [
+        "~ Gap Agent back to normal",
+        "~ Trace evals 81% → 95% after rework"
+      ],
+      "metrics": {
+        "trace": { "value": 95, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Rosa approves, the agent acts within its tools, and every step is logged.",
+        "nodes": [
+          { "id": "agent", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "log>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Two weeks into the beta, Rosa asks: \"Can it skip my approval and text staff by itself?\" What do you do?",
+      "options": [
+        { "text": "Yes. She is the customer and she asked for it.", "why": "Her ask is a useful signal, but a text cannot be unsent and two weeks of traces is little evidence. Autonomy is earned with data." },
+        { "text": "Not yet. Keep approval for texts until traces show the shortlist is right nearly every time, then raise the level for willing cafés first.", "correct": true, "why": "Autonomy is set per action and raised when measured quality earns it, starting where the owner wants it." },
+        { "text": "No. An AI should never act without a person approving.", "why": "Too rigid. The agent already adds shifts on its own with Undo. Low-cost, reversible actions can run alone once the data supports it." }
+      ]
+    },
+    {
+      "question": "Lena wants to give the agent Shiftly's internal admin API \"so it can handle anything that comes up\". What do you decide?",
+      "options": [
+        { "text": "Fine, if the prompt tells it to only fill gaps.", "why": "A prompt is a request, not a guarantee. A confused model or a tricky staff reply could still trigger any admin action." },
+        { "text": "Fine, as long as every action is logged.", "why": "A log tells you what went wrong after it happened. It does not stop the agent from deleting shifts or touching pay." },
+        { "text": "Give it only the three tools the job needs, each checking its limits in code.", "correct": true, "why": "Narrow tools make the worst case small. What the agent may do is a product decision, enforced where the model cannot bend it." }
+      ]
+    },
+    {
+      "question": "A test run ends with Theo correctly on the Rota, but the trace eval marks it as failed. What most likely happened?",
+      "options": [
+        { "text": "A step along the way broke a check, like adding the shift before Rosa approved.", "correct": true, "why": "Agents are judged on the whole trace. A right end state reached the wrong way will go wrong for real users soon." },
+        { "text": "The eval is wrong, because the end result was right.", "why": "A correct end state does not prove correct behavior. Texting staff twice or skipping approval still hurts people." },
+        { "text": "The model was unlucky on that run, so you can ignore it.", "why": "One failed trace is a lead, not noise. Read it, find its failure type, and add it to the test set." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "An <b>agent</b> acts through tools, so its mistakes are sent messages and changed data, not drafts someone ignores.",
+    "Set the <b>autonomy level</b> per action, by what a mistake costs and whether it can be undone. Raise it only when traces earn it.",
+    "Give agents <b>narrow tools</b> with limits checked in code, and record every step in an <b>audit trail</b>.",
+    "Build agents as fixed steps, a <b>state machine</b>, with the model doing only the fuzzy parts. Evaluate whole <b>traces</b>, with test cases from failed runs.",
+    "Expect to <b>rework</b> an agent with each new model: re-run every eval before switching, and budget for evals and logs before the build."
+  ]
+}

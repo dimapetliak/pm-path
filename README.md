@@ -1,6 +1,6 @@
 # PM Path
 
-An interactive, plain-language course for software engineers moving into product management. Nine modules are planned: foundations, discovery, strategy, prioritization, execution, metrics, stakeholders, AI product management, and getting the PM job. Module 1 (Foundations) is built first; the other modules are written next.
+An interactive, plain-language course for software engineers moving into product management. Nine modules (58 lessons): foundations, discovery, strategy, prioritization, execution, metrics, stakeholders, AI product management, and getting the PM job.
 
 The course starts with **Meet Shiftly** (`#/l/foundations/meet-shiftly`), which introduces the running example: Shiftly, a shift-scheduling app for small cafés, where you are the new PM who used to be a backend engineer. Each lesson is a short whiteboard story: an animated isometric diagram, metric tiles, a side panel with the step's text and a "What changed" list, then a quiz and a recap. Progress is saved in the browser (`localStorage`). No accounts, no server.
 

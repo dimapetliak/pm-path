@@ -1,13 +1,14 @@
 {
   "id": "making-the-switch",
   "title": "Making the switch",
-  "summary": "The paths from engineer to PM, how to build real PM evidence while still in your engineering job, and a portfolio plus a 90-day plan that gets you to the interview.",
-  "minutes": 11,
+  "summary": "The paths from engineer to PM in the late-2026 market, how to build real PM evidence while still in your engineering job, and a portfolio plus a 90-day plan that gets you to the interview.",
+  "minutes": 12,
   "level": "beginner",
   "youWillLearn": [
-    "Four common paths in: <b>internal transfer</b>, APM programs, technical PM roles and startups",
+    "What the late-2026 PM job market looks like, and why an <b>internal transfer</b> and referrals matter more in it",
+    "The doors in: internal transfer, AI PM, deployment roles, technical PM, APM programs and startups",
     "How to build PM evidence while still an engineer: own a feature end to end, talk to customers, write specs",
-    "What goes into a small PM <b>portfolio</b>",
+    "What goes into a small PM <b>portfolio</b>, including AI evidence",
     "How to lay out a 90-day plan for the switch"
   ],
   "glossary": {
@@ -15,6 +16,10 @@
     "APM program": "An associate product manager program: an entry-level PM track at some larger companies, often aimed at early-career candidates.",
     "technical PM": "A PM role where the product or its users are technical, such as an API, a platform or developer tools.",
     "portfolio": "A few short write-ups of product work you did, each showing the problem, your evidence, your decision and the result.",
+    "AI PM": "A PM whose product's core value comes from AI models, so quality is judged with evals rather than pass-or-fail code tests alone.",
+    "forward deployed engineer": "An engineer who works directly with a customer's team to make the product work for them, and feeds what they learn back into the product.",
+    "product engineer": "An engineer who also makes product decisions for what they build, common at companies that hire few PMs.",
+    "product owner": "The Scrum role that manages the team's backlog: what gets worked on, and in what order.",
     "spec": "A short document that explains the problem, who has it, what we will build, and how we will know it worked."
   },
   "metrics": [
@@ -71,9 +76,15 @@
       "title": "The shortest door: an internal transfer",
       "chapter": "idea",
       "body": [
-        "For most engineers the shortest path is an <span class=\"term\">internal transfer</span>. Your company already trusts you, you know the product and the code, and the loop is often lighter.",
-        "The price: people must see you do PM work before a role opens. So the plan is to build evidence where Priya and Lena can see it."
+        "For most engineers the shortest path is an <span class=\"term\">internal transfer</span>. Your company already trusts you, you know the product, and the loop is often lighter.",
+        "Late-2026 reports make it more valuable: openings are high, but outside hiring is tight and junior slots few. The price: people must see you do PM work before a role opens."
       ],
+      "code": {
+        "language": "text",
+        "filename": "market-2026.txt",
+        "code": "PM job market, late 2026 (as reported)\n\nLenny Rachitsky, Nov 2026 (via a secondary summary):\n  7,303 open PM roles, near a four-year high\n  US PM hires, past 12 months: ~32,600, 4% below Jan 2024\nAakash Gupta, with Live Data and Levels.fyi, Oct 2026:\n  outside PM hires down 45% since 2022, flat 2023-2025\n  most junior level: 17% -> 11% of pay reports\n  AI PM: ~46% of open postings, ~7 of every 100 hires\n  banks and payment networks among the top PM hirers\nAakash Gupta, 100 recent PM hires, Dec 2026:\n  49 came through a referral, 11 through a cold application\n\nReading: many openings, few outside hires, a narrow entry",
+        "caption": "Postings are not hires: most entry happens through people who already know you."
+      },
       "callout": {
         "type": "tip",
         "text": "Tell your manager early that you want to move. A good lead will help you find PM work; a surprise transfer request damages trust you will need."
@@ -95,14 +106,18 @@
       }
     },
     {
-      "title": "Three other doors in",
+      "title": "Other doors, old and new",
       "chapter": "how",
       "body": [
-        "Other Paths exist. An <span class=\"term\">APM program</span> is an entry-level PM track at some larger companies, often aimed at early-career people. A <span class=\"term\">technical PM</span> role (APIs, platforms, developer tools) values your background directly.",
-        "At a startup, engineers often do PM work already; the title can follow the work. Each door still asks for evidence."
+        "Other Paths exist. A <span class=\"term\">technical PM</span> role (APIs, platforms, developer tools) values your background. An <span class=\"term\">APM program</span> is an entry-level track at larger companies. Startups hire <span class=\"term\" data-term=\"product engineer\">product engineers</span> who do PM work.",
+        "Newer doors: <span class=\"term\">AI PM</span> roles, and deployment roles such as a <span class=\"term\">forward deployed engineer</span> or PM. Each asks for evidence."
       ],
+      "callout": {
+        "type": "tip",
+        "text": "Aakash Gupta's Oct 2026 report found AI PM outside hires above exits every year from 2022 to 2025, and lists titles like \"agent PM\" and \"forward deployed PM\". Lenny's Podcast (Dec 2026) put FDE postings up about 400% in a year."
+      },
       "changes": [
-        "+ Other Paths: APM programs, technical PM, startups"
+        "+ Other Paths: technical PM, APM, startups, AI PM, deployment"
       ],
       "scene": {
         "extends": "previous",
@@ -178,7 +193,7 @@
       ],
       "callout": {
         "type": "tip",
-        "text": "No shipped results yet? A written teardown of a product you use (who it serves, what you would change, how you would measure it) is a fair first entry."
+        "text": "Aakash Gupta's 2026 job book advises showing AI product experience before you hold an AI PM title. Two entries do that: an AI prototype tested with five users, and error analysis on real outputs of an AI feature, with pass/fail checks."
       },
       "changes": [
         "+ Portfolio: your write-ups of real product work",
@@ -210,7 +225,7 @@
       "code": {
         "language": "text",
         "filename": "switch-plan.md",
-        "code": "90 days to a PM case (agreed with Lena, shared with Priya)\n\nDays 1-30   Learn\n  - Tell Lena; ask Priya to mentor me monthly\n  - Join 3 customer calls; read 50 Support tickets\n  - Shadow one discovery cycle with the PM team\nDays 31-60  Do\n  - Own autosave end to end: spec, scope, launch\n  - Define its success metric before we build\nDays 61-90  Show\n  - Report autosave results to the product team\n  - Write 2 portfolio pages; rehearse 6 STAR stories\n  - Ask Priya: what is still missing for a PM role?\n\nKeep: my engineering work on track the whole time",
+        "code": "90 days to a PM case (agreed with Lena, shared with Priya)\n\nDays 1-30   Learn\n  - Tell Lena; ask Priya to mentor me monthly\n  - Join 3 customer calls; read 50 Support tickets\n  - Shadow one discovery cycle with the PM team\nDays 31-60  Do\n  - Own autosave end to end: spec, scope, launch\n  - Define its success metric before we build\n  - Prototype one open question with AI; test with 5 owners\nDays 61-90  Show\n  - Report autosave results to the product team\n  - Write 2 portfolio pages; rehearse 6 STAR stories\n  - Ask Priya: what is still missing for a PM role?\n\nKeep: my engineering work on track the whole time",
         "caption": "Learn, do, show: each month ends with visible evidence."
       },
       "changes": [
@@ -236,8 +251,8 @@
       "title": "Do not drop your day job",
       "chapter": "watch-out",
       "body": [
-        "The trap: chasing PM work so hard that your engineering slips. Missed reviews and late tickets are what Lena remembers, and an internal move runs on her trust.",
-        "A second trap: taking any job titled PM. Some are pure project tracking, with no say in the why or the what. Ask what decisions the role owns."
+        "The trap: chasing PM work so hard that your engineering slips. Missed reviews are what Lena remembers, and an internal move runs on her trust.",
+        "Second trap: taking any job titled PM. Some are project tracking. Dedicated <span class=\"term\">product owner</span> roles (backlog managers) are \"already being phased out\", Marty Cagan wrote in Nov 2026. Ask what decisions the role owns."
       ],
       "callout": {
         "type": "warn",
@@ -263,7 +278,7 @@
       "title": "Recap: evidence opens the door",
       "chapter": "recap",
       "body": [
-        "Pick a path, then build evidence where people can see it: own a feature end to end, talk to customers, write specs, and collect it in a portfolio. Keep your engineering work solid.",
+        "Pick a door, usually the internal one in a tight market, then build evidence where people can see it: own a feature, talk to customers, write specs, test an AI prototype, and collect it in a portfolio.",
         "Six months later Priya opens the role, and your loop goes well. Your first week as Shiftly's PM starts in Foundations."
       ],
       "changes": [
@@ -302,19 +317,27 @@
       ]
     },
     {
-      "question": "An external company offers you a \"PM\" title. In the interview you learn the role mostly tracks other teams' deadlines. What do you ask?",
+      "question": "An external company offers you a \"Product Owner\" title. In the interview you learn the role mostly grooms a backlog and tracks other teams' deadlines. What do you ask?",
       "options": [
-        { "text": "Which decisions about the why and the what this role owns, and who decides them today.", "correct": true, "why": "It tells you whether the title comes with product ownership or is project tracking under another name." },
+        { "text": "Which decisions about the why and the what this role owns, and who decides them today.", "correct": true, "why": "It tells you whether the title comes with product ownership or is backlog and project tracking, a kind of role Marty Cagan says is being phased out." },
         { "text": "Nothing; any PM title is a step forward.", "why": "A title without product decisions gives you little real PM experience to build on." },
         { "text": "Whether you can keep coding part-time.", "why": "A fair question, but it does not tell you if the role teaches you to be a PM." }
+      ]
+    },
+    {
+      "question": "An engineer friend plans to send 100 cold applications for AI PM roles, since AI PM is almost half of open postings. What do you tell them?",
+      "options": [
+        { "text": "Good plan: half the postings means about half the hires.", "why": "Late-2026 data put AI PM at about 46% of postings but about 7 of every 100 PM hires. Postings are not hires." },
+        { "text": "Avoid AI PM: the market is too tight to bother.", "why": "AI PM outside hires grew faster than exits from 2022 to 2025. The door is real; it asks for evidence." },
+        { "text": "Build AI product evidence and referral paths first, and look hard at an internal move.", "correct": true, "why": "In one late-2026 survey, 49 of 100 recent hires came through referrals and 11 through cold applications. Evidence plus people who know you beats volume." }
       ]
     }
   ],
   "takeaways": [
-    "For most engineers the shortest path is an <b>internal transfer</b>; APM programs, technical PM roles and startups are other doors.",
+    "For most engineers the shortest path is an <b>internal transfer</b>, more so in a market with many openings but few outside hires. AI PM, deployment roles, technical PM, APM programs and startups are other doors.",
     "Every door asks for <b>evidence</b>: own a feature end to end, talk to customers, write specs.",
-    "Keep a small <b>portfolio</b>: problem, evidence, decision, result and what you would change.",
-    "Write a 90-day switch plan of <b>learn, do, show</b>, and share it with your lead and the hiring manager.",
-    "Keep your engineering work solid; your reputation is what an internal move runs on."
+    "Keep a small <b>portfolio</b>: problem, evidence, decision, result and what you would change. Add a tested AI prototype and error analysis on a real AI feature if you can.",
+    "Postings are not hires: build <b>referral</b> paths, and avoid roles that only manage a backlog.",
+    "Write a 90-day switch plan of <b>learn, do, show</b>, and share it with your lead and the hiring manager. Keep your engineering work solid throughout."
   ]
 }

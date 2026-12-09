@@ -1,14 +1,15 @@
 {
   "id": "writing-a-prd",
   "title": "Writing a lean PRD",
-  "summary": "Payroll export gets the green light. You write the one-page PRD that gives Lena, Omar and Marco the same picture of the problem, and leave the how to them.",
-  "minutes": 10,
+  "summary": "Payroll export gets the green light. You write the one-page PRD that gives Lena, Omar and Marco the same picture of the problem, let AI draft without letting it think for you, and leave the how to the team.",
+  "minutes": 11,
   "level": "beginner",
   "youWillLearn": [
     "What a <b>PRD</b> is for: one shared picture of the problem, not a full design",
     "The parts of a lean one-pager: problem, users, goals and <b>non-goals</b>, success metrics, scope, open questions",
     "What to leave to design and engineering",
-    "Amazon's <b>working backwards</b> press release as an alternative"
+    "How to use an AI draft while you own the problem, the non-goals and the evidence",
+    "Why the spec for an AI feature is a PRD plus a <b>prototype</b> plus an <b>eval</b>"
   ],
   "glossary": {
     "PRD": "Product requirements document: a short write-up of the problem, who has it, what success looks like and what is in scope.",
@@ -16,6 +17,7 @@
     "non-goal": "Something you state on purpose that this project will not do, so nobody plans for it or promises it.",
     "success metric": "The number that tells you, after launch, whether the feature solved the problem.",
     "open question": "Something the team does not know yet, written down with an owner and a date to answer it.",
+    "eval": "A repeatable set of checks run on an AI feature's real outputs to tell whether they are good enough, like a test suite for fuzzy output.",
     "working backwards": "Amazon's habit of writing the launch press release and FAQ before building, to test whether the idea is worth it."
   },
   "metrics": [
@@ -114,6 +116,10 @@
         "The first section is the <b>problem</b>, in the customer's words. Owners retype staff hours from Shiftly into their payroll software. Rosa says it costs her an hour every two weeks, and typos mean wrong pay.",
         "Then the <b>users</b>: single-café owners, and chain head offices like Bean & Co. The evidence comes from the Cafés, not your guess."
       ],
+      "callout": {
+        "type": "tip",
+        "text": "Stuck on the problem? Try Amazon's <span class=\"term\">working backwards</span> habit, described by Colin Bryar and Bill Carr: write the launch press release first. If a café owner would not care about it, the idea is not ready."
+      },
       "changes": [
         "+ Cafés: all 1,200 paying customers, the source of the problem",
         "+ Arrow Cafés → You: interviews and tickets",
@@ -189,6 +195,34 @@
       }
     },
     {
+      "title": "AI writes the draft; you own the thinking",
+      "chapter": "how",
+      "body": [
+        "An AI assistant can turn your notes and support tickets into a PRD draft in minutes. Atlassian's PMs, for one, use agents to draft and review PRDs.",
+        "Treat it as a start. You own <b>the problem, the non-goals and the evidence</b>: no model knows Rosa loses an hour every pay period, or why live links wait."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Teresa Torres calls even an AI-written PRD a fine starting point, if you surface and test its assumptions. Reviewers spot generic AI text fast: replace any line anyone could get from the same prompt with something only you know."
+      },
+      "changes": [
+        "~ PRD pill: 4 open → AI draft",
+        "~ You and Cafés active: the evidence only you hold"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The draft comes fast; the evidence still comes from the cafés, through you.",
+        "nodes": [
+          { "id": "prd", "pill": { "text": "AI draft", "tone": "warn" } },
+          { "id": "you", "status": "active" },
+          { "id": "cafes", "status": "active" }
+        ],
+        "edges": [
+          { "id": "cafes>you", "status": "normal", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
       "title": "The payroll export one-pager",
       "chapter": "example",
       "body": [
@@ -203,6 +237,8 @@
       },
       "changes": [
         "~ Lena and Omar back in focus: they review the PRD",
+        "~ PRD pill: AI draft → draft 2, your edit",
+        "~ You back to normal; Cafés dimmed",
         "~ Ideas of done 3 → 1"
       ],
       "metrics": {
@@ -213,38 +249,56 @@
         "caption": "Lena and Omar read the same page and push back where it matters.",
         "nodes": [
           { "id": "lena", "status": "ok" },
-          { "id": "omar", "status": "ok" }
+          { "id": "omar", "status": "ok" },
+          { "id": "prd", "pill": "draft 2" },
+          { "id": "you", "status": "normal" },
+          { "id": "cafes", "status": "dim" }
         ],
         "edges": [
+          { "id": "cafes>you", "status": "dim", "packet": false },
           { "id": "prd>lena", "status": "normal", "packet": { "kind": "request", "direction": "both" } },
           { "id": "prd>omar", "status": "normal", "packet": { "kind": "request", "direction": "both" } }
         ]
       }
     },
     {
-      "title": "Another way: write the press release first",
+      "title": "AI features: PRD, prototype and eval",
       "chapter": "how",
       "body": [
-        "Amazon often starts the other way round. Its <span class=\"term\">working backwards</span> method, described by Colin Bryar and Bill Carr, asks you to write the launch press release and an FAQ before anyone builds.",
-        "If you cannot write a release a café owner would care about, the idea is not ready. It is a strong test of value before a PRD."
+        "Next you spec the AI draft rota beta. A page cannot say what a good rota looks like; owners know one when they see it.",
+        "So the spec has three parts: the PRD for the why, a working <b>Prototype</b> that shows the behavior, and an <span class=\"term\">eval</span>: pass/fail checks on real outputs. The AI module covers evals in depth."
       ],
+      "callout": {
+        "type": "tip",
+        "text": "Aakash Gupta wrote in 2026: \"People are saying evals are the new PRD. I don't think so.\" The eval defines good output; the PRD still says why, for whom, and what you will not do."
+      },
       "code": {
         "language": "text",
-        "filename": "press-release-draft.md",
-        "code": "Shiftly ends payroll retyping for cafés\n\nOwners now send a whole pay period of hours to their\npayroll software in one download. Rosa, who owns a\n14-person café: \"Payday used to cost me an evening.\nNow it is a click, and nobody's hours are wrong.\"",
-        "caption": "Written from the customer's side. No technology in it."
+        "filename": "spec-ai-draft-rota.md",
+        "code": "SPEC: AI draft rota beta\n\nPRD        Problem: the rota takes owners ~3 hours a week\n           Non-goal: auto-publish. Owners approve each draft.\nPrototype  Drafts from 5 cafés' real past weeks,\n           tried live with their owners\nEval       Yes/no checks on 60 past weeks:\n           every shift covered? availability respected?\n           keyholder on each close? 11 h rest kept?",
+        "caption": "Three linked parts. Each answers a question the other two cannot."
       },
       "changes": [
-        "~ Lena and Omar back to normal",
-        "~ PRD active: tested against a press release"
+        "− Marco and Cafés: set aside for the AI beta",
+        "+ Prototype: a working draft rota owners can try",
+        "+ Eval: yes/no checks on real outputs",
+        "~ Lena and Omar dimmed"
       ],
       "scene": {
         "extends": "previous",
-        "caption": "The same page, checked from the customer's side.",
+        "caption": "For an AI feature, the page is one of three parts of the spec.",
+        "remove": ["marco", "cafes"],
         "nodes": [
-          { "id": "lena", "status": "normal" },
-          { "id": "omar", "status": "normal" },
-          { "id": "prd", "status": "active" }
+          { "id": "lena", "status": "dim" },
+          { "id": "omar", "status": "dim" },
+          { "id": "proto", "x": 5.6, "y": 0.6, "label": "Prototype", "icon": "flask", "kind": "client", "status": "active" },
+          { "id": "eval", "x": 5.6, "y": 7.4, "label": "Eval", "icon": "check", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "id": "prd>lena", "status": "dim", "packet": false },
+          { "id": "prd>omar", "status": "dim", "packet": false },
+          { "from": "prd", "to": "proto", "packet": { "kind": "response", "speed": "slow" } },
+          { "from": "prd", "to": "eval", "packet": { "kind": "response", "speed": "slow" } }
         ]
       }
     },
@@ -260,12 +314,14 @@
         "text": "A PRD that decides the how also hides your guesses as facts. When a guess is wrong, nobody questions it, because it looks like a requirement."
       },
       "changes": [
+        "− Prototype and Eval: back to the payroll PRD",
         "~ PRD warn: full of database and screen details",
-        "~ Lena and Omar dimmed: nothing left to decide"
+        "~ Lena and Omar stay dimmed: nothing left to decide"
       ],
       "scene": {
         "extends": "previous",
         "caption": "A PRD that decides everything leaves the team nothing to own.",
+        "remove": ["proto", "eval"],
         "nodes": [
           { "id": "prd", "status": "warn" },
           { "id": "lena", "status": "dim" },
@@ -278,11 +334,11 @@
       "chapter": "recap",
       "body": [
         "A vague ticket let three people build three features in their heads. A lean PRD fixed that: the problem and users, goals and non-goals, one success metric, scope, and open questions with owners.",
-        "It leaves the screens and the build to the team. Amazon's press release is a good first test of whether the idea matters."
+        "AI can draft it; the problem, non-goals and evidence stay yours. For an AI feature, add a prototype and an eval."
       ],
       "changes": [
         "~ PRD back to normal; Lena and Omar back in focus",
-        "~ Marco and Cafés back in focus"
+        "+ Marco and Cafés: back in the picture"
       ],
       "scene": {
         "extends": "previous",
@@ -291,12 +347,12 @@
           { "id": "prd", "status": "normal" },
           { "id": "lena", "status": "normal" },
           { "id": "omar", "status": "normal" },
-          { "id": "marco", "status": "normal" },
-          { "id": "cafes", "status": "normal" }
+          { "id": "marco", "x": 5.6, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external" },
+          { "id": "cafes", "x": 1.8, "y": 7.4, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd" }
         ],
         "edges": [
-          { "id": "cafes>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
-          { "id": "prd>marco", "status": "normal", "packet": { "kind": "response", "speed": "slow" } },
+          { "from": "cafes", "to": "you", "packet": { "kind": "data", "speed": "slow" } },
+          { "from": "prd", "to": "marco", "packet": { "kind": "response", "speed": "slow" } },
           { "id": "prd>lena", "packet": { "kind": "response", "speed": "slow" } },
           { "id": "prd>omar", "packet": { "kind": "response", "speed": "slow" } }
         ]
@@ -321,19 +377,19 @@
       ]
     },
     {
-      "question": "Omar has not started yet. You already know where the Export button should go and what the file columns should be. What do you put in the PRD?",
+      "question": "You ask an AI assistant to draft the PRD for the AI draft rota beta. It looks complete and polished. What do you do before sharing it?",
       "options": [
-        { "text": "Exact button position and column order, so nobody wastes time.", "why": "That turns Omar and Lena into typists and hides your guesses as requirements. They own the experience and the build." },
-        { "text": "Nothing; you keep your ideas to yourself.", "why": "Your ideas can help. Hiding them is as unhelpful as imposing them." },
-        { "text": "The need (owners must find it where they approve hours) and your idea as a question for Omar.", "correct": true, "why": "You give the constraint that matters and offer your idea without deciding the design for the person who owns it." }
+        { "text": "Rewrite the problem, non-goals and evidence from what owners told you, cut generic lines, and link a prototype and an eval plan.", "correct": true, "why": "The draft is a start. Your evidence and judgment are what make it worth reading, and an AI feature needs a prototype and an eval to define good." },
+        { "text": "Share it as it is. It covers every section of the template.", "why": "Every section filled is not the same as the right problem. Generic text also tells reviewers you have not done the thinking." },
+        { "text": "Delete it and write the PRD from scratch, so no AI text is in it.", "why": "A draft is a fine starting point. What matters is that you check its assumptions and add what only you know." }
       ]
     }
   ],
   "takeaways": [
     "A <b>PRD</b> exists so the whole team pictures the same problem and the same idea of done.",
-    "Keep it to a <b>one-pager</b>: problem, users, goals and non-goals, one success metric, scope, open questions with owners.",
-    "<b>Non-goals</b> prevent the most arguments: write down what someone could reasonably assume is included but is not.",
+    "Keep it to a <b>one-pager</b>: problem, users, goals and <b>non-goals</b>, one success metric, scope, open questions with owners. Non-goals prevent the most arguments.",
     "Leave screens to the designer and the build to engineering. Offer your ideas as questions, not requirements.",
-    "Amazon's <b>working backwards</b> press release tests whether an idea matters to customers before anyone writes a PRD."
+    "Let AI draft, but <b>you own</b> the problem, the non-goals and the evidence. Replace any line anyone could get from the same prompt.",
+    "For an AI feature, the spec is a <b>PRD plus a prototype plus an eval</b>. The eval defines good output; it does not replace the why."
   ]
 }

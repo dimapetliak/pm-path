@@ -27,3 +27,12 @@ Rules:
 - Do not re-teach Foundations ideas (four risks, problem vs solution, outcomes vs output, trio, one-way/two-way doors, first 90 days); link to them in one line when useful.
 - Done = all your lessons exist and `npm run validate -- <your-module>` shows 0 errors and 0 warnings for your folder.
 - Reply with: the file list with step-title summaries (one line per lesson), the validator result, new story facts you introduced, and anything you were unsure about. Keep it short.
+
+## Update round (Dec 2026 research)
+
+You are updating existing lessons and adding new ones based on `/Users/dmitrypetliak/Documents/Jarvis Agents/product-management-path-team/lead-6/research/pm-2026-research.md`. Read its findings and the gap-list items assigned to you, and follow the sources it cites.
+- Edit existing lessons in place (keep their `id`; you may rename the NN prefix to make room for a new lesson; ids, not file numbers, are what URLs and saved progress use).
+- Real-world facts and numbers are allowed ONLY if they are in the research report with a source; attribute them in plain words ("Marty Cagan wrote in 2026…", "as of late 2026, one hiring-data analysis found…"). Skip anything the report marks [THIN] or [UNCERTAIN]. Never give legal advice: frame law as "check with legal".
+- Keep each updated lesson within the limits (8-10 steps, at most 14; body word limits). Replace weaker steps rather than only appending. Update quiz and takeaways when the teaching changes.
+- Keep story continuity with the rest of the course (read neighbouring lessons you touch).
+- Done = assigned items applied, `npm run validate -- <module>` 0 errors 0 warnings for every module you touched. Reply with a short per-item list of what changed.

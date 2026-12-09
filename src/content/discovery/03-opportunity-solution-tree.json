@@ -8,7 +8,8 @@
     "The four layers of Teresa Torres' <b>opportunity solution tree</b>: outcome, opportunities, solutions, assumption tests",
     "Why opportunities come from interviews, phrased in the customer's words",
     "How to pick a <b>target opportunity</b> and compare several solutions for it",
-    "What <b>continuous discovery</b> looks like as a weekly habit"
+    "What <b>continuous discovery</b> looks like as a weekly habit",
+    "What to do when a leader hands you a solution: <b>solution-first discovery</b>"
   ],
   "glossary": {
     "opportunity solution tree": "Teresa Torres' diagram linking one outcome to customer needs (opportunities), each need to several solutions, and each solution to small tests.",
@@ -16,7 +17,8 @@
     "opportunity": "A customer need, pain or desire heard in research and written in the customer's words, with no feature in it.",
     "target opportunity": "The one opportunity the team chooses to work on now, after comparing it with the others.",
     "assumption test": "A small, fast experiment that checks one belief a solution depends on.",
-    "continuous discovery": "Teresa Torres' habit: the team that builds the product talks to customers at least weekly, in small steps, toward an outcome."
+    "continuous discovery": "Teresa Torres' habit: the team that builds the product talks to customers at least weekly, in small steps, toward an outcome.",
+    "solution-first discovery": "Teresa Torres' name for doing discovery on a solution you were handed: place it on the tree, list what must be true, and test the riskiest belief."
   },
   "metrics": [
     {
@@ -514,43 +516,48 @@
       }
     },
     {
-      "title": "Solutions dressed as opportunities",
+      "title": "Handed a solution? Still do discovery",
       "chapter": "watch-out",
       "body": [
-        "Marco (the sales lead) adds a need: \"Owners need AI scheduling.\" That is a solution in disguise. Hang it as a need and its branch has exactly one answer: the one already chosen.",
-        "Ask what the owner is trying to do. Write that as the opportunity, and the AI idea becomes one solution among several."
+        "Priya (Head of Product, your manager) passes on a leadership ask: \"Put AI scheduling in the beta.\" Two classic mistakes: refuse it, or hang it as a need and build it blind.",
+        "Teresa Torres calls the fix <span class=\"term\">solution-first discovery</span>: hang it as a solution under the need it serves, list what must be true, and test the riskiest."
       ],
       "changes": [
-        "+ Marco: the sales lead, adds \"AI scheduling\"",
-        "~ Tree: a solution lands where a need belongs"
+        "+ Priya: Head of Product, hands over a solution",
+        "~ Tree: AI scheduling lands as a solution, under a need"
       ],
       "scene": {
         "extends": "previous",
-        "caption": "A solution slips into the tree at the level of needs.",
+        "caption": "A handed-down solution joins the tree where solutions belong, ready to be tested.",
         "nodes": [
           {
             "id": "tree",
-            "status": "error"
+            "status": "warn"
           },
           {
-            "id": "marco",
+            "id": "priya",
             "x": 9.8,
             "y": 0.5,
-            "label": "Marco",
-            "icon": "handshake",
-            "kind": "external",
+            "label": "Priya",
+            "icon": "graduation-cap",
+            "kind": "neutral",
             "status": "active"
           }
         ],
         "edges": [
           {
-            "from": "marco",
+            "from": "priya",
             "to": "tree",
             "packet": {
-              "kind": "error"
+              "kind": "request"
             }
           }
         ]
+      },
+      "callout": {
+        "type": "tip",
+        "title": "Levels of empowerment",
+        "text": "In a December 2026 episode of her podcast, Torres said even a narrow, fully specced solution is a fine starting point. Start at \"build this, own the how\", deliver, and earn wider scope as trust grows."
       }
     },
     {
@@ -558,10 +565,10 @@
       "chapter": "recap",
       "body": [
         "Start from a product outcome. Hang opportunities heard in interviews under it, in customers' words. Pick one target, compare at least three solutions, and test their assumptions.",
-        "Talk to a café every week and redraw the tree. Ideas with no path to the outcome wait in the Backlog."
+        "Handed a solution? Place it under a need and test it. Talk to a café every week and redraw the tree."
       ],
       "changes": [
-        "~ Marco dimmed; Tree fixed",
+        "~ Priya dimmed; Tree settled",
         "~ Cafés, Lena, Omar back in focus"
       ],
       "scene": {
@@ -569,7 +576,7 @@
         "caption": "Customers feed the trio every week, and the trio keeps the tree honest.",
         "nodes": [
           {
-            "id": "marco",
+            "id": "priya",
             "status": "dim"
           },
           {
@@ -591,7 +598,7 @@
         ],
         "edges": [
           {
-            "id": "marco>tree",
+            "id": "priya>tree",
             "status": "dim",
             "packet": false
           },
@@ -661,6 +668,24 @@
           "why": "Continuous discovery means small, weekly contact with customers so the tree stays true."
         }
       ]
+    },
+    {
+      "question": "Shiftly's CEO tells you: \"Build a weekly staff-hours report for owners.\" You suspect it came from one loud customer. What do you do?",
+      "options": [
+        {
+          "text": "Push back until he lets your trio choose its own solution.",
+          "why": "Refusing burns trust you have not earned yet. A handed solution is still a fine place to start discovery."
+        },
+        {
+          "text": "Accept it, find the need it serves on your tree, list its assumptions, and test the riskiest before a big build.",
+          "correct": true,
+          "why": "That is solution-first discovery. You respect the ask and still find out whether it will work."
+        },
+        {
+          "text": "Accept it and start building; the CEO has decided.",
+          "why": "Taking it is fine. Building it blind is not: you would learn only after the build whether owners use it."
+        }
+      ]
     }
   ],
   "takeaways": [
@@ -668,6 +693,6 @@
     "<b>Opportunities</b> come from interviews, in the customer's words, with no feature in them.",
     "Pick one <b>target opportunity</b> by comparing needs, then compare at least three solutions for it.",
     "<b>Continuous discovery</b>: the trio talks to customers every week and updates the tree.",
-    "An idea with no path to the outcome waits, however good it sounds."
+    "Handed a solution? Do <b>solution-first discovery</b>: hang it under a need, list its assumptions, test the riskiest."
   ]
 }

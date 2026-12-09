@@ -1,12 +1,12 @@
 {
   "id": "prototypes-and-fake-doors",
   "title": "Prototypes, fake doors and Wizard of Oz",
-  "summary": "Three open questions and a three-week beta on the table. Learn the cheap ways to get real evidence first: paper and clickable prototypes, fake doors, concierge and Wizard of Oz, and how to run fake doors honestly.",
+  "summary": "Three open questions and a three-week beta on the table. Learn the cheap ways to get real evidence first: paper, clickable and AI-built prototypes, fake doors, concierge and Wizard of Oz, and honest fake doors.",
   "minutes": 11,
   "level": "beginner",
   "youWillLearn": [
     "How to match the cheapest test to the question you need answered",
-    "When to use a <b>paper</b> or <b>clickable prototype</b>",
+    "When to use a <b>paper</b>, <b>clickable</b> or working <b>AI-built prototype</b>",
     "How a <b>fake door</b> measures real demand, and how to run one honestly",
     "The difference between a <b>concierge</b> test and a <b>Wizard of Oz</b> test"
   ],
@@ -19,8 +19,17 @@
     "feature flag": "A switch in the code that turns a feature on for some users and off for others without a new release."
   },
   "metrics": [
-    { "id": "days", "label": "Team days", "icon": "clock" },
-    { "id": "answered", "label": "Answered", "icon": "check", "unit": "of 3" }
+    {
+      "id": "days",
+      "label": "Team days",
+      "icon": "clock"
+    },
+    {
+      "id": "answered",
+      "label": "Answered",
+      "icon": "check",
+      "unit": "of 3"
+    }
   ],
   "steps": [
     {
@@ -37,11 +46,46 @@
       "scene": {
         "caption": "Theo and Rosa hold the answers; your trio needs to get them.",
         "nodes": [
-          { "id": "theo", "x": 2.2, "y": 4.0, "label": "Theo", "icon": "phone", "kind": "person" },
-          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
-          { "id": "rosa", "x": 9.8, "y": 4.0, "label": "Rosa", "icon": "user", "kind": "person" },
-          { "id": "lena", "x": 4.2, "y": 7.4, "label": "Lena", "icon": "code", "kind": "server" },
-          { "id": "omar", "x": 7.8, "y": 7.4, "label": "Omar", "icon": "pencil", "kind": "client" }
+          {
+            "id": "theo",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Theo",
+            "icon": "phone",
+            "kind": "person"
+          },
+          {
+            "id": "you",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          },
+          {
+            "id": "rosa",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Rosa",
+            "icon": "user",
+            "kind": "person"
+          },
+          {
+            "id": "lena",
+            "x": 4.2,
+            "y": 7.4,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server"
+          },
+          {
+            "id": "omar",
+            "x": 7.8,
+            "y": 7.4,
+            "label": "Omar",
+            "icon": "pencil",
+            "kind": "client"
+          }
         ]
       }
     },
@@ -63,19 +107,47 @@
         "~ Team days 0 → 45"
       ],
       "metrics": {
-        "days": { "value": 45, "tone": "bad" }
+        "days": {
+          "value": 45,
+          "tone": "bad"
+        }
       },
       "scene": {
         "extends": "previous",
         "caption": "Weeks of work would flow into a beta before any answer arrives.",
         "nodes": [
-          { "id": "lena", "status": "active" },
-          { "id": "theo", "status": "dim" },
-          { "id": "rosa", "status": "dim" },
-          { "id": "beta", "x": 6.0, "y": 0.5, "label": "Beta", "icon": "rocket", "kind": "server", "status": "warn" }
+          {
+            "id": "lena",
+            "status": "active"
+          },
+          {
+            "id": "theo",
+            "status": "dim"
+          },
+          {
+            "id": "rosa",
+            "status": "dim"
+          },
+          {
+            "id": "beta",
+            "x": 6.0,
+            "y": 0.5,
+            "label": "Beta",
+            "icon": "rocket",
+            "kind": "server",
+            "status": "warn"
+          }
         ],
         "edges": [
-          { "from": "lena", "to": "beta", "route": "x-first", "packet": { "kind": "job", "speed": "fast" } }
+          {
+            "from": "lena",
+            "to": "beta",
+            "route": "x-first",
+            "packet": {
+              "kind": "job",
+              "speed": "fast"
+            }
+          }
         ]
       }
     },
@@ -93,34 +165,63 @@
         "~ Team days 45 → 0"
       ],
       "metrics": {
-        "days": { "value": 0, "tone": "good" }
+        "days": {
+          "value": 0,
+          "tone": "good"
+        }
       },
       "scene": {
         "extends": "previous",
         "caption": "Questions go straight to the people who can answer them.",
-        "remove": ["beta"],
+        "remove": [
+          "beta"
+        ],
         "nodes": [
-          { "id": "lena", "status": "normal" },
-          { "id": "you", "status": "active" },
-          { "id": "theo", "status": "normal" },
-          { "id": "rosa", "status": "normal" }
+          {
+            "id": "lena",
+            "status": "normal"
+          },
+          {
+            "id": "you",
+            "status": "active"
+          },
+          {
+            "id": "theo",
+            "status": "normal"
+          },
+          {
+            "id": "rosa",
+            "status": "normal"
+          }
         ],
         "edges": [
-          { "from": "you", "to": "theo", "packet": { "kind": "request" } },
-          { "from": "you", "to": "rosa", "packet": { "kind": "request" } }
+          {
+            "from": "you",
+            "to": "theo",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "you",
+            "to": "rosa",
+            "packet": {
+              "kind": "request"
+            }
+          }
         ]
       }
     },
     {
-      "title": "Paper first, then clickable",
+      "title": "Paper, clickable, or working prototype",
       "chapter": "how",
       "body": [
-        "Omar sketches the screen on paper; Theo taps with a finger while Omar swaps cards. Then Omar links real-looking screens into a clickable <span class=\"term\">prototype</span> in a design tool.",
-        "In a <span class=\"term\">usability test</span>, five staff each get one task: \"Set when you can work next week.\" You watch, silently. Four miss \"repeat weekly\". Omar fixes it that afternoon."
+        "Omar sketches the screen on paper, then links real-looking screens into a clickable <span class=\"term\">prototype</span>. A newer third rung: a working prototype on real data, built in hours with an AI coding tool (next lesson).",
+        "In a <span class=\"term\">usability test</span>, five staff each try one task: \"Set when you can work next week.\" Four miss \"repeat weekly\"; Omar fixes it."
       ],
       "callout": {
         "type": "tip",
-        "text": "Jakob Nielsen's advice: test with about five people, fix what you saw, then test again. Several small rounds beat one big one."
+        "text": "Jakob Nielsen's advice: test with about five people, fix what you saw, then test again. On every rung, a prototype is built to learn, not to ship."
       },
       "changes": [
         "+ Prototype: Omar's screens, paper then clickable",
@@ -135,15 +236,46 @@
         "extends": "previous",
         "caption": "Theo works through Omar's prototype while you watch.",
         "nodes": [
-          { "id": "you", "status": "normal" },
-          { "id": "theo", "status": "active" },
-          { "id": "omar", "status": "active" },
-          { "id": "rosa", "status": "dim" },
-          { "id": "proto", "x": 2.2, "y": 0.5, "label": "Prototype", "icon": "pencil", "kind": "client" }
+          {
+            "id": "you",
+            "status": "normal"
+          },
+          {
+            "id": "theo",
+            "status": "active"
+          },
+          {
+            "id": "omar",
+            "status": "active"
+          },
+          {
+            "id": "rosa",
+            "status": "dim"
+          },
+          {
+            "id": "proto",
+            "x": 2.2,
+            "y": 0.5,
+            "label": "Prototype",
+            "icon": "pencil",
+            "kind": "client"
+          }
         ],
         "edges": [
-          { "id": "you>rosa", "status": "dim", "packet": false },
-          { "from": "proto", "to": "theo", "packet": { "kind": "request", "direction": "both", "returns": "data" } }
+          {
+            "id": "you>rosa",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "proto",
+            "to": "theo",
+            "packet": {
+              "kind": "request",
+              "direction": "both",
+              "returns": "data"
+            }
+          }
         ]
       }
     },
@@ -167,14 +299,36 @@
       "scene": {
         "extends": "previous",
         "caption": "Staff tap a door that leads to an honest \"coming soon\".",
-        "remove": ["proto"],
+        "remove": [
+          "proto"
+        ],
         "nodes": [
-          { "id": "omar", "status": "normal" },
-          { "id": "lena", "status": "active" },
-          { "id": "door", "x": 2.2, "y": 0.5, "label": "Fake door", "icon": "lock", "kind": "client", "pill": "22% tap" }
+          {
+            "id": "omar",
+            "status": "normal"
+          },
+          {
+            "id": "lena",
+            "status": "active"
+          },
+          {
+            "id": "door",
+            "x": 2.2,
+            "y": 0.5,
+            "label": "Fake door",
+            "icon": "lock",
+            "kind": "client",
+            "pill": "22% tap"
+          }
         ],
         "edges": [
-          { "from": "theo", "to": "door", "packet": { "kind": "data" } }
+          {
+            "from": "theo",
+            "to": "door",
+            "packet": {
+              "kind": "data"
+            }
+          }
         ]
       }
     },
@@ -197,15 +351,38 @@
       "scene": {
         "extends": "previous",
         "caption": "You deliver the draft yourself and watch what Rosa changes.",
-        "remove": ["door"],
+        "remove": [
+          "door"
+        ],
         "nodes": [
-          { "id": "lena", "status": "dim" },
-          { "id": "theo", "status": "dim" },
-          { "id": "rosa", "status": "active" }
+          {
+            "id": "lena",
+            "status": "dim"
+          },
+          {
+            "id": "theo",
+            "status": "dim"
+          },
+          {
+            "id": "rosa",
+            "status": "active"
+          }
         ],
         "edges": [
-          { "id": "you>theo", "status": "dim", "packet": false },
-          { "id": "you>rosa", "status": "normal", "packet": { "kind": "response", "direction": "both", "returns": "data" } }
+          {
+            "id": "you>theo",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "you>rosa",
+            "status": "normal",
+            "packet": {
+              "kind": "response",
+              "direction": "both",
+              "returns": "data"
+            }
+          }
         ]
       }
     },
@@ -227,20 +404,56 @@
       ],
       "metrics": {
         "days": 7,
-        "answered": { "value": 3, "tone": "good" }
+        "answered": {
+          "value": 3,
+          "tone": "good"
+        }
       },
       "scene": {
         "extends": "previous",
         "caption": "Rosa presses a button; Omar quietly does the work behind it.",
         "nodes": [
-          { "id": "you", "status": "normal" },
-          { "id": "omar", "status": "active" },
-          { "id": "wizard", "x": 9.8, "y": 0.5, "label": "Draft button", "icon": "sparkle", "kind": "client" }
+          {
+            "id": "you",
+            "status": "normal"
+          },
+          {
+            "id": "omar",
+            "status": "active"
+          },
+          {
+            "id": "wizard",
+            "x": 9.8,
+            "y": 0.5,
+            "label": "Draft button",
+            "icon": "sparkle",
+            "kind": "client"
+          }
         ],
         "edges": [
-          { "id": "you>rosa", "status": "dim", "packet": false },
-          { "from": "rosa", "to": "wizard", "packet": { "kind": "request", "direction": "both" } },
-          { "from": "omar", "to": "wizard", "style": "dashed", "route": "y-first", "packet": { "kind": "job", "speed": "slow" } }
+          {
+            "id": "you>rosa",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "rosa",
+            "to": "wizard",
+            "packet": {
+              "kind": "request",
+              "direction": "both"
+            }
+          },
+          {
+            "from": "omar",
+            "to": "wizard",
+            "style": "dashed",
+            "route": "y-first",
+            "packet": {
+              "kind": "job",
+              "speed": "slow"
+            }
+          }
         ]
       }
     },
@@ -249,7 +462,7 @@
       "chapter": "example",
       "body": [
         "Here is the plan the trio ran, one line per question. Each test has a cost, a pass mark set before it ran, and a result.",
-        "All three questions are answered in 7 team days. Lena now builds a smaller first version, already shaped by what Theo and Rosa did."
+        "All three are answered in 7 team days. Before Lena commits to a build, you want to see the whole flow work on real data. That is the next lesson."
       ],
       "code": {
         "language": "text",
@@ -265,13 +478,28 @@
         "extends": "previous",
         "caption": "Both sides of the product have given real answers.",
         "nodes": [
-          { "id": "theo", "status": "ok" },
-          { "id": "rosa", "status": "ok" },
-          { "id": "lena", "status": "normal" },
-          { "id": "omar", "status": "ok" }
+          {
+            "id": "theo",
+            "status": "ok"
+          },
+          {
+            "id": "rosa",
+            "status": "ok"
+          },
+          {
+            "id": "lena",
+            "status": "normal"
+          },
+          {
+            "id": "omar",
+            "status": "ok"
+          }
         ],
         "edges": [
-          { "id": "omar>wizard", "packet": false }
+          {
+            "id": "omar>wizard",
+            "packet": false
+          }
         ]
       }
     },
@@ -290,14 +518,37 @@
       "scene": {
         "extends": "previous",
         "caption": "A fake door left up too long turns curiosity into distrust.",
-        "remove": ["wizard"],
+        "remove": [
+          "wizard"
+        ],
         "nodes": [
-          { "id": "theo", "status": "warn" },
-          { "id": "rosa", "status": "dim" },
-          { "id": "door", "x": 2.2, "y": 0.5, "label": "Fake door", "icon": "lock", "kind": "client", "status": "error" }
+          {
+            "id": "theo",
+            "status": "warn"
+          },
+          {
+            "id": "rosa",
+            "status": "dim"
+          },
+          {
+            "id": "door",
+            "x": 2.2,
+            "y": 0.5,
+            "label": "Fake door",
+            "icon": "lock",
+            "kind": "client",
+            "status": "error"
+          }
         ],
         "edges": [
-          { "from": "theo", "to": "door", "packet": { "kind": "error", "direction": "both" } }
+          {
+            "from": "theo",
+            "to": "door",
+            "packet": {
+              "kind": "error",
+              "direction": "both"
+            }
+          }
         ]
       }
     },
@@ -315,15 +566,44 @@
       "scene": {
         "extends": "previous",
         "caption": "Questions go out, real behavior comes back, and nobody was misled for long.",
-        "remove": ["door"],
+        "remove": [
+          "door"
+        ],
         "nodes": [
-          { "id": "theo", "status": "normal" },
-          { "id": "rosa", "status": "normal" },
-          { "id": "you", "status": "active" }
+          {
+            "id": "theo",
+            "status": "normal"
+          },
+          {
+            "id": "rosa",
+            "status": "normal"
+          },
+          {
+            "id": "you",
+            "status": "active"
+          }
         ],
         "edges": [
-          { "id": "you>theo", "status": "normal", "packet": { "kind": "request", "direction": "both", "returns": "data", "speed": "slow" } },
-          { "id": "you>rosa", "status": "normal", "packet": { "kind": "request", "direction": "both", "returns": "data", "speed": "slow" } }
+          {
+            "id": "you>theo",
+            "status": "normal",
+            "packet": {
+              "kind": "request",
+              "direction": "both",
+              "returns": "data",
+              "speed": "slow"
+            }
+          },
+          {
+            "id": "you>rosa",
+            "status": "normal",
+            "packet": {
+              "kind": "request",
+              "direction": "both",
+              "returns": "data",
+              "speed": "slow"
+            }
+          }
         ]
       }
     }
@@ -332,31 +612,79 @@
     {
       "question": "You want to know whether owners would use a payroll export at all, before Lena designs it. Which test fits best?",
       "options": [
-        { "text": "A clickable prototype with five owners.", "why": "Prototypes are best at \"can they use it\". Five owners clicking through screens says little about how many want it." },
-        { "text": "A small, honest fake door: an \"Export to payroll\" button for some owners that explains it is coming, with a pass mark set first.", "correct": true, "why": "A fake door measures real interest in the real product, cheaply. Keep it short and follow up with those who click." },
-        { "text": "Build a basic export and see who uses it.", "why": "That answers the question after the build. The test should cost much less than being wrong." }
+        {
+          "text": "A clickable prototype with five owners.",
+          "why": "Prototypes are best at \"can they use it\". Five owners clicking through screens says little about how many want it."
+        },
+        {
+          "text": "A small, honest fake door: an \"Export to payroll\" button for some owners that explains it is coming, with a pass mark set first.",
+          "correct": true,
+          "why": "A fake door measures real interest in the real product, cheaply. Keep it short and follow up with those who click."
+        },
+        {
+          "text": "Build a basic export and see who uses it.",
+          "why": "That answers the question after the build. The test should cost much less than being wrong."
+        }
+      ]
+    },
+    {
+      "question": "Omar's clickable prototype tests well, and Marco (the sales lead) says: \"It looks done. Can we give it to customers next week?\" What do you say?",
+      "options": [
+        {
+          "text": "Yes, to a few friendly cafés only, and fix problems as they come in.",
+          "why": "A prototype has fixed screens and no real system behind it. Customers would hit dead ends, and you spend trust for nothing."
+        },
+        {
+          "text": "No, and stop showing prototypes outside the trio so this does not happen again.",
+          "why": "Showing prototypes widely is how you learn. Set expectations instead of hiding the work."
+        },
+        {
+          "text": "No: it is a prototype, built to learn. You share what it proved, and Lena's estimate for building the real thing.",
+          "correct": true,
+          "why": "Marty Cagan's line: build to learn, then build to earn. A prototype that looks finished is still not a product."
+        }
       ]
     },
     {
       "question": "What is the difference between a concierge test and a Wizard of Oz test?",
       "options": [
-        { "text": "In concierge the customer knows a person is doing the work; in Wizard of Oz it looks automatic.", "correct": true, "why": "Concierge teaches you what customers value, side by side. Wizard of Oz checks whether they use it as if it were the real product." },
-        { "text": "Concierge is for owners and Wizard of Oz is for staff.", "why": "Both methods work with any customer. The difference is whether the human is visible." },
-        { "text": "Wizard of Oz uses AI; concierge does not.", "why": "In Wizard of Oz a human does the work. Nothing needs to be automated yet." }
+        {
+          "text": "In concierge the customer knows a person is doing the work; in Wizard of Oz it looks automatic.",
+          "correct": true,
+          "why": "Concierge teaches you what customers value, side by side. Wizard of Oz checks whether they use it as if it were the real product."
+        },
+        {
+          "text": "Concierge is for owners and Wizard of Oz is for staff.",
+          "why": "Both methods work with any customer. The difference is whether the human is visible."
+        },
+        {
+          "text": "Wizard of Oz uses AI; concierge does not.",
+          "why": "In Wizard of Oz a human does the work. Nothing needs to be automated yet."
+        }
       ]
     },
     {
       "question": "Your fake door has run for six weeks. Support gets complaints that \"the availability button is broken\". What do you do?",
       "options": [
-        { "text": "Leave it up; more data makes the result more reliable.", "why": "You already have your answer. Each extra week spends trust and earns little." },
-        { "text": "Change the message to a generic error so it looks like a bug.", "why": "That is deceiving users. It damages trust in every other button in the app." },
-        { "text": "Switch it off, reply to the people who tapped, and next time set an end date before launch.", "correct": true, "why": "Fake doors must be short, honest and followed up. The end date belongs in the plan." }
+        {
+          "text": "Leave it up; more data makes the result more reliable.",
+          "why": "You already have your answer. Each extra week spends trust and earns little."
+        },
+        {
+          "text": "Change the message to a generic error so it looks like a bug.",
+          "why": "That is deceiving users. It damages trust in every other button in the app."
+        },
+        {
+          "text": "Switch it off, reply to the people who tapped, and next time set an end date before launch.",
+          "correct": true,
+          "why": "Fake doors must be short, honest and followed up. The end date belongs in the plan."
+        }
       ]
     }
   ],
   "takeaways": [
     "Name the question first, then pick the <b>cheapest test</b> that shows real behavior.",
-    "<b>Prototypes</b> answer \"can they use it\"; test with about five people, fix, repeat.",
+    "<b>Prototypes</b> answer \"can they use it\": paper, clickable, or working and AI-built. Test with about five people, fix, repeat. Build to learn, not to ship.",
     "A <b>fake door</b> measures demand. Keep it small, short and honest, and follow up with everyone who tapped.",
     "<b>Concierge</b>: you do it by hand, openly. <b>Wizard of Oz</b>: it looks automatic, a person does it behind the scenes.",
     "Fake the product, never the evidence: pass marks are set before the test."

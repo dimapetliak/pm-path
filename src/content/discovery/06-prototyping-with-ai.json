@@ -1,0 +1,687 @@
+{
+  "id": "prototyping-with-ai",
+  "title": "Prototyping with AI: build to learn",
+  "summary": "Build a working prototype in an afternoon with an AI coding tool, test it with real staff and an owner, show engineering and your manager, and hand it off without anyone mistaking it for a product.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "Why Marty Cagan splits building into <b>build to learn</b> and build to earn",
+    "How to decide what a prototype must prove before you build it",
+    "How to run about five sessions, show engineering and the business, and iterate fast",
+    "How to <b>hand off</b> a prototype, and why you never demo it as \"nearly done\""
+  ],
+  "glossary": {
+    "prototype": "A stand-in for a product, from paper sketches to working code, that people can try before the real thing is built.",
+    "AI coding tool": "An assistant that writes and edits working code from plain-language instructions; Claude Code, Cursor, v0 and Lovable are examples.",
+    "build to learn": "Marty Cagan's term for building something only to answer a question, as opposed to building a product that earns money and must be reliable.",
+    "handoff": "Passing your findings to the team that will build the real thing: what was proven, what was faked, and what must be built properly."
+  },
+  "metrics": [
+    {
+      "id": "hours",
+      "label": "Build time",
+      "icon": "clock",
+      "unit": "h"
+    },
+    {
+      "id": "versions",
+      "label": "Versions",
+      "icon": "refresh"
+    },
+    {
+      "id": "sessions",
+      "label": "Sessions",
+      "icon": "users"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Three answers, one open question",
+      "chapter": "setup",
+      "body": [
+        "Your cheap tests answered three questions about Availability in 7 team days. Theo (a barista on the phone app) can set it, staff want it, and Rosa (owner of Rosa's Café) will use a draft rota.",
+        "You, Lena (engineering lead) and Omar (designer) have one question left before Lena commits to a build."
+      ],
+      "metrics": {
+        "hours": 0,
+        "versions": 0,
+        "sessions": 0
+      },
+      "scene": {
+        "caption": "The trio has three answers; one question is still open.",
+        "nodes": [
+          {
+            "id": "theo",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Theo",
+            "icon": "phone",
+            "kind": "person",
+            "status": "ok"
+          },
+          {
+            "id": "you",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          },
+          {
+            "id": "rosa",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Rosa",
+            "icon": "user",
+            "kind": "person",
+            "status": "ok"
+          },
+          {
+            "id": "lena",
+            "x": 4.2,
+            "y": 7.4,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server"
+          },
+          {
+            "id": "omar",
+            "x": 7.8,
+            "y": 7.4,
+            "label": "Omar",
+            "icon": "pencil",
+            "kind": "client"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Fixed screens, made-up data",
+      "chapter": "problem",
+      "body": [
+        "The open question: does a draft built from real availability make sense? Rosa's week has 14 staff, two students with exams and one who only works mornings.",
+        "Omar's clickable screens show a made-up café and cannot run that logic. A real beta would take weeks. Neither answers the question this week."
+      ],
+      "changes": [
+        "+ Clickable: Omar's linked screens, with made-up data",
+        "~ Rosa: her real week does not fit the screens",
+        "~ Omar active"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Fixed screens cannot show what happens with Rosa's real staff.",
+        "nodes": [
+          {
+            "id": "clickable",
+            "x": 9.8,
+            "y": 0.5,
+            "label": "Clickable",
+            "icon": "pencil",
+            "kind": "client"
+          },
+          {
+            "id": "rosa",
+            "status": "warn"
+          },
+          {
+            "id": "omar",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "from": "clickable",
+            "to": "rosa",
+            "packet": {
+              "kind": "error"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Build to learn, not to earn",
+      "chapter": "idea",
+      "body": [
+        "Marty Cagan wrote in April 2026 that building is now so cheap that the bottleneck is finding a solution worth building. Teams make 10-20 prototypes or iterations a week; PMs can make them alone.",
+        "His rule: <span class=\"term\">build to learn</span>, not to earn. A working <span class=\"term\">prototype</span> made with an <span class=\"term\">AI coding tool</span> exists to answer a question."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: if I write code, I write it properly, with tests and structure, so it can be reused. PM instinct: this code is a question. Optimize for the speed of the answer, and plan to throw it away."
+      },
+      "changes": [
+        "− Theo, Rosa, Lena, Omar, Clickable: we zoom into your afternoon",
+        "+ AI tool: a coding assistant that writes code for you",
+        "+ Prototype: a working build, made only to learn"
+      ],
+      "scene": {
+        "caption": "You describe, the AI tool writes code, and a working prototype appears.",
+        "nodes": [
+          {
+            "id": "you",
+            "x": 2.2,
+            "y": 0.6,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          },
+          {
+            "id": "ai",
+            "x": 6.0,
+            "y": 0.6,
+            "label": "AI tool",
+            "icon": "sparkle",
+            "kind": "ai"
+          },
+          {
+            "id": "proto",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "Prototype",
+            "icon": "phone",
+            "kind": "client",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "from": "you",
+            "to": "ai",
+            "packet": {
+              "kind": "request",
+              "speed": "slow"
+            }
+          },
+          {
+            "from": "ai",
+            "to": "proto",
+            "packet": {
+              "kind": "job",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Decide what it must prove first",
+      "chapter": "how",
+      "body": [
+        "Before you open the tool, write a half-page brief: the one question, the pass mark, what must be real, and what you may fake.",
+        "Real: the availability logic and a copy of Rosa's staff list, shared with her permission. Fake: login, notifications, every other café."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Never point a prototype at production data or systems. Use a copy, with the owner's permission, and delete it afterwards."
+      },
+      "code": {
+        "language": "text",
+        "filename": "prototype-brief.md",
+        "code": "Prototype brief: Availability, end to end\n\nQuestion: does a draft rota built from real\n  availability (patterns + exceptions) make\n  sense to an owner?\nPass mark: 4 of 5 staff set a pattern and one\n  exception unaided; Rosa would publish the\n  draft with 5 edits or fewer.\nReal: availability logic, draft logic, a copy\n  of Rosa's staff list (her permission).\nFake: login, notifications, other cafés.\nTime box: 1 afternoon to v1; 1 week in total.\nThen: delete it. Learnings go to Lena.",
+        "caption": "The question and the pass mark come before the first prompt."
+      },
+      "changes": [
+        "~ Prototype: one question, pass mark set",
+        "~ You active; AI tool dimmed until the brief is done"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The prototype gets its question before it gets any code.",
+        "nodes": [
+          {
+            "id": "you",
+            "status": "active"
+          },
+          {
+            "id": "ai",
+            "status": "dim"
+          },
+          {
+            "id": "proto",
+            "status": "normal",
+            "pill": "1 question"
+          }
+        ],
+        "edges": [
+          {
+            "id": "you>ai",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "ai>proto",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "One afternoon to version one",
+      "chapter": "how",
+      "body": [
+        "You describe the flow to the AI tool in plain words: a phone screen where staff set a weekly pattern plus exceptions, and an owner view that drafts the rota from it.",
+        "You read what it builds, correct it, and try it yourself. Three hours later, version one runs on Rosa's copied data."
+      ],
+      "changes": [
+        "~ AI tool active; your requests flow to it",
+        "~ Build time 0 → 3 h; Versions 0 → 1"
+      ],
+      "metrics": {
+        "hours": 3,
+        "versions": 1
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Requests go to the AI tool, and working code comes back as a prototype.",
+        "nodes": [
+          {
+            "id": "you",
+            "status": "normal"
+          },
+          {
+            "id": "ai",
+            "status": "active"
+          },
+          {
+            "id": "proto",
+            "pill": "v1"
+          }
+        ],
+        "edges": [
+          {
+            "id": "you>ai",
+            "status": "normal",
+            "packet": {
+              "kind": "request",
+              "direction": "both",
+              "returns": "response"
+            }
+          },
+          {
+            "id": "ai>proto",
+            "status": "normal",
+            "packet": {
+              "kind": "job"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Five staff, Rosa, many versions",
+      "chapter": "how",
+      "body": [
+        "You run sessions with Theo and four colleagues on their own phones, then with Rosa on her real draft. Each gets one task; you watch and stay quiet.",
+        "Session two finds a bug no mockup could: one exam day dropped Theo from the whole week. You fix it that evening. By Friday you are on version six."
+      ],
+      "changes": [
+        "+ 5 staff: Theo and four colleagues, on their phones",
+        "+ Rosa: back, testing a draft of her own rota",
+        "~ Sessions 0 → 6; Versions 1 → 6"
+      ],
+      "metrics": {
+        "sessions": 6,
+        "versions": 6
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Real people use the prototype, and each session feeds the next version.",
+        "nodes": [
+          {
+            "id": "ai",
+            "status": "dim"
+          },
+          {
+            "id": "proto",
+            "status": "active",
+            "pill": "v6"
+          },
+          {
+            "id": "staff",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "5 staff",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd"
+          },
+          {
+            "id": "rosa",
+            "x": 6.0,
+            "y": 7.4,
+            "label": "Rosa",
+            "icon": "user",
+            "kind": "person"
+          }
+        ],
+        "edges": [
+          {
+            "id": "you>ai",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "ai>proto",
+            "packet": {
+              "kind": "job",
+              "speed": "slow"
+            }
+          },
+          {
+            "from": "proto",
+            "to": "staff",
+            "packet": {
+              "kind": "request",
+              "direction": "both",
+              "returns": "data"
+            }
+          },
+          {
+            "from": "proto",
+            "to": "rosa",
+            "packet": {
+              "kind": "request",
+              "direction": "both",
+              "returns": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Show Lena and Priya, for other risks",
+      "chapter": "how",
+      "body": [
+        "Users answer value and usability. You also show Lena, for feasibility, and Priya (Head of Product, your manager), for viability: the rest of Foundations' four risks.",
+        "Lena spots that exceptions need a new data model; the prototype kept them in the browser. Priya asks you to bring the results to Friday's readout."
+      ],
+      "changes": [
+        "− 5 staff and Rosa: sessions done",
+        "+ Lena: engineering lead, checks feasibility",
+        "+ Priya: Head of Product, checks viability"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Engineering and the business each look at the prototype for their own risk.",
+        "remove": [
+          "staff",
+          "rosa"
+        ],
+        "nodes": [
+          {
+            "id": "proto",
+            "status": "normal"
+          },
+          {
+            "id": "lena",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server",
+            "status": "active"
+          },
+          {
+            "id": "priya",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Priya",
+            "icon": "graduation-cap",
+            "kind": "neutral",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "ai>proto",
+            "packet": false
+          },
+          {
+            "from": "proto",
+            "to": "lena",
+            "packet": {
+              "kind": "request",
+              "direction": "both",
+              "returns": "data"
+            }
+          },
+          {
+            "from": "proto",
+            "to": "priya",
+            "packet": {
+              "kind": "request",
+              "direction": "both",
+              "returns": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "The handoff: learnings, not code",
+      "chapter": "example",
+      "body": [
+        "If Availability is funded, Lena's team rebuilds it; they do not polish yours. Your <span class=\"term\">handoff</span> says what was proven, what was faked, and what must be built properly.",
+        "The prototype stays as a reference for behavior, never as a codebase."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "It is a spike. You keep what you learned and throw away the branch."
+      },
+      "code": {
+        "language": "text",
+        "filename": "handoff-availability-prototype.md",
+        "code": "Handoff: Availability prototype v6 (throwaway)\nBuilt by: You, with an AI coding tool, 1 week\n\nProved (6 sessions: 5 staff + Rosa):\n  - 5 of 5 staff set a pattern + 1 exception\n  - Rosa would publish the draft, 3 edits\n  - an exception must never wipe the pattern\nFaked: login, permissions, notifications,\n  error handling, one café's data only\nMust be built properly: exceptions data\n  model, staff data privacy, tests, scale\n  to 1,200 cafés, support docs\nUse it as: a reference for behavior.\nNext: Priya decides at Friday's readout.",
+        "caption": "What was proven, what was faked, and what engineering must build properly."
+      },
+      "changes": [
+        "+ Arrow Prototype → Lena: the handoff",
+        "~ Prototype done; Priya dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "What the prototype taught passes to Lena; the code itself does not.",
+        "nodes": [
+          {
+            "id": "proto",
+            "status": "ok"
+          },
+          {
+            "id": "priya",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "id": "proto>lena",
+            "label": "handoff",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "id": "proto>priya",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "\"It works. Can we ship it?\"",
+      "chapter": "watch-out",
+      "body": [
+        "Marco (the sales lead) sees the demo: \"It works. Give it to Bean & Co next week.\" It has no tests, no permissions and one café's data. Shipping it would make every flaw a customer's problem.",
+        "Never demo a prototype as \"nearly done\". Say what it proved and what it faked, and point to Lena's estimate for the real build."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Cagan warns that people who confuse a high-fidelity prototype with a product end up embarrassing themselves in front of their engineers. The more real it looks, the louder you say it is a prototype."
+      },
+      "changes": [
+        "+ Marco: the sales lead, wants to ship the prototype",
+        "~ Prototype: at risk of being shipped"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A convincing prototype pulls toward production.",
+        "nodes": [
+          {
+            "id": "proto",
+            "status": "warn"
+          },
+          {
+            "id": "lena",
+            "status": "dim"
+          },
+          {
+            "id": "marco",
+            "x": 6.0,
+            "y": 7.4,
+            "label": "Marco",
+            "icon": "handshake",
+            "kind": "external",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "proto>lena",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "marco",
+            "to": "proto",
+            "packet": {
+              "kind": "error"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: a question you can tap",
+      "chapter": "recap",
+      "body": [
+        "Write the question and the pass mark first. Build the smallest working prototype in hours, test it with about five users, and iterate many times a week.",
+        "Show engineering and the business for the risks users cannot judge. Hand off learnings, not code, and never call a prototype nearly done."
+      ],
+      "changes": [
+        "~ Marco dimmed; Lena and Priya back in focus",
+        "~ Prototype: handed off, not shipped"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The prototype informs engineering and the business, and stays a prototype.",
+        "nodes": [
+          {
+            "id": "proto",
+            "status": "ok"
+          },
+          {
+            "id": "marco",
+            "status": "dim"
+          },
+          {
+            "id": "lena",
+            "status": "normal"
+          },
+          {
+            "id": "priya",
+            "status": "normal"
+          }
+        ],
+        "edges": [
+          {
+            "id": "marco>proto",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "proto>lena",
+            "status": "normal",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          },
+          {
+            "id": "proto>priya",
+            "status": "normal",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "You have an AI coding tool and a free afternoon. What do you do before your first prompt?",
+      "options": [
+        {
+          "text": "Write the one question the prototype must answer, the pass mark, and what may be faked.",
+          "correct": true,
+          "why": "Building is cheap now; knowing what to learn is not. The brief keeps the afternoon aimed at an answer."
+        },
+        {
+          "text": "Ask Lena which framework to use so the code can be reused later.",
+          "why": "Reuse is a build-to-earn concern. This code is meant to be thrown away."
+        },
+        {
+          "text": "Build every screen of the feature, so users see the whole thing.",
+          "why": "More screens means more time and more noise. Build only what the question needs."
+        }
+      ]
+    },
+    {
+      "question": "Marco watches your prototype demo and says: \"It works. Let's give it to Bean & Co next week.\" What do you say?",
+      "options": [
+        {
+          "text": "Yes, behind a feature flag, and fix bugs as they report them.",
+          "why": "A flag limits who sees it, not what it lacks: no tests, no permissions, data from one café. The flaws become a big prospect's problem."
+        },
+        {
+          "text": "No, and stop showing prototypes to sales.",
+          "why": "Showing prototypes widely is how you learn. Set expectations instead of hiding the work."
+        },
+        {
+          "text": "It is a prototype built to learn. Share what it proved and faked, and Lena's estimate for the real build; maybe invite Bean & Co to a test session.",
+          "correct": true,
+          "why": "Build to learn, then build to earn. Marco gets a real path and a way to involve the customer."
+        }
+      ]
+    },
+    {
+      "question": "After six sessions, the AI tool offers to \"clean up the code so the engineering team can extend it\". What do you do?",
+      "options": [
+        {
+          "text": "Accept: it saves Lena's team weeks.",
+          "why": "Prototype code skipped the data model, permissions and tests on purpose. Building on it carries those gaps into the product."
+        },
+        {
+          "text": "Decline. Hand Lena the learnings and a list of what was faked; her team decides how to build it.",
+          "correct": true,
+          "why": "Hand off learnings, not code. Engineering owns how the real thing is built."
+        },
+        {
+          "text": "Accept, but ask Lena to review the cleaned-up code before release.",
+          "why": "A review cannot add what was never designed in. The prototype is a reference, not a base."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Build to learn, not to earn</b> (Marty Cagan): a prototype exists to answer a question, then it is thrown away.",
+    "Write the <b>question and pass mark</b> before the first prompt, and decide what must be real and what may be faked.",
+    "Test with about <b>five users</b>, show engineering and the business for the other risks, and iterate many times a week.",
+    "<b>Hand off learnings, not code</b>: what was proven, what was faked, what must be built properly.",
+    "Never demo a prototype as \"nearly done\". The more real it looks, the more clearly you say what it is."
+  ]
+}

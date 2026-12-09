@@ -1,14 +1,15 @@
 {
   "id": "what-a-pm-does",
   "title": "What a PM does",
-  "summary": "Your first week as Shiftly's PM: three loud requests, and why your job is to own the why and the what, not to pass tickets along.",
-  "minutes": 10,
+  "summary": "Your first week as Shiftly's PM: three loud requests, the version of the PM job that is growing, and why you own the why and the what, not tickets or production code.",
+  "minutes": 12,
   "level": "beginner",
   "youWillLearn": [
     "What a PM owns (the <b>why</b> and the <b>what</b>) and what the team owns (the <b>how</b>)",
     "Marty Cagan's <b>four risks</b>: value, usability, feasibility and viability",
-    "Where a PM's week goes: customers, data, the team and the business",
-    "Why passing requests along as tickets is not the job"
+    "Marty Cagan's three versions of the PM job, and which one AI is growing",
+    "Why passing requests along as tickets is not the job",
+    "Why you may build, but you <b>build to learn</b>, not to earn"
   ],
   "glossary": {
     "rota": "The weekly plan of who works which shift at a café.",
@@ -18,6 +19,10 @@
     "usability risk": "The risk that people want the thing but cannot work out how to use it.",
     "feasibility risk": "The risk that the team cannot build it with the time, skills and technology it has.",
     "viability risk": "The risk that it does not work for the business: its costs, sales, legal duties, support load or brand.",
+    "product owner": "The Scrum role that manages the team's backlog: what gets worked on, and in what order.",
+    "feature-team PM": "A PM who coordinates the delivery of features that someone else already chose.",
+    "empowered PM": "A PM who owns a problem and an outcome, and answers for whether the product actually succeeds.",
+    "build to learn": "Building something rough, like a prototype, only to test whether an idea works. The opposite, build to earn, is production code that customers rely on.",
     "output": "What the team ships, like features and closed tickets. On its own it says nothing about whether anyone is better off."
   },
   "metrics": [
@@ -58,7 +63,7 @@
       "chapter": "problem",
       "body": [
         "By Wednesday, three requests land on you. Marco (the sales lead) wants payroll export promised by Friday to a <span class=\"term\">prospect</span>, Bean & Co, a 30-café coffee chain. Support (the team that hears every complaint) says owners keep asking how to copy last week's rota.",
-        "Lena pitches AI auto-scheduling, since a rival launched it. Each is urgent. The team has room for one."
+        "Lena pitches AI auto-scheduling, since a rival launched it. The team has room for one."
       ],
       "changes": [
         "+ Marco: the sales lead, brings big-customer requests",
@@ -123,6 +128,30 @@
       }
     },
     {
+      "title": "Three versions of the job; one is growing",
+      "chapter": "idea",
+      "body": [
+        "Marty Cagan names three versions of this job. A <span class=\"term\">product owner</span> runs the backlog. A <span class=\"term\">feature-team PM</span> coordinates features someone else chose.",
+        "In late 2026 he wrote that AI shrinks both; product owners are \"already being phased out\". The <span class=\"term\">empowered PM</span>, who owns whether the product succeeds, is in especially high demand. That is you."
+      ],
+      "changes": [
+        "~ You pill: empowered PM, the version Priya hired you for",
+        "~ Lena, Omar and the why-what arrow dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Same desk, three possible jobs: yours is owning the outcome.",
+        "nodes": [
+          { "id": "you", "pill": { "text": "empowered", "tone": "good" } },
+          { "id": "lena", "status": "dim" },
+          { "id": "omar", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "you>lena", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
       "title": "Value risk: will cafés want it?",
       "chapter": "how",
       "body": [
@@ -136,7 +165,7 @@
       "changes": [
         "~ Cafés active: five owner calls, plus usage data",
         "+ Arrow Cafés → You: feedback and data",
-        "~ Lena and Omar dimmed",
+        "~ You pill cleared",
         "~ Risks covered 0 → 1 of 4"
       ],
       "metrics": {
@@ -147,11 +176,9 @@
         "caption": "Evidence flows in from the cafés, not from the loudest voice.",
         "nodes": [
           { "id": "cafes", "status": "active" },
-          { "id": "lena", "status": "dim" },
-          { "id": "omar", "status": "dim" }
+          { "id": "you", "pill": null }
         ],
         "edges": [
-          { "id": "you>lena", "status": "dim", "packet": false },
           { "from": "cafes", "to": "you", "packet": { "kind": "data" } }
         ]
       }
@@ -161,7 +188,7 @@
       "chapter": "how",
       "body": [
         "<span class=\"term\">Usability risk</span>: can people work out how to use it? Support's complaint is one. Shiftly already lets owners copy last week's rota; they do not find it.",
-        "You bring the tickets to Omar. He watches three owners try to copy last week's rota. All three miss the button, buried in a menu. Omar owns the fix; you own that it matters."
+        "You bring the tickets to Omar. He watches three owners try it. All three miss the button, buried in a menu. Omar owns the fix; you own that it matters."
       ],
       "changes": [
         "~ Cafés dimmed; Support and Omar active",
@@ -317,31 +344,64 @@
       }
     },
     {
+      "title": "The other trap: rowing instead of directing",
+      "chapter": "watch-out",
+      "body": [
+        "The opposite trap: you pick up Lena's tickets yourself. Marty Cagan's 2026 rule is <span class=\"term\">build to learn</span>, not to earn. A rough prototype that tests an idea is fair game. Production code is Lena's team's.",
+        "Building got cheap. The scarce work is deciding what is worth building, and nobody else on the team does it."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Sherif Mansour of Atlassian wrote in 2026 that PM-to-engineer ratios there approach 1:15 to 1:20, and PMs say AI makes them feel like 1:30 or 1:40. His advice: <b>direct the ship, don't row it</b>."
+      },
+      "changes": [
+        "~ You: coding pill, picking up Lena's tickets",
+        "~ Arrow You ↔ Lena: tickets now flow back to you",
+        "~ Lena back to normal; Marco and Support dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Work flows back to you, and nobody is deciding what comes next.",
+        "nodes": [
+          { "id": "you", "pill": { "text": "coding", "tone": "warn" } },
+          { "id": "lena", "status": "normal" },
+          { "id": "marco", "status": "dim" },
+          { "id": "support", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "marco>you", "status": "dim", "packet": false },
+          { "id": "support>you", "status": "dim", "packet": false },
+          { "id": "you>lena", "status": "warn", "packet": { "kind": "job", "direction": "backward" } }
+        ]
+      }
+    },
+    {
       "title": "Recap: you own the why and the what",
       "chapter": "recap",
       "body": [
-        "The PM owns the why and the what, and answers for the result. The team owns the how. Before anything gets built, you check Cagan's four risks: value, usability, feasibility, viability.",
-        "That is where your week goes: customers, data, the team and the business. Lena's week goes into building it well."
+        "The empowered PM owns the why and the what, and answers for the result. The team owns the how. Before anything gets built, you check Cagan's four risks: value, usability, feasibility, viability.",
+        "Your week goes to customers, data, the team and the business. You may build to learn; Lena's team builds to earn."
       ],
       "changes": [
-        "~ You decide again; Lena back to normal",
-        "~ Cafés and Omar back in focus",
+        "~ You decide again: coding pill cleared",
+        "~ Cafés, Omar, Marco and Support back in focus",
         "~ Arrows: evidence in, decisions out"
       ],
       "scene": {
         "extends": "previous",
         "caption": "Evidence comes in from customers and the business; decisions go out to the team.",
         "nodes": [
-          { "id": "you", "status": "active" },
-          { "id": "lena", "status": "normal" },
+          { "id": "you", "status": "active", "pill": null },
           { "id": "cafes", "status": "normal" },
-          { "id": "omar", "status": "normal" }
+          { "id": "omar", "status": "normal" },
+          { "id": "marco", "status": "normal" },
+          { "id": "support", "status": "normal" }
         ],
         "edges": [
           { "id": "cafes>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
-          { "id": "marco>you", "packet": { "kind": "request", "speed": "slow" } },
-          { "id": "support>you", "packet": { "kind": "data", "speed": "slow" } },
-          { "id": "you>lena", "status": "normal", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "marco>you", "status": "normal", "packet": { "kind": "request", "speed": "slow" } },
+          { "id": "support>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "you>lena", "status": "normal", "packet": { "kind": "response", "direction": "forward", "speed": "slow" } },
           { "id": "you>omar", "status": "normal", "packet": { "kind": "response", "speed": "slow" } }
         ]
       }
@@ -357,11 +417,11 @@
       ]
     },
     {
-      "question": "Lena estimates three weeks for a live link to one payroll provider. As an ex-backend engineer, you think it is one week. What do you do?",
+      "question": "Lena's team is full for two sprints. With an AI coding tool you could build payroll export yourself over a weekend. What do you do?",
       "options": [
-        { "text": "Ask what drives the three weeks, and what a smaller first version could be.", "correct": true, "why": "Feasibility is Lena's call. Asking for the reasons and for options gets you trade-offs to decide on, without taking over the how." },
-        { "text": "Plan the sprint on one week. You have built similar things before.", "why": "Overriding the person who owns the how damages trust, and her estimate likely includes things you no longer see." },
-        { "text": "Offer to write the integration yourself to speed things up.", "why": "Then nobody is doing your job: talking to customers, weighing the risks and deciding the what." }
+        { "text": "Build a rough version of the export file in a few hours, show it to three owners and to Lena, and learn what they need.", "correct": true, "why": "That is building to learn: a cheap test of value and feasibility. The production version stays with Lena's team." },
+        { "text": "Build the full feature and ship it to Bean & Co on Monday.", "why": "That is building to earn. Wage data, edge cases and support all land on Lena's team, and nobody is doing your job while you code." },
+        { "text": "Do nothing with code. A PM should never build anything.", "why": "Too strict. A quick prototype is a fast way to learn. The line is between learning and shipping, not between code and no code." }
       ]
     },
     {
@@ -375,9 +435,9 @@
   ],
   "takeaways": [
     "The PM owns the <b>why</b> and the <b>what</b>, and answers for the result. The team owns the <b>how</b>.",
-    "Marty Cagan's <b>four risks</b>: value (will they want it), usability (can they use it), feasibility (can we build it), viability (does it work for the business).",
-    "You make sure all four risks are checked; Omar leads usability, Lena leads feasibility, and you own value and viability.",
-    "A PM's week goes to customers, data, the team and the business, not to writing code.",
+    "Marty Cagan's <b>four risks</b>: value, usability, feasibility, viability. Omar leads usability, Lena leads feasibility, and you own value and viability.",
+    "Of Cagan's three versions of the job (product owner, feature-team PM, <b>empowered PM</b>), AI is shrinking the first two. Aim for the third.",
+    "You may build, but you <b>build to learn</b> (prototypes), not to earn (production code). Your scarce job is deciding what is worth building.",
     "Forwarding requests as tickets is not the job. Every request gets a decision, a reason and a next step."
   ]
 }

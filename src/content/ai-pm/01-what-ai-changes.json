@@ -168,6 +168,11 @@
         "Shiftly rents the AI Model from a provider. One Tuesday the provider updates it. No Shiftly code changed, yet usable drafts drop to 79%.",
         "With AI, quality can move after launch without a release. So you keep measuring live quality, pin a model version where the provider allows it, and re-check before every switch."
       ],
+      "callout": {
+        "type": "tip",
+        "title": "Pinning buys time, not stability",
+        "text": "New models arrive every few months. Salesforce's head of AI engineering describes teams reworking their AI agents with each one (Product Growth, Nov 2026). Plan a re-check and some rework per release; a better model may let you delete workarounds."
+      },
       "changes": [
         "~ AI Model error: the provider updated it",
         "~ Usable drafts 85% → 79%",
@@ -202,7 +207,7 @@
       "code": {
         "language": "text",
         "filename": "ai-draft-rota-rules.md",
-        "code": "AI draft rota beta: working rules (week 4)\n\n1. Quality is a rate. Target: 90% usable drafts.\n   Today: 85%, from 100 drafts scored by hand.\n2. Always a draft. Owners review before staff\n   see anything. No auto-publish.\n3. Different output for the same input is normal.\n   A bug is a pattern across drafts, not one draft.\n4. Pin the model version. Re-score 100 drafts\n   before any model or instruction change.\n5. Demos use random drafts, never the best one.\n6. Kill switch: feature flag off in one click.",
+        "code": "AI draft rota beta: working rules (week 4)\n\n1. Quality is a rate. Target: 90% usable drafts.\n   Today: 85%, from 100 drafts scored by hand.\n2. Always a draft. Owners review before staff\n   see anything. No auto-publish.\n3. Different output for the same input is normal.\n   A bug is a pattern across drafts, not one draft.\n4. Pin the model version. Re-score 100 drafts\n   before any model or instruction change.\n   Plan a rework slot for each new model.\n5. Demos use random drafts, never the best one.\n6. Kill switch: feature flag off in one click.",
         "caption": "Each rule turns a property of the model into a team habit."
       },
       "changes": [
@@ -313,7 +318,7 @@
     "A <b>large language model</b> samples its answers, so the same input can give different outputs. That is how it works, not a bug.",
     "AI quality is a <b>rate</b>, like uptime. As the PM you choose the rate that is good enough and how to raise it.",
     "Where mistakes land matters more than how many there are: a draft someone reviews is safe at 85%; an automatic action may not be.",
-    "A rented model can change without a release. <b>Pin versions</b>, re-check before switching, and keep measuring after launch.",
+    "A rented model can change without a release. <b>Pin versions</b>, re-check before switching, and keep measuring after launch. New models arrive every few months, so plan <b>rework</b> per release, not only pinning.",
     "Demo a random output with the rate beside it. A <b>cherry-picked</b> demo becomes a promise sales will repeat."
   ]
 }

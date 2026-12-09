@@ -1,0 +1,612 @@
+{
+  "id": "ai-interview-rounds",
+  "title": "AI rounds: live prototyping and AI product sense",
+  "summary": "How the newer AI interview rounds work: a product sense case followed by a live build with an AI tool, the technical follow-ups a former engineer should ace, and the rules of AI-era take-homes.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "The format of a <b>live prototyping</b> round as late-2026 guides describe it: case first, then build",
+    "Why you are graded on how you <b>direct and critique</b> the AI, not on the app",
+    "How to answer follow-ups on latency, tokens, retrieval and evals in user and business terms",
+    "How to handle take-homes with AI-use rules"
+  ],
+  "glossary": {
+    "live prototyping": "An interview round where you build a small working prototype with an AI tool while the interviewer watches and asks why.",
+    "build to learn": "Building something rough, like a prototype, only to test whether an idea works. The opposite, build to earn, is production code that customers rely on.",
+    "token": "A small chunk of text, often part of a word. Models read and write tokens, and usage and price are counted in them.",
+    "RAG": "Retrieval-augmented generation: fetching relevant records, such as a user's own data, and adding them to the prompt so the model answers from them.",
+    "eval": "A repeatable test of an AI feature: real example inputs, each output checked pass or fail against what good looks like.",
+    "take-home": "A written exercise you do on your own time, such as a short proposal or a prototype, and often present afterwards."
+  },
+  "metrics": [
+    {
+      "id": "ready",
+      "label": "Prep areas",
+      "icon": "check",
+      "unit": "of 4"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Your other loop: a larger AI team",
+      "chapter": "setup",
+      "body": [
+        "This lesson stays in your job-hunting weeks. You are still a backend engineer at Shiftly, and besides Priya's loop you are in one with a larger company's AI team.",
+        "One round on its list is new to you: \"Product sense with AI\". The Interviewer (a PM on that AI team) will run it."
+      ],
+      "metrics": {
+        "ready": 0
+      },
+      "scene": {
+        "caption": "The AI team's interviewer, and you preparing for a round you have never seen.",
+        "nodes": [
+          {
+            "id": "interviewer",
+            "x": 1.5,
+            "y": 0.6,
+            "label": "Interviewer",
+            "icon": "user",
+            "kind": "person"
+          },
+          {
+            "id": "you",
+            "x": 1.5,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          }
+        ],
+        "edges": [
+          {
+            "from": "interviewer",
+            "to": "you",
+            "packet": {
+              "kind": "request",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "You plan to out-code the round",
+      "chapter": "problem",
+      "body": [
+        "You build with AI coding tools weekly, so this round feels like yours. In a mock run with a friend, you prompt an AI Tool (it writes and runs code from plain requests) fast, in silence.",
+        "After 25 minutes you have a slick Prototype. Your friend asks: \"Who is it for, and is it any good?\" You cannot say."
+      ],
+      "changes": [
+        "+ AI Tool: writes and runs code from your prompts",
+        "+ Prototype: the app you build with it",
+        "~ You: building fast and silent; Interviewer dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Lots of code comes out, but nobody can see why.",
+        "nodes": [
+          {
+            "id": "interviewer",
+            "status": "dim"
+          },
+          {
+            "id": "you",
+            "status": "warn"
+          },
+          {
+            "id": "aitool",
+            "x": 5.5,
+            "y": 4.0,
+            "label": "AI Tool",
+            "icon": "sparkle",
+            "kind": "ai",
+            "status": "active"
+          },
+          {
+            "id": "prototype",
+            "x": 9.5,
+            "y": 4.0,
+            "label": "Prototype",
+            "icon": "browser",
+            "kind": "client",
+            "status": "error",
+            "pill": {
+              "text": "no user",
+              "tone": "bad"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "interviewer>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "you",
+            "to": "aitool",
+            "packet": {
+              "kind": "request",
+              "direction": "both",
+              "speed": "fast"
+            }
+          },
+          {
+            "from": "aitool",
+            "to": "prototype",
+            "packet": {
+              "kind": "job",
+              "speed": "fast"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Case first, then build, out loud",
+      "chapter": "idea",
+      "body": [
+        "Interview guides from late 2026 describe Meta's version: about 30 minutes of product sense, then about 30 minutes of <span class=\"term\">live prototyping</span> in an internal AI tool. Formats differ by company and keep changing, so ask the recruiter.",
+        "The grade is not the app. It is how you direct and critique the AI, and how you explain your prompting choices."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: ship as much working code as the clock allows. PM instinct: build the smallest thing that tests your chosen idea, and say why before each prompt. A rough prototype with clear reasoning beats a polished one with none."
+      },
+      "changes": [
+        "~ Interviewer active: case first, then build",
+        "~ You back to normal",
+        "~ AI Tool and Prototype dimmed; Prototype pill cleared"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The round starts with the interviewer's case, not with the tool.",
+        "nodes": [
+          {
+            "id": "interviewer",
+            "status": "active"
+          },
+          {
+            "id": "you",
+            "status": "normal"
+          },
+          {
+            "id": "aitool",
+            "status": "dim"
+          },
+          {
+            "id": "prototype",
+            "status": "dim",
+            "pill": null
+          }
+        ],
+        "edges": [
+          {
+            "id": "interviewer>you",
+            "status": "normal",
+            "packet": {
+              "kind": "request",
+              "direction": "both"
+            }
+          },
+          {
+            "id": "you>aitool",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "aitool>prototype",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "Say what the prototype must prove",
+      "chapter": "how",
+      "body": [
+        "The case half runs like lesson 2. Prompt: \"help freelancers get paid on time.\" You pick solo designers with a few clients, and one pain: writing awkward reminders for late invoices.",
+        "Before the first prompt, say what the Prototype must prove: \"a freelancer gets a reminder they would send unedited.\" You <span class=\"term\">build to learn</span>, not to ship."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "One question per prototype keeps 30 minutes from turning into feature creep. If a new idea comes up mid-build, park it out loud: \"worth testing next, not now.\""
+      },
+      "changes": [
+        "~ Prototype active: one question to answer",
+        "~ Interviewer back to normal",
+        "~ Prep areas 0 → 1 of 4"
+      ],
+      "metrics": {
+        "ready": 1
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The prototype gets one job before any code exists.",
+        "nodes": [
+          {
+            "id": "interviewer",
+            "status": "normal"
+          },
+          {
+            "id": "prototype",
+            "status": "active",
+            "pill": "1 question"
+          }
+        ],
+        "edges": [
+          {
+            "id": "interviewer>you",
+            "packet": {
+              "kind": "request",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Narrate each prompt, then critique it",
+      "chapter": "how",
+      "body": [
+        "Direct out loud: \"I'm pasting one real invoice so it doesn't invent fields. I'm asking for three tones so we can test which one people send.\"",
+        "Then review the output aloud. One draft invents a late fee. You name it, say why it would cost the freelancer's trust, and add a rule to the prompt."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "It is pair programming where you are the navigator. The interviewer grades the navigator's calls, not how fast the driver types."
+      },
+      "changes": [
+        "~ AI Tool active: you direct it out loud",
+        "~ Prototype: a flaw caught, named and fixed",
+        "~ Prep areas 1 → 2 of 4"
+      ],
+      "metrics": {
+        "ready": 2
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Prompts go out with reasons; output comes back and gets reviewed.",
+        "nodes": [
+          {
+            "id": "aitool",
+            "status": "active"
+          },
+          {
+            "id": "prototype",
+            "status": "ok",
+            "pill": {
+              "text": "1 flaw fixed",
+              "tone": "good"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "you>aitool",
+            "status": "normal",
+            "packet": {
+              "kind": "request",
+              "direction": "both"
+            }
+          },
+          {
+            "id": "aitool>prototype",
+            "status": "normal",
+            "packet": {
+              "kind": "job"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Technical follow-ups: your home ground",
+      "chapter": "how",
+      "body": [
+        "Guides describe follow-ups on latency, tokens, retrieval and compute. How long does the user wait? What does one reminder cost in <span class=\"term\" data-term=\"token\">tokens</span>? How does the model see this client's history (<span class=\"term\">RAG</span>: fetching records into the prompt)? How would you know quality holds (an <span class=\"term\">eval</span>)?",
+        "Answer in user and business terms, not only engineering ones."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Your edge is translation. Not \"we'd use a smaller model\", but \"a smaller model halves the freelancer's wait; I'd switch only if it still passes our eval.\""
+      },
+      "changes": [
+        "~ Interviewer active: technical follow-ups",
+        "~ AI Tool and Prototype dimmed",
+        "~ Prep areas 2 → 3 of 4"
+      ],
+      "metrics": {
+        "ready": 3
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The interviewer probes the system behind the prototype.",
+        "nodes": [
+          {
+            "id": "interviewer",
+            "status": "active"
+          },
+          {
+            "id": "aitool",
+            "status": "dim"
+          },
+          {
+            "id": "prototype",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "id": "interviewer>you",
+            "packet": {
+              "kind": "request",
+              "direction": "both"
+            }
+          },
+          {
+            "id": "you>aitool",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "aitool>prototype",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "Take-homes: follow the rule, add insight",
+      "chapter": "how",
+      "body": [
+        "The AI team also sends a <span class=\"term\">take-home</span>. Aakash Gupta's late-2026 playbook lists five types, including an AI prototype. Read its AI-use rule before you start.",
+        "Where AI is allowed, say how you used it. Assume graders have seen what a prompt alone produces; yours must add judgment a prompt could not."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "A late-2026 guide says Anthropic's take-home forbids using Claude unless told otherwise, caps answers at 3 pages, and asks how the feature improves when the next model ships. Some graders also run answers through AI-text detectors."
+      },
+      "changes": [
+        "+ Take-home: a written task with its own AI rule",
+        "~ Interviewer dimmed",
+        "~ Prep areas 3 → 4 of 4"
+      ],
+      "metrics": {
+        "ready": {
+          "value": 4,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A written task arrives, with its own rules about AI.",
+        "nodes": [
+          {
+            "id": "interviewer",
+            "status": "dim"
+          },
+          {
+            "id": "takehome",
+            "x": 5.5,
+            "y": 7.3,
+            "label": "Take-home",
+            "icon": "file",
+            "kind": "data",
+            "shape": "stack",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "interviewer>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "you",
+            "to": "takehome",
+            "packet": {
+              "kind": "job"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Your prep card for the AI round",
+      "chapter": "example",
+      "body": [
+        "You turn all of this into one card. Twice a week you practice with it: a timed case, a timed build narrated aloud, then a friend firing follow-ups.",
+        "After each practice build, you write two lines on what the AI got wrong and how you caught it."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "ai-round-prep.txt",
+        "code": "AI round prep card (larger company, AI team)\n\n0-30 min  Case: user, pain, pick, metric\n          Say what the prototype must prove\n30-60     Build: one question, smallest version\n          Before each prompt: why this prompt\n          After each output: what is wrong, so what\nFollow-ups (answer in user and business terms)\n  latency  how long the user waits, and when it matters\n  tokens   cost per task, and what drives it up\n  RAG      which records the model sees, how fresh\n  model    the smallest one that passes the eval\n  evals    real cases, pass/fail checks, a bar\nTake-home  read the AI rule; respect any page cap;\n           one insight only I could add\n           how does it improve with the next model?",
+        "caption": "Case, build, follow-ups and take-home on one card."
+      },
+      "changes": [
+        "~ Interviewer, AI Tool and Prototype back in focus",
+        "~ Take-home back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Every part of the round, practiced from one card.",
+        "nodes": [
+          {
+            "id": "interviewer",
+            "status": "normal"
+          },
+          {
+            "id": "aitool",
+            "status": "normal"
+          },
+          {
+            "id": "prototype",
+            "status": "normal",
+            "pill": null
+          },
+          {
+            "id": "takehome",
+            "status": "normal"
+          }
+        ],
+        "edges": [
+          {
+            "id": "interviewer>you",
+            "status": "normal",
+            "packet": {
+              "kind": "request",
+              "speed": "slow"
+            }
+          },
+          {
+            "id": "you>aitool",
+            "status": "normal",
+            "packet": {
+              "kind": "request",
+              "direction": "both",
+              "speed": "slow"
+            }
+          },
+          {
+            "id": "aitool>prototype",
+            "status": "normal",
+            "packet": {
+              "kind": "job",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A slick demo sold as nearly done",
+      "chapter": "watch-out",
+      "body": [
+        "The trap: polish the demo, hide its flaws, and call it nearly done. Marty Cagan warns that high-fidelity prototypes are easy to mistake for products.",
+        "Say what a real version would need: reliability, cost at scale, privacy, an eval suite. Naming the gap shows the judgment the round is testing."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "The opposite trap: going so deep on models and tokens that the user disappears. Technical depth helps here only alongside product judgment."
+      },
+      "changes": [
+        "~ Prototype: sold as nearly done",
+        "~ You: hiding the flaws"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A prototype presented as a product hides exactly what the interviewer wants to hear.",
+        "nodes": [
+          {
+            "id": "prototype",
+            "status": "warn",
+            "pill": {
+              "text": "nearly done?",
+              "tone": "warn"
+            }
+          },
+          {
+            "id": "you",
+            "status": "warn"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: think, build to learn, critique",
+      "chapter": "recap",
+      "body": [
+        "AI rounds keep the product sense case and add a live build. Pick the user and the pain, say what the prototype must prove, narrate each prompt and critique each output.",
+        "Answer follow-ups in user and business terms, follow each take-home's AI rule, and treat any company's format as a snapshot."
+      ],
+      "changes": [
+        "~ Prototype: shown as a test, not a product",
+        "~ You ready"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Case, build and critique add up to one visible line of reasoning.",
+        "nodes": [
+          {
+            "id": "prototype",
+            "status": "ok",
+            "pill": "a test"
+          },
+          {
+            "id": "you",
+            "status": "ok"
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Twenty minutes into the build, the prototype works, but you notice one draft invents a late fee that is not on the invoice. The interviewer is watching. What do you do?",
+      "options": [
+        {
+          "text": "Fix the prompt quietly and keep building, so the demo stays smooth.",
+          "why": "The critique is what is being graded. A silent fix hides the judgment the interviewer came to see."
+        },
+        {
+          "text": "Say what you see, why it would hurt the freelancer, change the prompt, and note it as a check for an eval.",
+          "correct": true,
+          "why": "Naming the flaw, its cost to the user and how you would catch it again is directing and critiquing the AI, out loud."
+        },
+        {
+          "text": "Leave it: the prototype only needs to look convincing for the last ten minutes.",
+          "why": "A convincing demo with a known flaw is the \"nearly done\" trap. Interviewers on AI teams look for exactly this gap."
+        }
+      ]
+    },
+    {
+      "question": "A follow-up: \"Your reminder drafts take about 12 seconds to appear. Is that a problem?\" What is the strongest answer?",
+      "options": [
+        {
+          "text": "Yes: anything over one second is too slow and must be fixed before launch.",
+          "why": "A fixed rule ignores the user's moment. Whether a wait matters depends on what the person is doing."
+        },
+        {
+          "text": "That is an engineering question; the PM leaves latency to the team.",
+          "why": "Latency shapes the experience and the cost, so it is a product trade-off. AI rounds probe it on purpose."
+        },
+        {
+          "text": "It depends on the moment: a freelancer reviewing reminders once a week can wait; if it blocks them, try a smaller model and check it still passes the eval.",
+          "correct": true,
+          "why": "It ties latency to the user's situation and names the cost-quality trade-off with a way to check it."
+        }
+      ]
+    },
+    {
+      "question": "A take-home says: \"Up to 3 pages. Do not use AI assistants unless told otherwise.\" You usually draft with AI. What do you do?",
+      "options": [
+        {
+          "text": "Follow the rule, write it yourself within the page cap, and lead with an insight from your own experience.",
+          "correct": true,
+          "why": "Respecting the rule protects trust, and your own judgment is what a take-home is meant to show."
+        },
+        {
+          "text": "Draft with AI, then rewrite it enough that a detector will not flag it.",
+          "why": "It breaks the rule, and some graders do run detectors. Getting caught ends the loop; not getting caught still hides your own thinking."
+        },
+        {
+          "text": "Ignore the cap and write ten thorough pages to show effort.",
+          "why": "A page cap tests judgment about what matters. Volume is the thing AI can produce for anyone."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Late-2026 guides describe AI rounds as a product sense <b>case first</b>, then a <b>live build</b> with an AI tool. Formats vary by company and change; ask the recruiter.",
+    "You are graded on how you <b>direct and critique</b> the AI: say why before each prompt, review each output aloud, and name flaws.",
+    "Decide what the prototype must prove before you prompt. You <b>build to learn</b>, and never present it as nearly done.",
+    "Answer follow-ups on latency, tokens, <b>RAG</b> and evals in user and business terms; that translation is a former engineer's edge.",
+    "For take-homes, follow the <b>AI-use rule</b>, respect the page cap, and add judgment a prompt could not produce."
+  ]
+}

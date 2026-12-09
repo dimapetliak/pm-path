@@ -9,20 +9,20 @@ import { IsoBadge, LEVEL_LABEL, ProgressRing, useReducedMotion } from './bits';
 import { SceneView, sceneBounds } from './SceneView';
 import { UiIcon } from './UiIcon';
 
-// The home page hero diagram: the stack every lesson builds on.
+// The home page hero diagram: evidence flows to you, decisions flow to the team.
 const HERO: ResolvedScene = {
   nodes: [
-    { id: 'maya', x: 0.8, y: 3.2, label: 'Maya', kind: 'person', icon: 'user' },
-    { id: 'browser', x: 4.1, y: 3.2, label: 'Browser', icon: 'browser', kind: 'client' },
-    { id: 'app', x: 7.5, y: 3.2, label: 'App Server', icon: 'server', kind: 'server', status: 'active' },
-    { id: 'llm', x: 11.2, y: 3.2, label: 'Claude API', icon: 'sparkle', kind: 'ai' },
-    { id: 'db', x: 7.5, y: 7.1, label: 'Database', icon: 'database', kind: 'data' },
+    { id: 'cafes', x: 0.8, y: 3.2, label: '1,200 cafés', kind: 'person', icon: 'users', shape: 'crowd' },
+    { id: 'you', x: 4.4, y: 3.2, label: 'You', icon: 'id-card', kind: 'person', status: 'active' },
+    { id: 'lena', x: 8.0, y: 3.2, label: 'Your team', icon: 'code', kind: 'server' },
+    { id: 'app', x: 11.2, y: 3.2, label: 'Shiftly', icon: 'calendar', kind: 'server' },
+    { id: 'data', x: 4.4, y: 7.1, label: 'Analytics', icon: 'chart', kind: 'data' },
   ],
   edges: [
-    { id: 'maya>browser', from: 'maya', to: 'browser' },
-    { id: 'browser>app', from: 'browser', to: 'app', packet: { kind: 'request', direction: 'both' } },
-    { id: 'app>db', from: 'app', to: 'db', packet: { kind: 'data', speed: 'slow' } },
-    { id: 'app>llm', from: 'app', to: 'llm', packet: { kind: 'request', direction: 'both', speed: 'slow' } },
+    { id: 'cafes>you', from: 'cafes', to: 'you', packet: { kind: 'data' } },
+    { id: 'data>you', from: 'data', to: 'you', packet: { kind: 'data', speed: 'slow' } },
+    { id: 'you>lena', from: 'you', to: 'lena', packet: { kind: 'response', speed: 'slow' } },
+    { id: 'lena>app', from: 'lena', to: 'app', packet: { kind: 'job', speed: 'slow' } },
   ],
   zones: [],
   notes: [],
@@ -109,7 +109,7 @@ export function Home() {
           <h2 id="modules-h" className="section-title">
             The course
           </h2>
-          <p className="muted">Seven modules. Take them in order, or jump to what your current project needs.</p>
+          <p className="muted">Take the modules in order, or jump to what your new role needs right now.</p>
         </div>
         <ol className="module-grid">
           {modules.map((m) => {

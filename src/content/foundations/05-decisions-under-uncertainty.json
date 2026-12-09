@@ -1,0 +1,372 @@
+{
+  "id": "decisions-under-uncertainty",
+  "title": "Decisions under uncertainty",
+  "summary": "The data you want will never fully arrive. Learn to size a decision by how hard it is to undo, write the bet down, and get the team behind it.",
+  "minutes": 11,
+  "level": "intermediate",
+  "youWillLearn": [
+    "Why waiting for complete data is itself a decision, and often a costly one",
+    "How to tell a <b>one-way door</b> from a <b>two-way door</b>, and turn one into the other",
+    "How much evidence a decision needs, given how costly it is to be wrong",
+    "How to write the bet down in a short <b>decision record</b>, and how to <b>disagree and commit</b>"
+  ],
+  "glossary": {
+    "one-way door": "A decision that is hard or impossible to undo once made, so it deserves slow, careful thought.",
+    "two-way door": "A decision you can cheaply undo if it turns out wrong, so it should be made fast.",
+    "decision record": "A short written note of what you decided, what you assumed, what would change your mind, and when you will look again.",
+    "disagree and commit": "A team habit: argue your view openly before a decision, then back it fully once it is made, even if you lost the argument.",
+    "auto-scheduling": "A feature that builds the weekly rota for the owner automatically, instead of the owner placing every shift by hand."
+  },
+  "metrics": [
+    { "id": "days", "label": "Days deciding", "icon": "clock", "unit": "days" },
+    { "id": "conf", "label": "Confidence", "icon": "chart", "unit": "%" },
+    { "id": "cost", "label": "Cost if wrong", "icon": "money" }
+  ],
+  "steps": [
+    {
+      "title": "The week the rival launched AI scheduling",
+      "chapter": "setup",
+      "body": [
+        "Shiftly serves 1,200 cafés. Last week the Competitor (a rival scheduling app) launched <span class=\"term\">auto-scheduling</span>: AI that builds the weekly rota for the owner.",
+        "Priya (Head of Product, your manager) asks you (Shiftly's new PM) one question: do we answer it, and how? Nobody knows yet whether the cafés care."
+      ],
+      "metrics": {
+        "days": 0,
+        "conf": 40,
+        "cost": "unknown"
+      },
+      "scene": {
+        "caption": "The Competitor pitches its AI to the cafés, and Priya asks you what to do.",
+        "nodes": [
+          { "id": "you", "x": 1.0, "y": 3.6, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "priya", "x": 5.0, "y": 3.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" },
+          { "id": "rival", "x": 9.0, "y": 1.2, "label": "Competitor", "icon": "incognito", "kind": "threat" },
+          { "id": "cafes", "x": 9.0, "y": 6.0, "label": "1,200 cafés", "icon": "users", "kind": "person", "shape": "crowd" }
+        ],
+        "edges": [
+          { "from": "priya", "to": "you", "packet": { "kind": "request", "speed": "slow" } },
+          { "from": "rival", "to": "cafes", "packet": { "kind": "request", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Waiting for data that never arrives",
+      "chapter": "problem",
+      "body": [
+        "Your engineer reflex: no spec, no start. You pull usage data from Analytics (Shiftly's dashboards), plan a survey, book twenty interviews.",
+        "Three weeks later, confidence has crept from 40% to 55%. Three cafés have left for the Competitor. Priya still has no answer. Not deciding was a decision too, and it had a cost."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer: get the full spec first, because rework is expensive. PM: the full spec never comes. Ask how costly a wrong call would be, and gather only the evidence that could change the call."
+      },
+      "changes": [
+        "+ Analytics: Shiftly's usage data and dashboards",
+        "~ Days deciding 0 → 21, Confidence 40% → 55%",
+        "~ 1,200 cafés: three have left for the Competitor"
+      ],
+      "metrics": {
+        "days": { "value": 21, "tone": "bad" },
+        "conf": { "value": 55, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "You dig into data while cafés drift toward the Competitor.",
+        "nodes": [
+          { "id": "analytics", "x": 1.0, "y": 7.0, "label": "Analytics", "icon": "chart", "kind": "data", "status": "active" },
+          { "id": "cafes", "status": "warn", "pill": { "text": "3 left", "tone": "bad" } }
+        ],
+        "edges": [
+          { "from": "analytics", "to": "you", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "rival>cafes", "status": "error", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Some doors swing back, some lock",
+      "chapter": "idea",
+      "body": [
+        "Jeff Bezos split decisions in two in his 2015 Amazon shareholder letter. A <span class=\"term\">one-way door</span> is hard to undo: walk through and you cannot come back. Go slowly.",
+        "A <span class=\"term\">two-way door</span> can be reversed cheaply: if the room is wrong, walk back out. Most decisions are two-way doors, and they deserve speed, not weeks of research."
+      ],
+      "changes": [
+        "− Priya, Competitor, 1,200 cafés and Analytics: we zoom in",
+        "+ One-way door: a decision that is hard to undo",
+        "+ Two-way door: a decision you can cheaply undo"
+      ],
+      "scene": {
+        "caption": "Every decision in front of you is one kind of door or the other.",
+        "nodes": [
+          { "id": "you", "x": 1.0, "y": 3.6, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "oneway", "x": 5.0, "y": 1.2, "label": "One-way door", "icon": "lock", "kind": "neutral", "status": "warn" },
+          { "id": "twoway", "x": 5.0, "y": 6.0, "label": "Two-way door", "icon": "refresh", "kind": "neutral", "status": "ok" }
+        ],
+        "edges": [
+          { "from": "you", "to": "oneway" },
+          { "from": "you", "to": "twoway", "arrow": "both" }
+        ]
+      }
+    },
+    {
+      "title": "One big question hides two doors",
+      "chapter": "how",
+      "body": [
+        "\"Do we answer the AI launch?\" is really two options. An AI Rebuild of the scheduler: six months of your team's time, all 1,200 cafés moved to it. A one-way door.",
+        "An AI Beta: a \"Suggest a rota\" button for 50 cafés, behind a feature flag. Wrong? Two weeks lost, flag off. A two-way door."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "When a choice feels like a one-way door, look for a smaller version that is a two-way door: a beta, a flag, one city, new signups only."
+      },
+      "changes": [
+        "~ One-way door is the AI Rebuild",
+        "~ Two-way door is the AI Beta"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The rebuild is hard to undo. The beta is not.",
+        "nodes": [
+          { "id": "oneway", "label": "AI Rebuild", "icon": "rocket", "pill": { "text": "one-way", "tone": "bad" } },
+          { "id": "twoway", "label": "AI Beta", "icon": "flask", "pill": { "text": "two-way", "tone": "good" } }
+        ]
+      }
+    },
+    {
+      "title": "Evidence should match the door",
+      "chapter": "how",
+      "body": [
+        "How much proof you need depends on the <b>cost of being wrong</b>. Bezos wrote that most decisions should be made with about 70% of the information you wish you had.",
+        "The beta is cheap to undo, so 60% confidence is enough: you decide two days later. The rebuild waits until the beta has taught you something."
+      ],
+      "changes": [
+        "~ AI Beta chosen; AI Rebuild parked until the beta reports",
+        "~ Days deciding 21 → 23, Confidence 55% → 60%",
+        "~ Cost if wrong unknown → 2 weeks"
+      ],
+      "metrics": {
+        "days": { "value": 23, "tone": "neutral" },
+        "conf": { "value": 60, "tone": "good" },
+        "cost": { "value": "2 weeks", "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "You walk through the cheap door now and park the expensive one.",
+        "nodes": [
+          { "id": "oneway", "status": "dim" },
+          { "id": "twoway", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>oneway", "status": "dim" },
+          { "id": "you>twoway", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Write the bet down",
+      "chapter": "how",
+      "body": [
+        "A decision made under uncertainty is a bet. Write it in a one-page <span class=\"term\">decision record</span>: the decision, the assumptions it rests on, what evidence would change your mind, and a review date.",
+        "Later you can judge the decision by what you knew then, not by hindsight."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "It is an architecture decision record (ADR) for product calls. Six months on, nobody asks \"why did we do this?\" and gets a shrug."
+      },
+      "changes": [
+        "+ Decision: a one-page record of the bet"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The beta now has a written bet behind it.",
+        "nodes": [
+          { "id": "twoway", "status": "normal" },
+          { "id": "record", "x": 9.0, "y": 6.0, "label": "Decision", "icon": "file", "kind": "data", "shape": "stack", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>twoway", "packet": false },
+          { "from": "twoway", "to": "record", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Disagree, then commit",
+      "chapter": "how",
+      "body": [
+        "Lena (the engineering lead on your team) disagrees: payroll export matters more. You hear her out, cap the beta at two weeks, and add her concern to the record.",
+        "She says: \"I still disagree, and I'm in.\" That is <span class=\"term\">disagree and commit</span>, a habit from Intel that Bezos made famous. Argue before; back it fully after."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Commit means fully. Agreeing in the meeting and slow-walking the work later is the worst outcome: you get neither her idea nor yours done well."
+      },
+      "changes": [
+        "+ Lena: engineering lead on your team",
+        "~ Lena disagrees, then commits"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Lena's objection goes into the record, and she commits.",
+        "nodes": [
+          { "id": "record", "status": "normal" },
+          { "id": "lena", "x": 9.0, "y": 2.4, "label": "Lena", "icon": "code", "kind": "server", "status": "ok", "pill": { "text": "committed", "tone": "good" } }
+        ],
+        "edges": [
+          { "id": "twoway>record", "packet": false },
+          { "from": "lena", "to": "record", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Shiftly's decision record",
+      "chapter": "example",
+      "body": [
+        "Here is the whole record. It fits on one screen and takes twenty minutes to write.",
+        "The \"change our mind\" lines are the important part: they are decided <b>before</b> the data comes in, so nobody can move the goalposts afterwards."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "decision-record-ai-beta.md",
+        "code": "DECISION: Answer the rival's AI auto-scheduling?\nOwner: you (PM)    Door: two-way    Decided: day 23\n\nWe will: run a \"Suggest a rota\" beta for 50 cafés,\n  behind a feature flag, two weeks of eng time max.\nWe will not (yet): rebuild the scheduler around AI.\n\nAssumptions:\n  1. Owners want a draft rota to edit, not autopilot.\n  2. Our shift history is enough to suggest one.\nWhat would change our mind:\n  - Fewer than 1 in 3 beta owners keep a suggestion\n  - 10+ cancelling cafés name AI scheduling as why\nReview: in 3 weeks, with Lena, Omar and Priya\nDissent: Lena would ship payroll export first.",
+        "caption": "Decision, assumptions, what would change our mind, review date, dissent."
+      },
+      "changes": [
+        "~ Decision: the full record, shown on the right"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The record is the one artifact everyone can point at.",
+        "nodes": [
+          { "id": "record", "status": "active" },
+          { "id": "lena", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "lena>record", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Two-way doors rust shut",
+      "chapter": "watch-out",
+      "body": [
+        "The classic mistake: the review date passes and nobody looks. Marco (the sales lead) starts promising the beta to prospects. It quietly grows from 50 cafés to 400.",
+        "Now switching it off would hurt paying customers. Your cheap two-way door has become a one-way door nobody chose."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Put the review in everyone's calendar the day you decide. At the review, decide again on purpose: expand, change or switch off."
+      },
+      "changes": [
+        "~ AI Beta: 50 → 400 cafés, no review held",
+        "~ Decision fades: nobody reads it any more",
+        "~ Cost if wrong 2 weeks → 3 months"
+      ],
+      "metrics": {
+        "cost": { "value": "3 months", "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Without a review, the beta spreads until it can no longer be undone.",
+        "nodes": [
+          { "id": "record", "status": "dim" },
+          { "id": "twoway", "status": "warn", "pill": { "text": "400 cafés", "tone": "bad" } }
+        ],
+        "edges": [
+          { "id": "twoway>record", "status": "dim" }
+        ]
+      }
+    },
+    {
+      "title": "Recap: decide at the speed of the door",
+      "chapter": "recap",
+      "body": [
+        "You will never have all the data, and waiting has a cost. Ask first: one-way or two-way door? Gather evidence in proportion to the cost of being wrong.",
+        "Write the bet down with a review date, and hold the review. Let the team argue, then commit together."
+      ],
+      "changes": [
+        "~ Done right: review held, AI Beta stays at 50 cafés",
+        "~ Cost if wrong 3 months → 2 weeks",
+        "~ Decision and Lena back in the picture"
+      ],
+      "metrics": {
+        "cost": { "value": "2 weeks", "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A small bet, written down, reviewed on time, backed by the team.",
+        "nodes": [
+          { "id": "twoway", "status": "ok", "pill": { "text": "50 cafés", "tone": "good" } },
+          { "id": "record", "status": "ok" },
+          { "id": "lena", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "twoway>record", "status": "ok" },
+          { "id": "lena>record", "status": "normal" }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Marco wants to raise Shiftly's price from $49 to $69 a month for all 1,200 cafés, starting next month. How do you treat this decision?",
+      "options": [
+        {
+          "text": "As a two-way door: decide this week. If churn goes up, lower the price again.",
+          "why": "Lowering the price later does not bring back cafés that already left or the trust that was lost. That makes it hard to undo."
+        },
+        {
+          "text": "As a one-way door: slow down, gather real evidence, and look for a reversible slice first, such as the new price for new signups only.",
+          "correct": true,
+          "why": "A price change for every customer is hard to reverse, so it deserves more evidence. Testing on new signups turns part of it into a two-way door."
+        },
+        {
+          "text": "Refuse to decide until you have a full year of churn data at both prices.",
+          "why": "One-way doors deserve care, not paralysis. A year of waiting has its own cost, and you can learn much sooner from a smaller test."
+        }
+      ]
+    },
+    {
+      "question": "Omar (the product designer on your team) wants to try a new onboarding checklist for new cafés, behind a feature flag. Lena asks for two more weeks of interviews first. What do you do?",
+      "options": [
+        {
+          "text": "Ship it to a slice of new cafés behind the flag, with a success measure and a review date written down.",
+          "correct": true,
+          "why": "It is a two-way door: cheap to try and cheap to switch off. Decide fast, but still write the bet down and review it."
+        },
+        {
+          "text": "Agree to the two weeks of interviews. More evidence is always safer.",
+          "why": "Evidence should match the cost of being wrong. Here a wrong call costs little, so two weeks of research costs more than the risk it removes."
+        },
+        {
+          "text": "Ship it to every new café permanently. It is only a checklist.",
+          "why": "Fast is right, but with no measure and no review, a two-way door can quietly rust shut. Keep the flag and the review date."
+        }
+      ]
+    },
+    {
+      "question": "You chose the AI Beta. Lena argued against it, then agreed to commit. A week later you hear she is telling the team the beta is a waste, and its tickets keep slipping. What do you do?",
+      "options": [
+        {
+          "text": "Let it go. She disagreed openly, so she is entitled to keep saying so.",
+          "why": "Disagreeing before the decision is healthy. Working against it afterwards means the beta fails for the wrong reason, and you learn nothing from it."
+        },
+        {
+          "text": "Reopen the decision with the whole team right away.",
+          "why": "Without new evidence this only restarts the same argument and teaches the team that decisions do not stick. The review date is the place to reopen it."
+        },
+        {
+          "text": "Talk to her one to one: her concern is in the record, the beta needs her full support for two weeks, and the review is where you revisit it with the evidence.",
+          "correct": true,
+          "why": "This is disagree and commit. Her view is respected and written down, the bet gets a fair test, and there is a clear moment to change course."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "You will never have all the data. <b>Not deciding is a decision</b>, and it has a cost too.",
+    "Before gathering evidence, ask: is this a <b>one-way door</b> (hard to undo) or a <b>two-way door</b> (cheap to undo)? Most decisions are two-way doors.",
+    "Match the evidence to the <b>cost of being wrong</b>, and look for a small reversible version of big bets: a beta, a flag, a slice of customers.",
+    "Write the bet in a <b>decision record</b>: the decision, assumptions, what would change your mind, and a review date. Then hold the review.",
+    "<b>Disagree and commit</b>: argue openly before the decision, back it fully after, and reopen it at the review with evidence."
+  ]
+}

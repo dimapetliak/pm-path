@@ -1,0 +1,365 @@
+{
+  "id": "outcomes-over-output",
+  "title": "Outcomes over output",
+  "summary": "Why shipping a feature is not the same as succeeding, and how to define the change you want to see before anyone writes code.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "Why <b>shipped</b> is not the same as <b>worked</b>",
+    "The difference between <b>output</b>, <b>outcome</b> and <b>impact</b>",
+    "How to set an outcome metric and target <b>before</b> building",
+    "Why you steer by <b>leading</b> indicators and check after launch"
+  ],
+  "glossary": {
+    "output": "What the team produces: features, releases, tickets closed. It is work done, not proof that anything got better.",
+    "outcome": "A change in what customers do, such as staff swapping shifts in the app instead of texting the owner.",
+    "impact": "The business result that outcomes add up to over time, such as lower churn or more revenue.",
+    "outcome metric": "One number that shows whether the customer behaviour you wanted is really happening.",
+    "baseline": "The value of a metric today, before your change, so you can tell whether it moved.",
+    "leading indicator": "A number that moves soon after a change and predicts later results, so you can steer by it.",
+    "lagging indicator": "A number that moves months after the work and has many causes, like churn. It confirms results but is slow to steer by.",
+    "churn": "The share of paying customers who cancel in a period, for example 4% of cafés a month.",
+    "vanity metric": "A number that goes up and feels good but does not show the behaviour you care about, like taps on a button."
+  },
+  "metrics": [
+    { "id": "shipped", "label": "Features shipped", "icon": "rocket" },
+    { "id": "swaps", "label": "Swaps in app", "icon": "refresh", "unit": "%" },
+    { "id": "churn", "label": "Churn", "icon": "alert", "unit": "%/mo" }
+  ],
+  "steps": [
+    {
+      "title": "Shift swaps still happen by text",
+      "chapter": "setup",
+      "body": [
+        "Theo (a barista at Rosa's Café) wants to swap a shift. He texts Rosa (the owner). Rosa then fixes the rota by hand in Shiftly, the scheduling app.",
+        "You, Shiftly's new PM, own this problem. No swaps happen in the app yet, and 4% of cafés cancel each month."
+      ],
+      "metrics": {
+        "shipped": { "value": 0, "tone": "neutral" },
+        "swaps": { "value": 0, "tone": "bad" },
+        "churn": { "value": 4, "tone": "warn" }
+      },
+      "scene": {
+        "caption": "Theo texts Rosa, and Rosa edits the rota in Shiftly herself.",
+        "nodes": [
+          { "id": "theo", "x": 1.0, "y": 1.5, "label": "Theo", "icon": "phone", "kind": "person" },
+          { "id": "rosa", "x": 1.0, "y": 5.5, "label": "Rosa", "icon": "user", "kind": "person" },
+          { "id": "shiftly", "x": 5.0, "y": 3.5, "label": "Shiftly", "icon": "calendar", "kind": "server" },
+          { "id": "you", "x": 9.0, "y": 7.2, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "theo", "to": "rosa", "label": "text", "packet": { "kind": "request", "speed": "slow" } },
+          { "from": "rosa", "to": "shiftly", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Shipped on time, and everyone cheered",
+      "chapter": "problem",
+      "body": [
+        "Lena (the engineering lead on your team) and her engineers build in-app shift swaps. Staff can now ask for a swap, and the owner approves it in Shiftly.",
+        "It ships on the planned date with no bugs. There is cake, a launch post and a line on the roadmap marked <b>done</b>."
+      ],
+      "changes": [
+        "+ Lena: engineering lead, ships shift swaps",
+        "~ Features shipped 0 → 1",
+        "~ Shiftly: swaps feature live"
+      ],
+      "metrics": {
+        "shipped": { "value": 1, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Lena's team ships swaps into Shiftly, on time.",
+        "nodes": [
+          { "id": "lena", "x": 9.0, "y": 3.5, "label": "Lena", "icon": "code", "kind": "server", "status": "active" },
+          { "id": "shiftly", "status": "ok", "pill": { "text": "swaps live", "tone": "good" } },
+          { "id": "you", "status": "dim" }
+        ],
+        "edges": [
+          { "from": "lena", "to": "shiftly", "packet": { "kind": "job" } },
+          { "id": "theo>rosa", "status": "dim", "packet": false },
+          { "id": "rosa>shiftly", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "A month later, almost nothing moved",
+      "chapter": "problem",
+      "body": [
+        "You open Analytics (Shiftly's usage dashboards). Only 8% of swaps happen in the app. Theo still texts Rosa, and Rosa still edits the rota by hand.",
+        "Churn has not moved either. The feature was <b>shipped</b>, but it did not <b>work</b>. Nobody had said what \"work\" would look like."
+      ],
+      "changes": [
+        "+ Analytics: Shiftly's usage dashboards",
+        "~ Swaps in app 0% → 8%",
+        "~ Churn stays at 4% a month",
+        "~ Theo still texts Rosa"
+      ],
+      "metrics": {
+        "swaps": { "value": 8, "tone": "bad" },
+        "churn": { "value": 4, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The swap feature is live, but the texts keep coming.",
+        "nodes": [
+          { "id": "analytics", "x": 5.0, "y": 7.2, "label": "Analytics", "icon": "chart", "kind": "data", "status": "active", "pill": { "text": "8% in app", "tone": "bad" } },
+          { "id": "lena", "status": "dim" },
+          { "id": "shiftly", "status": "warn", "pill": null },
+          { "id": "you", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "lena>shiftly", "status": "dim", "packet": false },
+          { "id": "theo>rosa", "status": "error", "packet": { "kind": "request" } },
+          { "from": "shiftly", "to": "analytics", "packet": { "kind": "data" } },
+          { "from": "analytics", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Output, outcome, impact",
+      "chapter": "idea",
+      "body": [
+        "Josh Seiden's book <em>Outcomes Over Output</em> names three layers. <span class=\"term\">Output</span> is what you ship. An <span class=\"term\">outcome</span> is a change in what customers do: staff swap in the app, owners spend less time on the rota.",
+        "<span class=\"term\">Impact</span> is the business result those changes add up to, like lower <span class=\"term\">churn</span>. Output is a bet on the other two."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Buying a gym membership is output. Going three times a week is the outcome. Better health is the impact. Nobody gets fit by owning the card."
+      },
+      "changes": [
+        "− Theo, Rosa, Shiftly, Lena, Analytics, You: we zoom out",
+        "+ Output: the swaps feature you shipped",
+        "+ Outcome: staff swap in the app instead of texting",
+        "+ Impact: fewer cafés cancel"
+      ],
+      "scene": {
+        "caption": "Output is a bet that causes an outcome, which drives impact.",
+        "nodes": [
+          { "id": "output", "x": 1.0, "y": 4.0, "label": "Output", "icon": "rocket", "kind": "server", "status": "ok" },
+          { "id": "outcome", "x": 5.0, "y": 4.0, "label": "Outcome", "icon": "users", "kind": "person", "shape": "crowd", "status": "active" },
+          { "id": "impact", "x": 9.0, "y": 4.0, "label": "Impact", "icon": "money", "kind": "data" }
+        ],
+        "edges": [
+          { "from": "output", "to": "outcome", "label": "bet", "style": "dashed", "packet": { "kind": "job", "speed": "slow" } },
+          { "from": "outcome", "to": "impact", "packet": { "kind": "secret", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Name the outcome before you build",
+      "chapter": "how",
+      "body": [
+        "Before any code, write down one <span class=\"term\">outcome metric</span>, its <span class=\"term\">baseline</span> (the value today) and a target with a date. For swaps: share of swaps done in the app, from 0% to 60% within 8 weeks.",
+        "Now the team knows what \"worked\" means, and can choose the smallest build that could get there."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: done means merged, deployed, tests green. PM instinct: done means the target moved. Treat the outcome metric as the acceptance test for the whole bet, not for the code."
+      },
+      "changes": [
+        "+ Target: 60% of swaps in the app within 8 weeks",
+        "~ Outcome: now has a number to hit"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The outcome gets a target before the output is built.",
+        "nodes": [
+          { "id": "target", "x": 5.0, "y": 0.6, "label": "Target", "icon": "check", "kind": "neutral", "shape": "flag", "status": "active", "pill": "60% in 8 wks" },
+          { "id": "output", "status": "dim" },
+          { "id": "impact", "status": "dim" },
+          { "id": "outcome", "status": "normal", "pill": "baseline 0%" }
+        ],
+        "edges": [
+          { "from": "target", "to": "outcome" },
+          { "id": "output>outcome", "status": "dim", "packet": false },
+          { "id": "outcome>impact", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Steer by leading, confirm by lagging",
+      "chapter": "how",
+      "body": [
+        "Churn is a <span class=\"term\">lagging indicator</span>: it moves months later and has many causes, from price to a rival app. You cannot steer a feature by it.",
+        "Swaps in the app is a <span class=\"term\">leading indicator</span>: it moves within days of launch and predicts the later result. Watch the leading number weekly; check the lagging one each quarter."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "A good leading indicator is something your team can move directly, that shows up within weeks, and that you have reason to believe drives the lagging one."
+      },
+      "changes": [
+        "~ Outcome: leading, moves in weeks",
+        "~ Impact: lagging, moves in months",
+        "~ Target fades: it stays on the outcome"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The outcome moves fast enough to steer by; impact follows slowly.",
+        "nodes": [
+          { "id": "target", "status": "dim" },
+          { "id": "outcome", "status": "active", "pill": { "text": "leading", "tone": "good" } },
+          { "id": "impact", "status": "warn", "pill": { "text": "lagging", "tone": "warn" } }
+        ],
+        "edges": [
+          { "id": "target>outcome", "status": "dim" },
+          { "id": "outcome>impact", "status": "normal", "packet": { "kind": "secret", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Check after launch, then adjust",
+      "chapter": "how",
+      "body": [
+        "Put check dates in the calendar before launch: 2, 4 and 8 weeks. At week 4 you see 8%, so you, Lena and Omar (your designer) call five cafés. Staff never heard about swaps, and owners missed the approval.",
+        "The team adds a push nudge and one-tap approve. Four weeks later, 31% of swaps happen in the app."
+      ],
+      "changes": [
+        "− Output, Outcome, Impact, Target: back to Shiftly",
+        "+ Theo, Rosa, Shiftly, Lena, Analytics, You return",
+        "~ Swaps in app 8% → 31%",
+        "~ Theo swaps in the app; fewer texts to Rosa"
+      ],
+      "metrics": {
+        "swaps": { "value": 31, "tone": "warn" }
+      },
+      "scene": {
+        "caption": "You read the numbers on a set date, then the team adjusts the feature.",
+        "nodes": [
+          { "id": "theo", "x": 1.0, "y": 1.5, "label": "Theo", "icon": "phone", "kind": "person", "status": "active" },
+          { "id": "rosa", "x": 1.0, "y": 5.5, "label": "Rosa", "icon": "user", "kind": "person" },
+          { "id": "shiftly", "x": 5.0, "y": 3.5, "label": "Shiftly", "icon": "calendar", "kind": "server" },
+          { "id": "lena", "x": 9.0, "y": 3.5, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "analytics", "x": 5.0, "y": 7.2, "label": "Analytics", "icon": "chart", "kind": "data", "pill": { "text": "31% in app", "tone": "warn" } },
+          { "id": "you", "x": 9.0, "y": 7.2, "label": "You", "icon": "id-card", "kind": "person", "status": "active" }
+        ],
+        "edges": [
+          { "from": "theo", "to": "rosa", "label": "text", "style": "dotted", "status": "dim" },
+          { "from": "theo", "to": "shiftly", "label": "swap", "packet": { "kind": "request" } },
+          { "from": "rosa", "to": "shiftly", "status": "dim" },
+          { "from": "lena", "to": "shiftly", "packet": { "kind": "job" } },
+          { "from": "shiftly", "to": "analytics", "packet": { "kind": "data" } },
+          { "from": "analytics", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "The swaps outcome, written down",
+      "chapter": "example",
+      "body": [
+        "Here is what you should have written before Lena's team started. It fits on half a page and goes at the top of the spec.",
+        "It names the behaviour, the number, the baseline, the target, the slow business result you expect, and when you will look."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "Outcome statement: in-app shift swaps",
+        "code": "We believe in-app swaps will stop staff texting\nowners, and cut owner time on the rota.\n\nOutcome:  staff swap shifts in Shiftly, not by text\nMetric:   % of shift swaps done in the app\n          (all swaps in active cafés, per week)\nBaseline: 0% today\nTarget:   60% within 8 weeks of launch\nAlso:     owner rota time 3 → 2 hours a week\n          (survey of 30 owners, before and after)\nImpact:   churn 4% → 3.5% a month in two quarters\n          (lagging; we check it, we do not steer by it)\nChecks:   weeks 2, 4, 8 after launch (owner: PM)\nIf under 20% at week 4: call 5 cafés, then adjust.",
+        "caption": "Outcome, metric, baseline, target, impact and check dates, agreed before any code."
+      },
+      "changes": [
+        "~ Same story, now written as an outcome statement",
+        "~ Analytics: where every number in it will come from"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Every line of the statement points at a number in Analytics.",
+        "nodes": [
+          { "id": "theo", "status": "normal" },
+          { "id": "you", "status": "normal" },
+          { "id": "analytics", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "Counting taps is still counting output",
+      "chapter": "watch-out",
+      "body": [
+        "A common trap: pick a number that rises on its own after launch, like taps on the new Swap button. It goes up every time, even when people give up halfway.",
+        "That is a <span class=\"term\">vanity metric</span>. Count the finished behaviour, completed swaps, not the clicks on the way to it."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "If a metric would look good whether or not the feature helped anyone, it is output in disguise. The team will celebrate it, and churn will tell the truth two quarters later."
+      },
+      "changes": [
+        "~ Analytics: taps on Swap, a vanity metric",
+        "~ Theo taps Swap, but the swap is not finished"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Taps climb while finished swaps do not.",
+        "nodes": [
+          { "id": "analytics", "status": "warn", "pill": { "text": "taps up", "tone": "warn" } },
+          { "id": "theo", "status": "warn" },
+          { "id": "lena", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "theo>shiftly", "status": "warn" },
+          { "id": "lena>shiftly", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Recap in one breath",
+      "chapter": "recap",
+      "body": [
+        "Shipping swaps was output. The point was an outcome: staff swapping in the app, owners spending less time on the rota. Churn is the impact, and it lags.",
+        "So name the outcome metric, baseline and target before building, steer by the leading number, check on set dates, and adjust until it moves."
+      ],
+      "changes": [
+        "~ Analytics: back to finished swaps, 31% in app",
+        "~ Theo and Rosa: swaps flow through Shiftly"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Swaps now flow through Shiftly, measured by what people really do.",
+        "nodes": [
+          { "id": "analytics", "status": "ok", "pill": { "text": "31% in app", "tone": "warn" } },
+          { "id": "theo", "status": "ok" },
+          { "id": "rosa", "status": "ok" },
+          { "id": "lena", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "theo>shiftly", "status": "ok" },
+          { "id": "rosa>shiftly", "status": "normal", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "lena>shiftly", "status": "normal" }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Lena reports that shift swaps are deployed, on time, with zero bugs. Priya (Head of Product) asks: \"Did it work?\" What is your best answer?",
+      "options": [
+        { "text": "Yes. It shipped on schedule with no bugs.", "why": "That describes output. It says the team delivered, not that staff changed how they swap shifts." },
+        { "text": "Not yet known. We check the share of swaps done in the app against our 60% target at week 2, 4 and 8.", "correct": true, "why": "Success is the outcome moving. You name the metric, the target and when you will know." },
+        { "text": "We will know next month, when we see whether churn dropped.", "why": "Churn is lagging and has many causes. It will not move in a month and cannot tell you if this one feature worked." }
+      ]
+    },
+    {
+      "question": "Before building payroll export, you write its success measure. Which is the best outcome metric?",
+      "options": [
+        { "text": "Payroll export shipped by the end of the quarter.", "why": "A delivery date is output. It can be hit while no owner ever uses the export." },
+        { "text": "Churn falls from 4% to 3% a month.", "why": "That is impact: worth tracking, but slow and driven by many things. You cannot steer the feature week to week by it." },
+        { "text": "Share of active cafés that export payroll each pay period: 0% today, 40% within two months.", "correct": true, "why": "It counts a real change in owner behaviour, has a baseline and a dated target, and moves soon enough to steer by." }
+      ]
+    },
+    {
+      "question": "Two weeks after launch, taps on the new Swap button are up sharply, but completed swaps in the app are flat. Marco (the sales lead) wants to announce the feature as a hit. What do you do?",
+      "options": [
+        { "text": "Hold the announcement and find where people drop off between tapping Swap and a finished swap.", "correct": true, "why": "Taps are a vanity metric here. The gap between taps and finished swaps is exactly where the problem, and the next fix, is." },
+        { "text": "Announce it. Rising taps show strong interest.", "why": "Interest that never turns into finished swaps does not save owners any time. Taps rise even when people give up." },
+        { "text": "Roll the feature back, since it clearly failed.", "why": "Two weeks of data shows a problem to understand, not a verdict. Find out why swaps stall before deciding anything." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Output</b> is what you ship, an <b>outcome</b> is a change in what customers do, and <b>impact</b> is the business result. Shipping is only a bet on the other two.",
+    "Before building, write the <b>outcome metric</b>, its baseline, a target and a date. That is the definition of done for the bet.",
+    "Steer by a <b>leading indicator</b> that moves in weeks; confirm with <b>lagging</b> ones like churn each quarter.",
+    "Put post-launch check dates in the calendar, and plan to adjust when the number does not move.",
+    "Count finished behaviour, not taps or views. A metric that rises whether or not anyone was helped is a <b>vanity metric</b>."
+  ]
+}

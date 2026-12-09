@@ -1,0 +1,315 @@
+{
+  "id": "meet-shiftly",
+  "title": "Meet Shiftly, the product you now own",
+  "summary": "Start here: the scheduling app every lesson builds on, its customers and your team, introduced one at a time.",
+  "minutes": 5,
+  "level": "beginner",
+  "youWillLearn": [
+    "What <b>Shiftly</b> is, and who <b>Rosa</b> and <b>Theo</b> are",
+    "Who you work with: <b>Lena</b>, <b>Omar</b>, <b>Priya</b>, <b>Marco</b> and <b>Support</b>",
+    "How feedback, requests and data reach you, and what you do with them"
+  ],
+  "glossary": {
+    "rota": "The weekly plan of who works which shift. Also called a schedule or roster.",
+    "subscription": "A price paid again every month for as long as the customer keeps using the product.",
+    "engineering lead": "The senior engineer who runs a team's technical work: how things are built, and by whom.",
+    "product designer": "The person who works out what a product's screens look like and how people move through them.",
+    "product manager": "The person who decides what a team builds next and why, and owns whether it worked.",
+    "product strategy": "Where the product should be in a year or two, and the few big bets that get it there.",
+    "usage data": "Records of what people actually do in the product: which screens they open, which buttons they press, how long things take."
+  },
+  "metrics": [
+    { "id": "hours", "label": "Rota time", "icon": "clock", "unit": "h/week" },
+    { "id": "cafes", "label": "Paying cafés", "icon": "users" },
+    { "id": "price", "label": "Price", "icon": "money", "unit": "/ mo" }
+  ],
+  "steps": [
+    {
+      "title": "This is Shiftly, and this is Rosa",
+      "chapter": "setup",
+      "body": [
+        "In this course you work on one product: <b>Shiftly</b>, an app that plans shifts for small cafés and restaurants.",
+        "<b>Rosa</b> owns Rosa's Café and its 14 staff. Each week she builds the <span class=\"term\">rota</span>, the shift plan, in Shiftly on the web. It takes her about 3 hours."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Every lesson starts from this cast. If a later lesson loses you, come back here."
+      },
+      "metrics": { "hours": 3 },
+      "scene": {
+        "caption": "Rosa builds her café's weekly rota in Shiftly.",
+        "nodes": [
+          { "id": "rosa", "x": 1.2, "y": 3.6, "label": "Rosa", "icon": "user", "kind": "person", "status": "active" },
+          { "id": "shiftly", "x": 5.0, "y": 3.6, "label": "Shiftly", "icon": "calendar", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "rosa", "to": "shiftly", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Theo sees his shifts on his phone",
+      "chapter": "how",
+      "body": [
+        "<b>Theo</b> is a barista at Rosa's. He uses Shiftly's phone app to see his shifts and clock in when he arrives.",
+        "So Shiftly has two faces: the web app for owners like Rosa, and the phone app for their staff."
+      ],
+      "changes": [
+        "+ Theo: a barista at Rosa's, on the phone app"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The rota Rosa builds reaches Theo's phone.",
+        "nodes": [
+          { "id": "rosa", "status": "normal" },
+          { "id": "theo", "x": 8.8, "y": 3.6, "label": "Theo", "icon": "phone", "kind": "person", "status": "active" }
+        ],
+        "edges": [
+          { "from": "shiftly", "to": "theo", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Rosa is one of 1,200 cafés",
+      "chapter": "how",
+      "body": [
+        "Rosa is not alone. About <b>1,200 cafés</b> use Shiftly, and each pays <b>$49 a month</b> as a <span class=\"term\">subscription</span>. That money pays the roughly 40 people who work at Shiftly.",
+        "When this course says customers, it means these cafés. Rosa is one typical example, not all of them."
+      ],
+      "changes": [
+        "+ Cafés: all paying customers, drawn as one crowd",
+        "+ Paying cafés: 1,200, and Price: $49 a month",
+        "~ Rosa and Theo step back for a moment"
+      ],
+      "metrics": { "cafes": 1200, "price": "$49" },
+      "scene": {
+        "extends": "previous",
+        "caption": "Every café pays Shiftly a monthly fee.",
+        "nodes": [
+          { "id": "rosa", "status": "dim" },
+          { "id": "theo", "status": "dim" },
+          { "id": "cafes", "x": 5.0, "y": 7.2, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd", "status": "active" }
+        ],
+        "edges": [
+          { "id": "rosa>shiftly", "status": "dim", "packet": false },
+          { "id": "shiftly>theo", "status": "dim", "packet": false },
+          { "from": "cafes", "to": "shiftly", "packet": { "kind": "secret", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Support hears every complaint",
+      "chapter": "how",
+      "body": [
+        "When something breaks or annoys a café, they write to <b>Support</b>, the team that answers customers. Support hears every complaint, every day.",
+        "That makes Support one of your best sources of truth about what hurts. Many product ideas start as a pattern in their tickets."
+      ],
+      "changes": [
+        "+ Support: the team that answers every café"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Complaints flow from cafés to Support.",
+        "nodes": [
+          { "id": "cafes", "status": "normal" },
+          { "id": "support", "x": 8.8, "y": 7.2, "label": "Support", "icon": "chat", "kind": "external", "status": "active" }
+        ],
+        "edges": [
+          { "from": "cafes", "to": "support", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Marco brings the big-customer asks",
+      "chapter": "how",
+      "body": [
+        "<b>Marco</b> leads sales. He signs new cafés and talks to the biggest ones, like a chain with 30 locations.",
+        "Big customers ask for big things, so Marco often arrives with a request and a deadline: \"They will sign if we add payroll export.\""
+      ],
+      "changes": [
+        "+ Marco: sales lead, brings big-customer requests"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Requests from big customers reach Marco.",
+        "nodes": [
+          { "id": "support", "status": "normal" },
+          { "id": "marco", "x": 1.2, "y": 7.2, "label": "Marco", "icon": "handshake", "kind": "external", "status": "active" }
+        ],
+        "edges": [
+          { "from": "cafes", "to": "marco", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Inside Shiftly: your team",
+      "chapter": "how",
+      "body": [
+        "Now we zoom inside the company. <b>Lena</b> is the <span class=\"term\">engineering lead</span> on your team: she and her engineers build and run the code.",
+        "<b>Omar</b> is the team's <span class=\"term\">product designer</span>: he works out how the screens look and how Rosa and Theo move through them."
+      ],
+      "changes": [
+        "− Rosa, Theo, Cafés, Support and Marco: we zoom inside",
+        "+ Lena: engineering lead on your team",
+        "+ Omar: product designer on your team"
+      ],
+      "scene": {
+        "caption": "Lena and Omar build Shiftly together.",
+        "nodes": [
+          { "id": "shiftly", "x": 9.0, "y": 3.6, "label": "Shiftly", "icon": "calendar", "kind": "server" },
+          { "id": "lena", "x": 5.2, "y": 3.6, "label": "Lena", "icon": "code", "kind": "server", "status": "active" },
+          { "id": "omar", "x": 5.2, "y": 7.0, "label": "Omar", "icon": "pencil", "kind": "client", "status": "active" }
+        ],
+        "edges": [
+          { "from": "lena", "to": "shiftly", "packet": { "kind": "job" } },
+          { "from": "omar", "to": "lena", "packet": { "kind": "job", "speed": "slow" } }
+        ],
+        "zones": [
+          { "id": "team", "x": 0.2, "y": 2.4, "w": 6.6, "h": 5.6, "label": "Your team" }
+        ]
+      }
+    },
+    {
+      "title": "And this is you, the new PM",
+      "chapter": "how",
+      "body": [
+        "<b>You</b> were a backend engineer on Lena's team until last week. Now you are the team's <span class=\"term\">product manager</span>, or PM.",
+        "You still sit with Lena and Omar. But the work changes: they own <b>how</b> things get built, and you own <b>what</b> gets built next, and why."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: you know the code, so you want to open it and fix things yourself. PM instinct: your value now is picking the right problem. Lena's team builds; you make sure it is worth building."
+      },
+      "changes": [
+        "+ You: the team's new PM, ex-backend engineer"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "You join the team, next to Lena and Omar.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "omar", "status": "normal" },
+          { "id": "you", "x": 1.4, "y": 3.6, "label": "You", "icon": "id-card", "kind": "person", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "lena" }
+        ]
+      }
+    },
+    {
+      "title": "Priya, your manager",
+      "chapter": "how",
+      "body": [
+        "<b>Priya</b> is Head of Product and your manager. She leads all of Shiftly's PMs and owns the <span class=\"term\">product strategy</span>: where Shiftly should be in a year.",
+        "She will not tell you what to build each week. She expects you to decide, explain your reasons and own the results."
+      ],
+      "changes": [
+        "+ Priya: Head of Product, your manager"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Priya sets the direction; you decide the next step.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "priya", "x": 1.4, "y": 0.4, "label": "Priya", "icon": "graduation-cap", "kind": "neutral", "status": "active" }
+        ],
+        "edges": [
+          { "from": "priya", "to": "you" }
+        ]
+      }
+    },
+    {
+      "title": "Three streams land on your desk",
+      "chapter": "example",
+      "body": [
+        "<b>Support</b> forwards complaints. <b>Marco</b> brings requests from big customers. <b>Analytics</b>, Shiftly's <span class=\"term\">usage data</span> and dashboards, shows what cafés actually do.",
+        "Each stream is partial. Support hears the loudest cafés, Marco the biggest. Data shows what people do, but not why. Here is your first Monday."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "inbox-monday.txt",
+        "code": "Support   14 tickets this week:\n          \"Staff swap shifts by text. I fix the\n           rota by hand every time.\"\n\nMarco     \"Bean & Co (30 cafés) will sign if we\n           add payroll export. Can we promise\n           it by Friday?\"\n\nAnalytics Owners spend 3.1 h a week on the rota.\n          Most rotas start from a blank week.\n\nLena      \"Sprint planning is Thursday.\n           What is top of the list?\"",
+        "caption": "Your inbox on day one. None of it is a decision yet."
+      },
+      "changes": [
+        "− Shiftly, Omar and Priya: out of view",
+        "+ Support and Marco: back, now sending to you",
+        "+ Analytics: usage data and dashboards",
+        "+ Lena asks you what comes next"
+      ],
+      "scene": {
+        "caption": "Feedback, requests and data all flow to you.",
+        "nodes": [
+          { "id": "you", "x": 5.2, "y": 3.8, "label": "You", "icon": "id-card", "kind": "person", "status": "active" },
+          { "id": "support", "x": 1.4, "y": 3.8, "label": "Support", "icon": "chat", "kind": "external" },
+          { "id": "marco", "x": 5.2, "y": 0.4, "label": "Marco", "icon": "handshake", "kind": "external" },
+          { "id": "analytics", "x": 5.2, "y": 7.4, "label": "Analytics", "icon": "chart", "kind": "data" },
+          { "id": "lena", "x": 9.0, "y": 3.8, "label": "Lena", "icon": "code", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "support", "to": "you", "packet": { "kind": "data" } },
+          { "from": "marco", "to": "you", "packet": { "kind": "request" } },
+          { "from": "analytics", "to": "you", "packet": { "kind": "data", "speed": "slow" } },
+          { "from": "lena", "to": "you", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Your job: decide what gets built next",
+      "chapter": "recap",
+      "body": [
+        "Rosa builds the rota, Theo works it, and 1,200 cafés pay for it. Support, Marco and Analytics tell you what they say and what they do.",
+        "Your job is to turn all of it into <b>one clear decision</b>: what the team builds next, and why. The rest of the course shows you how."
+      ],
+      "changes": [
+        "~ Lena's question becomes your answer: a decision",
+        "~ Lena: ready to build"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Everything flows in; one decision flows out to the team.",
+        "remove": ["lena>you"],
+        "nodes": [
+          { "id": "lena", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "lena", "label": "decision", "packet": { "kind": "response" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Monday morning. Marco says a 30-café chain will sign if Shiftly adds payroll export by Friday. Lena asks what the team should build next. What is your job here?",
+      "options": [
+        { "text": "Tell Lena to start payroll export today, since a deal depends on it", "why": "That lets one stream decide for you. Marco hears the biggest customers, not all 1,200 cafés, and you have not checked Support or the data yet." },
+        { "text": "Weigh Marco's request against what Support and Analytics show, then decide and explain why", "correct": true, "why": "Deciding what comes next, with reasons, is the core of the PM job. Each stream is partial; together they show what matters most." },
+        { "text": "Ask Lena to estimate payroll export and let her team pick", "why": "Lena owns how things get built. Choosing what to build and why is now your job, so handing it back leaves the team without a decision." }
+      ]
+    },
+    {
+      "question": "You want to know how much time owners spend on the rota each week, across all cafés. Where do you look first?",
+      "options": [
+        { "text": "Ask Rosa", "why": "Rosa is a typical owner and worth talking to, but she is one café out of 1,200. Her answer is a story, not a measure." },
+        { "text": "Read Support's tickets", "why": "Support hears the owners who complain. The quiet ones, often the majority, never show up in tickets." },
+        { "text": "Check Analytics", "correct": true, "why": "Usage data covers every café, so it answers \"how much\" and \"how many\". Then talk to owners like Rosa to learn why." }
+      ]
+    },
+    {
+      "question": "A bug in the clock-in screen keeps annoying cafés. You know exactly which backend file to fix. What fits your new role best?",
+      "options": [
+        { "text": "Bring Lena the problem and how much it hurts cafés, and let the team plan the fix", "correct": true, "why": "You add what only you can: why it matters and how big it is. Lena's team owns the how, and your time goes to deciding what comes next." },
+        { "text": "Fix it yourself tonight, since you know the code best", "why": "This is the engineer instinct. It feels useful, but while you code, nobody is doing the PM work, and the team stops owning its own code." },
+        { "text": "Ignore it: bugs are engineering's business now", "why": "Bugs that hurt customers are product problems too. You still care; you act by making the impact clear, not by writing the fix." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Shiftly</b> plans shifts for small cafés: owners like <b>Rosa</b> build the weekly rota on the web, and staff like <b>Theo</b> use the phone app.",
+    "About <b>1,200 cafés</b> pay <b>$49 a month</b>. Rosa is one typical customer, not all of them.",
+    "Your team is <b>Lena</b> (engineering lead) and <b>Omar</b> (product designer). Your manager is <b>Priya</b>, Head of Product.",
+    "Information reaches you from <b>Support</b> (complaints), <b>Marco</b> (big-customer requests) and <b>Analytics</b> (what cafés actually do).",
+    "Your job as PM is to turn all of it into <b>one clear decision</b>: what the team builds next, and why."
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "id": "first-90-days",
+  "title": "Your first 90 days as a PM",
+  "summary": "How a new PM spends the first three months: learning customers, data, business and team, dodging the old-job traps, and landing one small win.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "The <b>four things</b> a new PM learns first: customers, data, business and team",
+    "Weekly habits that make you useful fast",
+    "The two traps for ex-engineers: staying the <b>best engineer</b> and becoming a <b>ticket-writer</b>",
+    "How to write a <b>30/60/90 plan</b> with one small first win"
+  ],
+  "glossary": {
+    "stakeholders": "People outside your team who depend on what your product does, like sales, support or finance.",
+    "continuous discovery": "Teresa Torres' name for talking to customers at least every week, so learning never stops between projects.",
+    "MRR": "Monthly recurring revenue: the money customers pay every month for their subscriptions.",
+    "churn": "The share of paying customers who cancel in a given period, usually a month.",
+    "1:1": "A regular, private conversation between two people at work, often 30 minutes every week or two.",
+    "30/60/90 plan": "A short written plan for a new role that says what you will learn, do and own by day 30, 60 and 90."
+  },
+  "metrics": [
+    { "id": "talks", "label": "Customer talks", "icon": "chat" },
+    { "id": "code", "label": "Hours in code", "icon": "code", "unit": "/ week" },
+    { "id": "numbers", "label": "Numbers known", "icon": "chart", "unit": "of 5" }
+  ],
+  "steps": [
+    {
+      "title": "Week one in your new PM seat",
+      "chapter": "setup",
+      "body": [
+        "Last Friday you were a backend engineer at Shiftly, the scheduling app 1,200 cafés pay $49 a month for. Today you are its newest PM.",
+        "Priya (Head of Product, your manager) hired you. Lena (the engineering lead) runs your team's engineers. The Backlog (the list of ideas and requests) is now yours."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "New to Shiftly? The short <b>Meet Shiftly</b> lesson at the start of this module introduces the company, its customers and your team."
+      },
+      "metrics": {
+        "talks": 0,
+        "code": 0,
+        "numbers": 0
+      },
+      "scene": {
+        "caption": "You sit between Priya, the Backlog and Lena's team.",
+        "nodes": [
+          { "id": "priya", "x": 6, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" },
+          { "id": "you", "x": 6, "y": 4, "label": "You", "icon": "id-card", "kind": "person", "status": "active" },
+          { "id": "backlog", "x": 10, "y": 4, "label": "Backlog", "icon": "list", "kind": "data" },
+          { "id": "lena", "x": 6, "y": 7.4, "label": "Lena", "icon": "code", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "priya", "to": "you", "style": "dotted" },
+          { "from": "you", "to": "backlog", "packet": { "kind": "job", "speed": "slow" } },
+          { "from": "backlog", "to": "lena", "route": "y-first", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Busy all week, and nothing learned",
+      "chapter": "problem",
+      "body": [
+        "Your first weeks fill up fast. You fix three bugs Lena's team had parked, and you groom the Backlog into tidy tickets. It feels productive: green checks, closed tickets.",
+        "On Friday Priya asks one question: \"What did you learn about our customers?\" You have no answer. You have not spoken to a single café."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: do work that ends in a merged PR, because that is how you knew it was a good day. PM instinct: early on, the job is to learn. A day with three customer calls and no code is a good day."
+      },
+      "changes": [
+        "~ Hours in code 0 → 20 / week",
+        "~ Customer talks still 0, now red",
+        "~ You: busy fixing bugs and grooming tickets",
+        "~ Priya asks: customers?"
+      ],
+      "metrics": {
+        "code": { "value": 20, "tone": "bad" },
+        "talks": { "value": 0, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Work pours out of you into code and tickets, while Priya's question waits.",
+        "nodes": [
+          { "id": "you", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "priya>you", "style": "solid", "label": "customers?", "packet": { "kind": "request" } },
+          { "id": "you>backlog", "packet": { "kind": "job", "speed": "fast" } },
+          { "from": "you", "to": "lena", "packet": { "kind": "job", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Four things to learn before you build",
+      "chapter": "idea",
+      "body": [
+        "Your first job is <b>learning</b>, in four areas: the 1,200 cafés, the data in Analytics (Shiftly's usage dashboards), the Business (how Shiftly earns money), and your team and <span class=\"term\">stakeholders</span>.",
+        "The list is adapted from Marty Cagan's book <em>Inspired</em>, which adds the market. The market can wait a few months. These four cannot."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Like joining a new codebase. Before you refactor anything, you read the code, run it and find out who owns what. Here the codebase is the company."
+      },
+      "changes": [
+        "− Priya and Backlog: off the map for now",
+        "+ 1,200 cafés (customers) and Analytics (usage data)",
+        "+ Business: how Shiftly earns its money",
+        "~ You at the centre; Lena stands for your team"
+      ],
+      "scene": {
+        "caption": "Four areas around you: customers, data, business, team.",
+        "nodes": [
+          { "id": "you", "x": 6, "y": 4, "label": "You", "icon": "id-card", "kind": "person", "status": "active" },
+          { "id": "cafes", "x": 2, "y": 4, "label": "1,200 cafés", "icon": "users", "kind": "person", "shape": "crowd" },
+          { "id": "analytics", "x": 10, "y": 4, "label": "Analytics", "icon": "chart", "kind": "data" },
+          { "id": "business", "x": 6, "y": 0.6, "label": "Business", "icon": "money", "kind": "neutral" },
+          { "id": "lena", "x": 6, "y": 7.4, "label": "Lena", "icon": "code", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "cafes", "to": "you", "style": "dashed" },
+          { "from": "analytics", "to": "you", "style": "dashed" },
+          { "from": "business", "to": "you", "style": "dashed" },
+          { "from": "lena", "to": "you", "style": "dashed" }
+        ]
+      }
+    },
+    {
+      "title": "Customers: hear them every week",
+      "chapter": "how",
+      "body": [
+        "Book at least one call a week with a café owner or their staff. Ask about the last time something went wrong, not which features they want. Teresa Torres calls this habit <span class=\"term\">continuous discovery</span>.",
+        "Also sit with Support (the team that answers every complaint) for an afternoon a week. You hear problems in customers' own words."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Ask Rosa to share her screen while she builds next week's rota. Twenty minutes of watching one owner work often shows you things no survey would."
+      },
+      "changes": [
+        "+ Support: the team that answers customer complaints",
+        "~ 1,200 cafés active: weekly calls flow to you",
+        "~ Analytics, Business and Lena dimmed",
+        "~ Customer talks 0 → 4"
+      ],
+      "metrics": {
+        "talks": { "value": 4, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Customer stories reach you directly and through Support.",
+        "nodes": [
+          { "id": "cafes", "status": "active" },
+          { "id": "support", "x": 2, "y": 7.4, "label": "Support", "icon": "chat", "kind": "external", "status": "active" },
+          { "id": "you", "status": "normal" },
+          { "id": "analytics", "status": "dim" },
+          { "id": "business", "status": "dim" },
+          { "id": "lena", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "cafes>you", "style": "solid", "status": "active", "packet": { "kind": "data" } },
+          { "from": "cafes", "to": "support", "packet": { "kind": "error", "speed": "slow" } },
+          { "id": "analytics>you", "status": "dim" },
+          { "id": "business>you", "status": "dim" },
+          { "id": "lena>you", "status": "dim" }
+        ]
+      }
+    },
+    {
+      "title": "Data: learn the key numbers by heart",
+      "chapter": "how",
+      "body": [
+        "Open Analytics and learn a few numbers by heart: how many cafés use Shiftly each week, how long owners spend on the rota, how many shifts get swapped.",
+        "Then ask Lena where each number comes from. Your debugging instinct helps here: check that each dashboard counts what its title says."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Keep the numbers on one page and look at them every Monday. When one moves and you cannot say why, you have found your next question."
+      },
+      "changes": [
+        "~ Analytics active: usage data flows to you",
+        "~ 1,200 cafés and Support dimmed",
+        "~ Numbers known 0 → 3 of 5"
+      ],
+      "metrics": {
+        "numbers": { "value": 3, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Usage data flows from Analytics to you.",
+        "nodes": [
+          { "id": "cafes", "status": "dim" },
+          { "id": "support", "status": "dim" },
+          { "id": "analytics", "status": "active" }
+        ],
+        "edges": [
+          { "id": "cafes>you", "status": "dim", "packet": false },
+          { "id": "cafes>support", "status": "dim", "packet": false },
+          { "id": "analytics>you", "style": "solid", "status": "active", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Business: how Shiftly earns its money",
+      "chapter": "how",
+      "body": [
+        "1,200 cafés pay $49 a month: about $59,000 of <span class=\"term\">MRR</span> (monthly recurring revenue). Learn what grows it, new cafés signing up, and what shrinks it: <span class=\"term\">churn</span>, cafés that cancel.",
+        "Ask Priya for the latest business review. Then you can ask of any idea: does it bring cafés in, or keep them from leaving?"
+      ],
+      "changes": [
+        "~ Business active, with its MRR on the block",
+        "~ Analytics dimmed",
+        "~ Numbers known 3 → 5 of 5"
+      ],
+      "metrics": {
+        "numbers": { "value": 5, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Business knowledge flows to you: what Shiftly earns and loses.",
+        "nodes": [
+          { "id": "analytics", "status": "dim" },
+          { "id": "business", "status": "active", "pill": "$59k MRR" }
+        ],
+        "edges": [
+          { "id": "analytics>you", "status": "dim", "packet": false },
+          { "id": "business>you", "style": "solid", "status": "active", "packet": { "kind": "secret" } }
+        ]
+      }
+    },
+    {
+      "title": "Team: a 1:1 with everyone you need",
+      "chapter": "how",
+      "body": [
+        "Now zoom in on people. Set up a <span class=\"term\">1:1</span> with Lena, with Omar (your product designer) and with Marco (the sales lead, who brings big-customer requests).",
+        "Ask each one: what works, what hurts, and what do you need from a PM? Lena knows where the code is fragile. Marco knows why deals are lost."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "End every 1:1 with the same question: who else should I talk to? Each conversation hands you the next one, and in a few weeks you have mapped the company."
+      },
+      "changes": [
+        "− 1,200 cafés, Support, Analytics, Business: zoom into people",
+        "+ Omar: product designer on your team",
+        "+ Marco: sales lead, brings big-customer requests",
+        "~ Lena active: regular 1:1s with you"
+      ],
+      "scene": {
+        "caption": "Regular 1:1s connect you to Omar, Lena and Marco.",
+        "nodes": [
+          { "id": "you", "x": 6, "y": 4, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "omar", "x": 2, "y": 4, "label": "Omar", "icon": "pencil", "kind": "client", "status": "active" },
+          { "id": "marco", "x": 10, "y": 4, "label": "Marco", "icon": "handshake", "kind": "external", "status": "active" },
+          { "id": "lena", "x": 6, "y": 7.4, "label": "Lena", "icon": "code", "kind": "server", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "omar", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "from": "you", "to": "marco", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "from": "you", "to": "lena", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Your 30/60/90 plan, with one small win",
+      "chapter": "example",
+      "body": [
+        "Write your ramp-up down as a <span class=\"term\">30/60/90 plan</span> and agree it with Priya. Days 1-30: learn. Days 31-60: ship a <b>first small win</b>. Days 61-90: own a bigger problem.",
+        "A good first win is small, wanted by real customers, and measurable. Here: Support's top ticket, owners who cannot find how to copy last week's rota."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Michael Watkins' book <em>The First 90 Days</em> calls these <b>early wins</b>: small results that build trust, so people back you on bigger bets later."
+      },
+      "code": {
+        "language": "text",
+        "filename": "30-60-90-plan.md",
+        "code": "30/60/90 plan: new PM, Scheduling team\nAgreed with Priya; reviewed together every 2 weeks\n\nDays 1-30: learn\n- 1+ customer call a week; 1 afternoon a week with Support\n- Know 5 numbers: weekly active cafés, rota hours,\n  swaps a week, MRR, monthly churn\n- 1:1s with Lena, Omar, Marco; ask who else to meet\n\nDays 31-60: first small win\n- Fix Support's top ticket: \"can't find copy last week\"\n- Success: those tickets halve within 4 weeks of release\n\nDays 61-90: own a problem\n- Pick one customer problem with Lena and Omar\n- Write the outcome to move, not a feature list\n- Code: read PRs to learn; never own a ticket",
+        "caption": "One page. The first win is picked from what Support and the calls showed you."
+      },
+      "changes": [
+        "− You, Omar, Marco, Lena: we zoom into your plan",
+        "+ Days 1-30, Days 31-60, Days 61-90: the plan",
+        "+ Priya: Head of Product, agrees the plan",
+        "~ Days 31-60 marked as the first win"
+      ],
+      "scene": {
+        "caption": "Three stages of the plan, agreed with Priya; the middle one holds the first win.",
+        "zones": [
+          { "id": "plan", "x": 1.6, "y": 0.5, "w": 2.8, "h": 6.9, "label": "Your plan" }
+        ],
+        "nodes": [
+          { "id": "d30", "x": 3, "y": 1.7, "label": "Days 1-30", "icon": "search", "kind": "data", "shape": "tile" },
+          { "id": "d60", "x": 3, "y": 4, "label": "Days 31-60", "icon": "check", "kind": "data", "shape": "tile", "status": "active", "pill": { "text": "first win", "tone": "good" } },
+          { "id": "d90", "x": 3, "y": 6.3, "label": "Days 61-90", "icon": "rocket", "kind": "data", "shape": "tile" },
+          { "id": "priya", "x": 7.4, "y": 4, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" }
+        ],
+        "edges": [
+          { "from": "d60", "to": "priya", "label": "agree", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Two traps that feel like real work",
+      "chapter": "watch-out",
+      "body": [
+        "Trap one: staying the team's <b>best engineer</b>. You grab hard tickets and decide the \"how\", so Lena's team waits for you and nobody does the PM job.",
+        "Trap two: becoming a <b>ticket-writer</b>. You turn every request into a tidy Backlog item without asking why. Both feel productive. Neither tells you what to build."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Weekly test: list what you learned about customers, data, business and team. If that list is shorter than your list of closed tickets, you have slid back into the old job."
+      },
+      "changes": [
+        "− Priya, Days 1-30, Days 31-60, Days 61-90",
+        "+ You, Lena and Backlog: back on the map",
+        "~ You → Lena and You → Backlog: red, the two traps"
+      ],
+      "scene": {
+        "caption": "Both traps pull you away from customers and into the old job.",
+        "nodes": [
+          { "id": "you", "x": 6, "y": 4, "label": "You", "icon": "id-card", "kind": "person", "status": "warn" },
+          { "id": "backlog", "x": 10, "y": 4, "label": "Backlog", "icon": "list", "kind": "data" },
+          { "id": "lena", "x": 6, "y": 7.4, "label": "Lena", "icon": "code", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "you", "to": "lena", "label": "code", "status": "error", "packet": { "kind": "job", "speed": "fast" } },
+          { "from": "you", "to": "backlog", "label": "tickets", "status": "error", "packet": { "kind": "job", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: learn first, then win small",
+      "chapter": "recap",
+      "body": [
+        "A new PM's first job is learning: customers every week, the key numbers, how the business earns money, and what each teammate needs. Write it as a 30/60/90 plan with one small, measurable win.",
+        "Code and tickets will keep calling; they are the old job. By day 90, aim to be the person who knows Shiftly's customers best."
+      ],
+      "changes": [
+        "− Backlog",
+        "+ 1,200 cafés, Analytics, Business back; all four areas green",
+        "~ Hours in code 20 → 2 / week",
+        "~ Customer talks 4 → 12 by day 90"
+      ],
+      "metrics": {
+        "code": { "value": 2, "tone": "good" },
+        "talks": { "value": 12, "tone": "good" }
+      },
+      "scene": {
+        "caption": "All four areas feed what you know: customers, data, business, team.",
+        "nodes": [
+          { "id": "you", "x": 6, "y": 4, "label": "You", "icon": "id-card", "kind": "person", "status": "ok" },
+          { "id": "cafes", "x": 2, "y": 4, "label": "1,200 cafés", "icon": "users", "kind": "person", "shape": "crowd", "status": "ok" },
+          { "id": "analytics", "x": 10, "y": 4, "label": "Analytics", "icon": "chart", "kind": "data", "status": "ok" },
+          { "id": "business", "x": 6, "y": 0.6, "label": "Business", "icon": "money", "kind": "neutral", "status": "ok" },
+          { "id": "lena", "x": 6, "y": 7.4, "label": "Lena", "icon": "code", "kind": "server", "status": "ok" }
+        ],
+        "edges": [
+          { "from": "cafes", "to": "you", "status": "ok", "packet": { "kind": "data" } },
+          { "from": "analytics", "to": "you", "status": "ok", "packet": { "kind": "data" } },
+          { "from": "business", "to": "you", "status": "ok", "packet": { "kind": "secret" } },
+          { "from": "lena", "to": "you", "status": "ok", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Week three. Lena's team is stuck on a nasty bug in sync code you wrote two years ago. You could fix it in an afternoon. What do you do?",
+      "options": [
+        { "text": "Fix it yourself. You are fastest, and the team is blocked.", "why": "This is trap one. The team learns to wait for you, the code stays yours, and your customer calls slip again." },
+        { "text": "Pair with one engineer for an hour to share what you know, then go to your customer call.", "correct": true, "why": "Your context unblocks the team, the knowledge moves to someone who owns the code, and your PM work still happens." },
+        { "text": "Decline. You are a PM now, so code is not your problem.", "why": "Refusing to share context you alone have costs the team days and costs you trust. Help, but do not take the ticket." }
+      ]
+    },
+    {
+      "question": "Priya asks you to pick a first win for days 31-60 of your plan. Which one fits best?",
+      "options": [
+        { "text": "Rebuild the rota editor, which everyone agrees is old and slow.", "why": "Too big for a few weeks, and \"old and slow\" is not yet a measured customer problem. It is a candidate for later, after discovery." },
+        { "text": "Payroll export, the biggest customer request, promised to Marco's largest prospect.", "why": "Important, but large and risky. A first win should be small enough to finish and learn from, not a multi-month bet made in week five." },
+        { "text": "Fix Support's top ticket, owners who cannot find how to copy last week's rota, and track those tickets.", "correct": true, "why": "Small, wanted by real customers, and measurable. It builds trust with the team, Support and Priya." }
+      ]
+    },
+    {
+      "question": "End of week two. Which week shows the best ramp-up?",
+      "options": [
+        { "text": "Three café calls, an afternoon with Support, and 1:1s with Lena and Marco. No code.", "correct": true, "why": "It covers customers and team, and the calls will lead you to the data and business questions next. Learning is the job right now." },
+        { "text": "Forty Backlog tickets groomed into detailed specs, ready for the next sprint.", "why": "This is trap two, the ticket-writer. Tidy tickets about problems you have not checked with a single customer." },
+        { "text": "Every Analytics dashboard read end to end. Calls skipped, since the data covers all 1,200 cafés.", "why": "Numbers show what happens, not why. You need both: the data points you at a question, customers answer it." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "In your first 90 days the job is <b>learning</b>: customers, data, business, and your team and stakeholders.",
+    "Talk to a customer <b>every week</b> and sit with Support. Ask about real past events, not wished-for features.",
+    "Know your <b>key numbers</b> by heart, and where each one comes from.",
+    "Watch for two traps: staying the team's <b>best engineer</b> and becoming a <b>ticket-writer</b>. Both feel productive; neither is the PM job.",
+    "Write a <b>30/60/90 plan</b> with one small, measurable first win, and agree it with your manager."
+  ]
+}

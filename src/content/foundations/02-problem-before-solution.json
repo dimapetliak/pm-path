@@ -1,0 +1,389 @@
+{
+  "id": "problem-before-solution",
+  "title": "Problem before solution",
+  "summary": "Rosa asks for a group chat. You learn to find the problem under a feature request, and why the right fix is often smaller than the one requested.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "Why customers bring <b>solutions</b>, and why that is a clue, not a spec",
+    "How to ask about <b>past behavior</b> instead of opinions about the future",
+    "How to dig with <b>why</b> until you reach a cost you can measure",
+    "How to keep <b>problem</b>, <b>need</b> and <b>solution</b> apart, and find several solutions for one need"
+  ],
+  "glossary": {
+    "rota": "The weekly plan of which staff member works which shift.",
+    "feature request": "A customer asking for a specific thing to be built, usually phrased as the solution they imagine.",
+    "past behavior": "What a person actually did in a real, recent situation, as opposed to what they say they would do.",
+    "Mom Test": "Rob Fitzpatrick's rules for customer interviews: ask about specific past events, not opinions, so even someone who loves you cannot mislead you.",
+    "five whys": "Asking why again and again, from Toyota's factories, until you reach a cause worth fixing rather than a symptom.",
+    "problem": "What goes wrong today in the customer's world, described without any feature in it.",
+    "need": "What the customer is trying to get done; it stays the same whichever solution you pick.",
+    "solution": "One possible way to meet a need. There are always several.",
+    "Jobs to be Done": "Clayton Christensen's idea that customers hire a product to get a job done; the job is the need, the product is one way to do it.",
+    "opportunity solution tree": "Teresa Torres' diagram linking an outcome to customer needs, and each need to several possible solutions."
+  },
+  "metrics": [
+    { "id": "rota", "label": "Rota hours", "icon": "clock", "unit": "/ week" },
+    { "id": "noshow", "label": "Monthly no-shows", "icon": "alert" },
+    { "id": "build", "label": "Build estimate", "icon": "code", "unit": "weeks" }
+  ],
+  "steps": [
+    {
+      "title": "Rosa, her rota and you",
+      "chapter": "setup",
+      "body": [
+        "Rosa owns Rosa's Café and its 14 staff. Every week she builds the <span class=\"term\">rota</span> (who works which shift) in Shiftly, the scheduling app. It takes her about 3 hours, and last month 4 shifts were no-shows.",
+        "You are Shiftly's new PM, a backend engineer until last month. Rosa has booked a call with you."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "New to Shiftly? The short <b>Meet Shiftly</b> lesson at the start of this module introduces the product, Rosa and your team."
+      },
+      "metrics": {
+        "rota": 3,
+        "noshow": 4,
+        "build": "–"
+      },
+      "scene": {
+        "caption": "Rosa builds her rota in Shiftly. You, the new PM, are about to talk to her.",
+        "nodes": [
+          { "id": "rosa", "x": 4.6, "y": 4.0, "label": "Rosa", "icon": "user", "kind": "person" },
+          { "id": "shiftly", "x": 4.6, "y": 0.5, "label": "Shiftly", "icon": "calendar", "kind": "server" },
+          { "id": "you", "x": 8.4, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "rosa", "to": "shiftly", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Rosa asks for a group chat",
+      "chapter": "problem",
+      "body": [
+        "On the call Rosa is clear: \"Add a group chat to the app. My staff need to talk to each other.\"",
+        "Your engineer reflex kicks in. You take it to Lena (the engineering lead on your team). She sketches channels, push notifications and moderation, and estimates 8 weeks."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "An engineer hears a request and starts sizing it: data model, edge cases, estimate. A PM first asks what goes wrong in the customer's day. A precise estimate for the wrong thing is still waste."
+      },
+      "changes": [
+        "+ Rosa's request to you: a group chat",
+        "+ Lena: the engineering lead on your team",
+        "~ Build estimate – → 8 weeks"
+      ],
+      "metrics": {
+        "build": { "value": 8, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Rosa's request goes straight from you to Lena, who sizes it.",
+        "nodes": [
+          { "id": "shiftly", "status": "dim" },
+          { "id": "lena", "x": 8.4, "y": 7.4, "label": "Lena", "icon": "code", "kind": "server", "status": "active" }
+        ],
+        "edges": [
+          { "id": "rosa>shiftly", "status": "dim", "packet": false },
+          { "from": "rosa", "to": "you", "label": "group chat", "packet": { "kind": "request" } },
+          { "from": "you", "to": "lena", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "A request is a solution in disguise",
+      "chapter": "idea",
+      "body": [
+        "Customers rarely bring problems. They bring <b>solutions</b>: their best guess at a fix, phrased as a feature. A <span class=\"term\">feature request</span> is a clue, not a spec.",
+        "Your job is to find the <b>problem</b> under it. Until you can say what goes wrong, for whom and how often, any estimate is premature."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "A patient says \"I need antibiotics.\" A good doctor still asks about the symptoms first. The patient is the expert on how it hurts; the doctor owns the diagnosis."
+      },
+      "changes": [
+        "+ Problem: the real cause, not known yet",
+        "~ Lena and her estimate fade: on hold"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Under Rosa's request sits a problem nobody has named yet.",
+        "nodes": [
+          { "id": "lena", "status": "dim" },
+          { "id": "problem", "x": 4.6, "y": 7.4, "label": "Problem", "icon": "search", "kind": "neutral", "status": "warn", "pill": "unknown" }
+        ],
+        "edges": [
+          { "id": "you>lena", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Ask about the last time it hurt",
+      "chapter": "how",
+      "body": [
+        "Do not ask \"Would you use a chat?\" People are polite and bad at predicting. Ask about <span class=\"term\">past behavior</span>: \"Tell me about the last time your staff needed to reach each other.\"",
+        "Rosa remembers Saturday. At 11 p.m. Theo (a barista who uses the phone app) texted her to swap his Sunday shift. Two more texts followed."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "This is the heart of <span class=\"term\" data-term=\"Mom Test\">The Mom Test</span>, Rob Fitzpatrick's book on customer interviews: ask about specific past events, not opinions about the future. Facts about last week are hard to fake."
+      },
+      "changes": [
+        "+ Theo: a barista at Rosa's, uses the phone app",
+        "+ Theo's late-night swap texts to Rosa"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A real Saturday: Theo texts Rosa to swap a shift.",
+        "nodes": [
+          { "id": "theo", "x": 0.8, "y": 4.0, "label": "Theo", "icon": "phone", "kind": "person", "status": "active" }
+        ],
+        "edges": [
+          { "from": "theo", "to": "rosa", "packet": { "kind": "request", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Ask why until you reach the cost",
+      "chapter": "how",
+      "body": [
+        "Then ask why, more than once. Why a chat? \"So staff sort swaps out themselves.\" Why does that matter? \"Every swap is a text to me, then I fix the rota by hand.\" And when you miss one?",
+        "\"Somebody doesn't turn up.\" Now you see it: the problem is <b>shift swaps</b>, and it costs hours and no-shows."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "You know this move from incident postmortems. The <span class=\"term\">five whys</span>, from Toyota, keeps asking why until you reach a cause worth fixing. Stop at the cause that costs something, not at the first answer."
+      },
+      "changes": [
+        "~ Problem → Shift Swaps: texts, hand edits, no-shows",
+        "~ Rosa's hand edits in Shiftly come into focus",
+        "~ Rota hours and Monthly no-shows turn red"
+      ],
+      "metrics": {
+        "rota": { "value": 3, "tone": "bad" },
+        "noshow": { "value": 4, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Theo texts Rosa, Rosa edits Shiftly by hand: that is the real problem.",
+        "nodes": [
+          { "id": "theo", "status": "normal" },
+          { "id": "shiftly", "status": "warn" },
+          { "id": "problem", "label": "Shift Swaps", "status": "error", "pill": null }
+        ],
+        "edges": [
+          { "id": "rosa>shiftly", "status": "warn", "label": "hand edits", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Problem, need, solution: keep them apart",
+      "chapter": "how",
+      "body": [
+        "Zoom in and split the request in three. The <span class=\"term\">problem</span>: what goes wrong today (swaps by text, hand edits, no-shows). The <span class=\"term\">need</span>: swaps happen and the rota stays right, without Rosa in the middle.",
+        "The <span class=\"term\">solution</span> is one way to meet the need. Group chat is one candidate, not the answer."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "<span class=\"term\">Jobs to be Done</span>, Clayton Christensen's idea, calls the need the \"job\" a customer hires a product to do. Jobs stay stable for years; solutions come and go."
+      },
+      "changes": [
+        "− Theo, Rosa, You, Lena and Shiftly: we zoom in",
+        "~ Shift Swaps renamed Problem",
+        "+ Need: swaps happen, the rota stays right",
+        "+ Group Chat: Rosa's proposed solution"
+      ],
+      "scene": {
+        "caption": "Problem leads to a need; the group chat is only one way to meet it.",
+        "nodes": [
+          { "id": "problem", "x": 1.2, "y": 4.0, "label": "Problem", "icon": "alert", "kind": "neutral", "status": "error", "pill": "swap texts" },
+          { "id": "need", "x": 5.0, "y": 4.0, "label": "Need", "icon": "check", "kind": "data", "status": "active", "pill": "no middleman" },
+          { "id": "chat", "x": 8.8, "y": 4.0, "label": "Group Chat", "icon": "chat", "kind": "client" }
+        ],
+        "edges": [
+          { "from": "problem", "to": "need" },
+          { "from": "need", "to": "chat", "style": "dashed" }
+        ]
+      }
+    },
+    {
+      "title": "One need, many solutions",
+      "chapter": "how",
+      "body": [
+        "Now brainstorm against the need, not the request. <b>Swap requests</b>: Theo asks, a colleague accepts, Rosa taps approve, the rota updates itself. <b>Open shifts</b>: Rosa posts a gap, anyone claims it.",
+        "A chat would still leave Rosa copying every agreed swap into the rota by hand. Lena sizes swap requests at 2 weeks."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Aim for at least three solutions per need. Teresa Torres' <span class=\"term\">opportunity solution tree</span> draws exactly this: each need branches into several solutions you can compare."
+      },
+      "changes": [
+        "+ Swap Request: staff ask, Rosa approves in one tap",
+        "+ Open Shifts: Rosa posts a gap, anyone claims it",
+        "~ Group Chat fades: it leaves the hand edits",
+        "~ Build estimate 8 → 2 weeks for swap requests"
+      ],
+      "metrics": {
+        "build": { "value": 2, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Three solutions hang off the same need. Swap requests fix it most directly.",
+        "nodes": [
+          { "id": "chat", "status": "dim" },
+          { "id": "swap", "x": 8.8, "y": 0.7, "label": "Swap Request", "icon": "refresh", "kind": "client", "status": "ok" },
+          { "id": "open", "x": 8.8, "y": 7.3, "label": "Open Shifts", "icon": "list", "kind": "client" }
+        ],
+        "edges": [
+          { "id": "need>chat", "status": "dim" },
+          { "from": "need", "to": "swap", "status": "ok" },
+          { "from": "need", "to": "open", "style": "dashed" }
+        ]
+      }
+    },
+    {
+      "title": "Your question list for the next calls",
+      "chapter": "example",
+      "body": [
+        "Before the next interviews, write your questions down. Good ones ask about the past, the details, and what people already do today.",
+        "Notice what is missing: no question mentions a chat, or any solution at all. You will show solutions later, once the problem is confirmed."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "interview-shift-swaps.txt",
+        "code": "Interview: shift swaps (30 min, owner or staff)\n\n1. Tell me about the last time a shift was swapped.\n2. Who asked whom, how, and at what time of day?\n3. What did you do next? Walk me through it.\n4. How many swaps happened last week?\n5. What happened the last time a swap slipped through?\n6. What have you tried to fix this? Why did it stop?\n7. Who else is involved? Can I talk to them?\n\nAvoid: \"Would you use...?\" \"Do you like...?\"\nClose: \"What should I have asked you?\"",
+        "caption": "Past and specific beats future and hypothetical."
+      },
+      "changes": [
+        "− Problem, Need, Group Chat, Swap Request, Open Shifts",
+        "+ Rosa, You and Theo: back to the café for interviews"
+      ],
+      "scene": {
+        "caption": "You interview Rosa, and next Theo, with the same questions.",
+        "nodes": [
+          { "id": "theo", "x": 0.8, "y": 4.0, "label": "Theo", "icon": "phone", "kind": "person", "status": "dim" },
+          { "id": "rosa", "x": 4.6, "y": 4.0, "label": "Rosa", "icon": "user", "kind": "person", "status": "active" },
+          { "id": "you", "x": 8.4, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "you", "to": "rosa", "label": "interview", "packet": { "kind": "request", "direction": "both", "returns": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "One café is a clue, not a market",
+      "chapter": "watch-out",
+      "body": [
+        "Rosa is one customer out of 1,200. Before swap requests go on the roadmap, check the problem is shared. Support (the team that hears every complaint) finds 38 swap tickets last month.",
+        "Then ask a few other owners the same questions. If only Rosa feels it, you would spend 2 weeks of the team's time on one café."
+      ],
+      "changes": [
+        "+ 1,200 cafés: all of Shiftly's paying customers",
+        "+ Support: the team that hears every complaint",
+        "~ Rosa's interview fades into the background"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Evidence from Support and other cafés tells you whether Rosa's problem is common.",
+        "nodes": [
+          { "id": "rosa", "status": "dim" },
+          { "id": "support", "x": 8.4, "y": 0.5, "label": "Support", "icon": "chat", "kind": "external", "status": "active" },
+          { "id": "cafes", "x": 8.4, "y": 7.4, "label": "1,200 cafés", "icon": "users", "kind": "person", "shape": "crowd", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>rosa", "status": "dim", "packet": false },
+          { "from": "support", "to": "you", "packet": { "kind": "data" } },
+          { "from": "cafes", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: dig under the request",
+      "chapter": "recap",
+      "body": [
+        "Rosa asked for a group chat. Instead of estimating it, you asked about last Saturday and kept asking why. The problem was shift swaps by text, fixed by hand, ending in no-shows.",
+        "Split problem, need and solution, and a smaller fix appears: swap requests with owner approval. Then check other cafés share the problem."
+      ],
+      "changes": [
+        "~ Theo, Rosa, Support and 1,200 cafés all in focus",
+        "~ Every source of evidence marked as checked"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Evidence from Theo, Rosa, Support and other cafés points to one problem.",
+        "nodes": [
+          { "id": "theo", "status": "ok" },
+          { "id": "rosa", "status": "ok" },
+          { "id": "support", "status": "ok" },
+          { "id": "cafes", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "you>rosa", "status": "ok", "packet": { "kind": "request", "direction": "both", "returns": "data" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Marco (the sales lead) says Bean & Co, a 30-café chain, will sign if Shiftly adds \"a PDF export of the rota\". What is your first move?",
+      "options": [
+        {
+          "text": "Ask Lena for an estimate so Marco can give the chain a date.",
+          "why": "That sizes a solution before anyone knows the problem. The PDF might be for a wall printout, a payroll handoff or a compliance check, and each needs something different."
+        },
+        {
+          "text": "Get on a call with the chain and ask what they did with the rota last week, and why.",
+          "correct": true,
+          "why": "Right. Past behavior shows the real job the PDF is meant to do, and the best solution may be smaller, or quite different."
+        },
+        {
+          "text": "Ask the chain: \"Would you use a PDF export if we built it?\"",
+          "why": "A question about the future invites a polite yes. It tells you nothing about the problem or how often it happens."
+        }
+      ]
+    },
+    {
+      "question": "In your interview Rosa says: \"Honestly, I would use a chat every single day.\" How much weight does that carry?",
+      "options": [
+        {
+          "text": "A lot: she is a paying customer and she sounds sure.",
+          "why": "Confidence about the future is not evidence. People routinely predict habits they never form."
+        },
+        {
+          "text": "None: customers don't know what they want, so set her aside.",
+          "why": "Rosa's account of last Saturday is exactly the evidence you need. Distrust her predictions, not her experience."
+        },
+        {
+          "text": "Little: it is a prediction. Ask what she did the last time staff needed to reach each other.",
+          "correct": true,
+          "why": "Right. Turn the opinion into a story about a real past event; that is where the problem shows up."
+        }
+      ]
+    },
+    {
+      "question": "Lena asks why you are not building the chat Rosa asked for. Which answer holds up?",
+      "options": [
+        {
+          "text": "A chat still leaves Rosa copying every swap into the rota by hand, which is where the no-shows come from. Swap requests remove that step.",
+          "correct": true,
+          "why": "Right. You compare solutions by how well they meet the need. Being smaller is a bonus, not the reason."
+        },
+        {
+          "text": "Chat would take 8 weeks, and we don't have the time.",
+          "why": "Size matters, but it is not the core argument. Even a free chat would leave the problem in place."
+        },
+        {
+          "text": "Rosa asked for the wrong thing, so we will build what we think is best.",
+          "why": "Rosa was right about the problem; her evidence is what led you here. Go back and check that swap requests would have saved her Saturday."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A <b>feature request</b> is a customer's guess at a solution. Treat it as a clue to the problem underneath.",
+    "Ask about <b>past behavior</b> (\"the last time this happened\"), not the future (\"would you use...?\").",
+    "Ask <b>why</b> until you reach a cost you can measure, such as owner hours on the rota or no-shows.",
+    "Keep <b>problem</b>, <b>need</b> and <b>solution</b> apart, then list several solutions for one need; pick the one that removes the problem, not the one that was asked for.",
+    "One customer is a <b>clue</b>; check that others share the problem before you build."
+  ]
+}

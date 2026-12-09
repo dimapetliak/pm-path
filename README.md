@@ -1,12 +1,10 @@
-# Groundwork
+# PM Path
 
-An interactive, plain-language course for designers who build with Claude Code and want to become AI engineers. It has 7 modules and 46 lessons: data and SQL, security, debugging, running in production, AI engineering, client delivery, and coding-interview basics.
+An interactive, plain-language course for software engineers moving into product management. Nine modules are planned: foundations, discovery, strategy, prioritization, execution, metrics, stakeholders, AI product management, and getting the PM job. Module 1 (Foundations) is built first; the other module folders wait in `../planned-modules/`.
 
-The course starts with **Meet Notely** (`#/l/data/meet-notely`), which introduces the running example from zero. Each lesson is a short whiteboard story. You click through steps with an animated isometric diagram (a few big blocks with their names printed on them, plain coloured packets travelling between them, a camera that frames each step), number tiles above it, and a side panel with the step's text and a "What changed" list; then you take a quiz and read a recap. Progress is saved in the browser (`localStorage`). There are no accounts and no server.
+The course starts with **Meet Shiftly** (`#/l/foundations/meet-shiftly`), which introduces the running example: Shiftly, a shift-scheduling app for small cafés, where you are the new PM who used to be a backend engineer. Each lesson is a short whiteboard story: an animated isometric diagram, metric tiles, a side panel with the step's text and a "What changed" list, then a quiz and a recap. Progress is saved in the browser (`localStorage`). No accounts, no server.
 
-**Live site:** https://ai-engineer-path-sigma.vercel.app
-
-Stack: Vite + React + TypeScript, hash routing (`#/l/<module>/<lesson>`), a static build in `dist/`. Type: Bricolage Grotesque, Instrument Sans and IBM Plex Mono, self-hosted via Fontsource. Icons: Lucide.
+Built on the Groundwork course engine (github.com/roman-kalinin/groundwork-course). Stack: Vite + React + TypeScript, hash routing (`#/l/<module>/<lesson>`), static build in `dist/`.
 
 ## Run it locally
 
@@ -26,24 +24,16 @@ npm run preview    # serve dist/ at http://localhost:4173
 
 ## Add a lesson
 
-1. Pick the module folder in `src/content/<module>/`. The seven modules are `data`, `security`, `debugging`, `production`, `ai`, `clients` and `interviews`.
-2. Create `NN-slug.json`. `NN` is the two-digit position (`07`) and `slug` is the lesson id in kebab-case. The `id` inside the file must equal the slug.
-3. Write it by following `LESSON_SCHEMA.md` (the format, annotated) and `WRITING_GUIDE.md` (narration and scene rules). `src/content/data/01-tables-rows-keys.json` is the reference lesson to copy from; `src/content/data/00-meet-notely.json` is the course intro.
-4. Run `npm run validate -- <module>`. It names the exact field for each problem: the narration rules (setup step first, "What changed" on every later step and matching the diagram), the declutter rules (at most 6 blocks, short names, one pill, at most 2 short edge labels, no packet text) and the measured isometric layout (text covering text, blocks on each other, hidden arrowheads, packets without a clear path).
-5. Check it in the browser with `npm run dev`. The lesson is at `#/l/<module>/<slug>`.
+1. Pick the module folder in `src/content/<module>/`.
+2. Create `NN-slug.json`; the `id` inside must equal the slug.
+3. Follow `LESSON_SCHEMA.md` (format) and `WRITING_GUIDE.md` (audience, Shiftly cast, narration and scene rules). `WRITER_BRIEF.md` is the short brief given to parallel lesson writers.
+4. Run `npm run validate -- <module>`, then check it with `npm run dev` at `#/l/<module>/<slug>`.
 
-No index file needs editing: the app finds lessons and modules automatically. To add a whole module, create a folder with a `module.json` (see `LESSON_SCHEMA.md`).
+To add a module, move its folder from `../planned-modules/` (or create one with a `module.json`).
 
-## Redeploy
+## Deploy
 
-The site is the Vercel project `ai-engineer-path`. This folder is already linked to it (`.vercel/`, not committed). The build settings are in `vercel.json`: build command `npm run build`, output `dist`, framework Vite.
-
-```bash
-npm run build                 # make sure it passes locally first
-vercel deploy --prod --yes    # build on Vercel and publish to production
-```
-
-A preview deploy without `--prod` gives a separate URL and leaves production alone. On a new machine, run `vercel link --project ai-engineer-path` first. The site needs no environment variables.
+Not deployed yet. With Vercel: `vercel link`, then `npm run build` and `vercel deploy --prod --yes`. `vercel.json` already sets the build command and output folder.
 
 ## Where things live
 

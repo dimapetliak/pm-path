@@ -1,0 +1,383 @@
+{
+  "id": "what-a-pm-does",
+  "title": "What a PM does",
+  "summary": "Your first week as Shiftly's PM: three loud requests, and why your job is to own the why and the what, not to pass tickets along.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "What a PM owns (the <b>why</b> and the <b>what</b>) and what the team owns (the <b>how</b>)",
+    "Marty Cagan's <b>four risks</b>: value, usability, feasibility and viability",
+    "Where a PM's week goes: customers, data, the team and the business",
+    "Why passing requests along as tickets is not the job"
+  ],
+  "glossary": {
+    "rota": "The weekly plan of who works which shift at a café.",
+    "prospect": "A company that sales is trying to win as a customer, but that has not signed yet.",
+    "four risks": "Marty Cagan's checklist of the ways an idea can fail: customers do not want it, cannot use it, we cannot build it, or it does not work for the business.",
+    "value risk": "The risk that customers will not choose to use, or pay for, what you build.",
+    "usability risk": "The risk that people want the thing but cannot work out how to use it.",
+    "feasibility risk": "The risk that the team cannot build it with the time, skills and technology it has.",
+    "viability risk": "The risk that it does not work for the business: its costs, sales, legal duties, support load or brand.",
+    "output": "What the team ships, like features and closed tickets. On its own it says nothing about whether anyone is better off."
+  },
+  "metrics": [
+    { "id": "open", "label": "Open requests", "icon": "bell" },
+    { "id": "risks", "label": "Risks covered", "icon": "check", "unit": "of 4" }
+  ],
+  "steps": [
+    {
+      "title": "Your first week as Shiftly's PM",
+      "chapter": "setup",
+      "body": [
+        "Shiftly helps about 1,200 Cafés (its paying customers) build their weekly <span class=\"term\">rota</span>. You have just moved from Shiftly's backend team into your first PM role.",
+        "Your team is Lena (the engineering lead) and Omar (the product designer). It is Monday morning, and nobody has asked you for anything yet."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "New to Shiftly? The short <b>Meet Shiftly</b> lesson at the start of this module introduces the product and everyone in this story."
+      },
+      "metrics": {
+        "open": { "value": 0, "tone": "good" },
+        "risks": 0
+      },
+      "scene": {
+        "caption": "You, your team of two, and the cafés that pay for Shiftly.",
+        "zones": [
+          { "id": "team", "x": 3.0, "y": 6.2, "w": 6.0, "h": 1.8, "label": "Your team" }
+        ],
+        "nodes": [
+          { "id": "cafes", "x": 2.2, "y": 4.0, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "lena", "x": 4.2, "y": 7.2, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "omar", "x": 7.8, "y": 7.2, "label": "Omar", "icon": "pencil", "kind": "client" }
+        ]
+      }
+    },
+    {
+      "title": "Three loud requests by Wednesday",
+      "chapter": "problem",
+      "body": [
+        "By Wednesday, three requests land on you. Marco (the sales lead) wants payroll export promised by Friday to a <span class=\"term\">prospect</span>, Bean & Co, a 30-café coffee chain. Support (the team that hears every complaint) says owners keep asking how to copy last week's rota.",
+        "Lena pitches AI auto-scheduling, since a rival launched it. Each is urgent. The team has room for one."
+      ],
+      "changes": [
+        "+ Marco: the sales lead, brings big-customer requests",
+        "+ Support: the team that hears every complaint",
+        "~ Lena pitching; Cafés and Omar dimmed",
+        "~ Open requests 0 → 3"
+      ],
+      "metrics": {
+        "open": { "value": 3, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Three requests from three directions, all aimed at you.",
+        "nodes": [
+          { "id": "cafes", "status": "dim" },
+          { "id": "omar", "status": "dim" },
+          { "id": "lena", "status": "active" },
+          { "id": "marco", "x": 6.0, "y": 0.5, "label": "Marco", "icon": "handshake", "kind": "external", "status": "active" },
+          { "id": "support", "x": 9.8, "y": 4.0, "label": "Support", "icon": "chat", "kind": "external", "status": "active" }
+        ],
+        "edges": [
+          { "from": "marco", "to": "you", "packet": { "kind": "request", "speed": "fast" } },
+          { "from": "support", "to": "you", "packet": { "kind": "error" } },
+          { "from": "lena", "to": "you", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "You own why and what; the team owns how",
+      "chapter": "idea",
+      "body": [
+        "Your job is not to pass these along. You own the <b>why</b> (which problem is worth solving, and for whom) and the <b>what</b> (what we do about it).",
+        "Lena and Omar own the <b>how</b>: the design and the build. And you answer for the result: if it ships and no café uses it, that is on you."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: hear \"payroll export\" and start sketching the file format. PM instinct: ask who needs it, what they do today instead, and what happens to Shiftly if the answer is no."
+      },
+      "changes": [
+        "~ Marco and Support dimmed: set aside for now",
+        "~ You active; Lena back to normal, Omar back in focus",
+        "− Lena's pitch arrow",
+        "+ Arrow You → Lena: the why and the what"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The why and the what go from you to the team; the how stays with them.",
+        "remove": ["lena>you"],
+        "nodes": [
+          { "id": "you", "status": "active" },
+          { "id": "marco", "status": "dim" },
+          { "id": "support", "status": "dim" },
+          { "id": "lena", "status": "normal" },
+          { "id": "omar", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "marco>you", "status": "dim", "packet": false },
+          { "id": "support>you", "status": "dim", "packet": false },
+          { "from": "you", "to": "lena", "label": "why, what", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Value risk: will cafés want it?",
+      "chapter": "how",
+      "body": [
+        "Marty Cagan (author of <em>Inspired</em>) names <span class=\"term\">four risks</span> every idea carries. You make sure each gets checked before building. First, <span class=\"term\">value risk</span>: will customers use it, or pay for it?",
+        "You call five owners, including Rosa (who runs a 14-person café), and read the usage data. Four mention payroll. None asks for AI scheduling."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "A rival shipping a feature is a reason to look, not proof of value. Ask your own customers what they struggle with before you copy anyone."
+      },
+      "changes": [
+        "~ Cafés active: five owner calls, plus usage data",
+        "+ Arrow Cafés → You: feedback and data",
+        "~ Lena and Omar dimmed",
+        "~ Risks covered 0 → 1 of 4"
+      ],
+      "metrics": {
+        "risks": 1
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Evidence flows in from the cafés, not from the loudest voice.",
+        "nodes": [
+          { "id": "cafes", "status": "active" },
+          { "id": "lena", "status": "dim" },
+          { "id": "omar", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "you>lena", "status": "dim", "packet": false },
+          { "from": "cafes", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Usability risk: can owners figure it out?",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Usability risk</span>: can people work out how to use it? Support's complaint is one. Shiftly already lets owners copy last week's rota; they do not find it.",
+        "You bring the tickets to Omar. He watches three owners try to copy last week's rota. All three miss the button, buried in a menu. Omar owns the fix; you own that it matters."
+      ],
+      "changes": [
+        "~ Cafés dimmed; Support and Omar active",
+        "+ Arrow You → Omar: the complaint, then a test",
+        "~ Risks covered 1 → 2 of 4"
+      ],
+      "metrics": {
+        "risks": 2
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Support's complaint goes through you to Omar, who tests it with owners.",
+        "nodes": [
+          { "id": "cafes", "status": "dim" },
+          { "id": "support", "status": "active" },
+          { "id": "omar", "status": "active" }
+        ],
+        "edges": [
+          { "id": "cafes>you", "status": "dim", "packet": false },
+          { "id": "support>you", "status": "normal", "packet": { "kind": "error" } },
+          { "from": "you", "to": "omar", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Feasibility risk: can we build it?",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Feasibility risk</span>: can we build it with the people, time and tech we have? That is Lena's call, so you ask her instead of estimating it yourself.",
+        "For payroll export she offers options: a file of hours that owners upload to their payroll software, about a week. Or a live link to each payroll provider, about three weeks each."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Ask \"what could we ship in two weeks?\" rather than \"how long will it take?\". Options show you the trade-offs; a single number hides them."
+      },
+      "changes": [
+        "~ Lena active; Support and Omar dimmed",
+        "~ Arrow You ↔ Lena: questions out, options back",
+        "~ Risks covered 2 → 3 of 4"
+      ],
+      "metrics": {
+        "risks": 3
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "You ask, Lena answers with options and costs.",
+        "nodes": [
+          { "id": "support", "status": "dim" },
+          { "id": "omar", "status": "dim" },
+          { "id": "lena", "status": "active" }
+        ],
+        "edges": [
+          { "id": "support>you", "status": "dim", "packet": false },
+          { "id": "you>omar", "status": "dim", "packet": false },
+          { "id": "you>lena", "status": "normal", "label": null, "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Viability risk: does it work for Shiftly?",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Viability risk</span>: does it work for the business? Sales, money, legal, support and brand all get a say. Marco's deal is real, but his Friday promise is not safe yet.",
+        "Payroll means wage data, so legal must check it. Priya (Head of Product, your manager) asks if it belongs in the $49 plan. Nobody can promise a date yet."
+      ],
+      "changes": [
+        "~ Marco active; Lena dimmed",
+        "~ Arrow Marco → You: a promise he wants to make",
+        "~ Risks covered 3 → 4 of 4"
+      ],
+      "metrics": {
+        "risks": { "value": 4, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Marco's request carries a commitment, and commitments cost the business.",
+        "nodes": [
+          { "id": "lena", "status": "dim" },
+          { "id": "marco", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>lena", "status": "dim", "packet": false },
+          { "id": "marco>you", "status": "normal", "packet": { "kind": "secret" } }
+        ]
+      }
+    },
+    {
+      "title": "One note answers all three requests",
+      "chapter": "example",
+      "body": [
+        "By Friday you share one short note with Marco, Support, Lena and Omar. Each request is checked against the four risks and gets a decision and a next step.",
+        "Saying \"not now\" with reasons is part of the job. So is saying when you will know more."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "requests-week-1.md",
+        "code": "Three requests, week 1\n\n1. Payroll export (Marco, Bean & Co, 30 cafés)\n   Value: 4 of 5 owners raised it unprompted\n   Feasibility: hours file ~1 week; live links ~3 weeks each\n   Viability: wage data needs legal; pricing open\n   Decision: yes. Lena and Omar shape it next sprint.\n   To Marco: no Friday date; a real one in two weeks.\n\n2. Copy last week (Support)\n   Usability: 3 of 3 owners could not find Copy\n   Decision: yes. Omar tests a fix with owners.\n\n3. AI auto-scheduling (Lena)\n   Value: 0 of 5 owners asked for it\n   Decision: not now. Revisit with evidence.",
+        "caption": "Each line names a risk and the evidence behind it. The how is left to the team."
+      },
+      "changes": [
+        "~ Open requests 3 → 0: each one has an answer",
+        "~ Marco, Support and Lena: answered",
+        "~ Arrows now carry decisions back out"
+      ],
+      "metrics": {
+        "open": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Every request gets an answer, with the reason attached.",
+        "nodes": [
+          { "id": "marco", "status": "ok" },
+          { "id": "support", "status": "ok" },
+          { "id": "lena", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "marco>you", "packet": { "kind": "response", "direction": "backward" } },
+          { "id": "support>you", "status": "normal", "packet": { "kind": "response", "direction": "backward" } },
+          { "id": "you>lena", "status": "normal", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "The trap: passing tickets along",
+      "chapter": "watch-out",
+      "body": [
+        "The tempting move in week one: turn each request into a ticket and hand it to Lena. Everyone feels heard, and the team ships whatever was loudest.",
+        "That is <span class=\"term\">output</span> with no owner. When the AI feature goes unused, \"Lena built what was asked\" explains nothing. A PM who only forwards adds a step, not a decision."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Forwarding lets the loudest voice set the plan. Marco is loud because his job is one deal. Your job is all 1,200 cafés."
+      },
+      "changes": [
+        "~ Every request goes straight to Lena as a ticket",
+        "~ You: a relay instead of a decision-maker",
+        "~ Lena overloaded; Marco and Support back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Requests pass straight through you and pile up on Lena.",
+        "nodes": [
+          { "id": "you", "status": "warn" },
+          { "id": "lena", "status": "error" },
+          { "id": "marco", "status": "normal" },
+          { "id": "support", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "marco>you", "packet": { "kind": "job", "speed": "fast" } },
+          { "id": "support>you", "packet": { "kind": "job", "speed": "fast" } },
+          { "id": "you>lena", "status": "warn", "packet": { "kind": "job", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: you own the why and the what",
+      "chapter": "recap",
+      "body": [
+        "The PM owns the why and the what, and answers for the result. The team owns the how. Before anything gets built, you check Cagan's four risks: value, usability, feasibility, viability.",
+        "That is where your week goes: customers, data, the team and the business. Lena's week goes into building it well."
+      ],
+      "changes": [
+        "~ You decide again; Lena back to normal",
+        "~ Cafés and Omar back in focus",
+        "~ Arrows: evidence in, decisions out"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Evidence comes in from customers and the business; decisions go out to the team.",
+        "nodes": [
+          { "id": "you", "status": "active" },
+          { "id": "lena", "status": "normal" },
+          { "id": "cafes", "status": "normal" },
+          { "id": "omar", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "cafes>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "marco>you", "packet": { "kind": "request", "speed": "slow" } },
+          { "id": "support>you", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "you>lena", "status": "normal", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "you>omar", "status": "normal", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Marco asks you to promise payroll export to Bean & Co by Friday. You have not talked to Lena yet. What do you do?",
+      "options": [
+        { "text": "Promise Friday. The deal matters, and Lena's team will find a way.", "why": "You would commit the team to a date nobody has checked. That is feasibility and viability risk taken on blindly, and the team pays for it." },
+        { "text": "Tell Marco that sales requests are not product's problem.", "why": "Marco's request is real evidence about value. Ignoring it is as wrong as promising it; your job is to weigh it." },
+        { "text": "Ask what the chain needs it for and what is behind Friday, then say when you will have a real answer.", "correct": true, "why": "You learn the why behind the request and commit to a decision date, not a ship date. That keeps the deal alive without a blind promise." }
+      ]
+    },
+    {
+      "question": "Lena estimates three weeks for a live link to one payroll provider. As an ex-backend engineer, you think it is one week. What do you do?",
+      "options": [
+        { "text": "Ask what drives the three weeks, and what a smaller first version could be.", "correct": true, "why": "Feasibility is Lena's call. Asking for the reasons and for options gets you trade-offs to decide on, without taking over the how." },
+        { "text": "Plan the sprint on one week. You have built similar things before.", "why": "Overriding the person who owns the how damages trust, and her estimate likely includes things you no longer see." },
+        { "text": "Offer to write the integration yourself to speed things up.", "why": "Then nobody is doing your job: talking to customers, weighing the risks and deciding the what." }
+      ]
+    },
+    {
+      "question": "Shiftly ships AI auto-scheduling on time and bug-free. Two months later, almost no owner uses it; in calls they say they prefer building the rota themselves. Which risk was missed, and who owned it?",
+      "options": [
+        { "text": "Feasibility risk, owned by Lena's team.", "why": "The team built it well and on time. Feasibility was never the problem." },
+        { "text": "Value risk, owned by you as the PM.", "correct": true, "why": "Owners did not want it. Checking that before building, and answering for the result, is the PM's job." },
+        { "text": "No risk was missed: it shipped on time, so the work was done.", "why": "Shipping is output. A PM is accountable for whether it helped anyone, and here it did not." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "The PM owns the <b>why</b> and the <b>what</b>, and answers for the result. The team owns the <b>how</b>.",
+    "Marty Cagan's <b>four risks</b>: value (will they want it), usability (can they use it), feasibility (can we build it), viability (does it work for the business).",
+    "You make sure all four risks are checked; Omar leads usability, Lena leads feasibility, and you own value and viability.",
+    "A PM's week goes to customers, data, the team and the business, not to writing code.",
+    "Forwarding requests as tickets is not the job. Every request gets a decision, a reason and a next step."
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "id": "the-product-trio",
+  "title": "The product trio",
+  "summary": "Why the PM, the designer and the engineering lead discover and decide together, who has the final call on what, and why you no longer own the how.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "What it costs to write a full spec alone and hand it over the wall",
+    "What a <b>product trio</b> is, and why engineers belong in discovery from day one",
+    "Who owns what: the PM the problem and priority, design the experience, engineering the how",
+    "The ex-engineer trap: dictating the technical solution or reviewing the code"
+  ],
+  "glossary": {
+    "spec": "A written description of what to build and why, handed to the people who design and build it.",
+    "feasibility": "Whether the team can actually build an idea with the time, skills, data and systems it has.",
+    "product trio": "The PM, the product designer and the engineering lead, deciding together what to build. Teresa Torres made the term popular.",
+    "discovery": "The work of finding out which problems are worth solving and which solutions will work, before building them for real.",
+    "spike": "A short, time-boxed technical experiment to answer one question, like whether an idea is buildable or what it would cost.",
+    "decision note": "A few lines that record what the team decided, why, who owns which part, and when to revisit it."
+  },
+  "metrics": [
+    { "id": "rework", "label": "Rework", "icon": "refresh", "unit": "weeks" },
+    { "id": "ship", "label": "Time to ship", "icon": "clock", "unit": "weeks" },
+    { "id": "calls", "label": "Lena's calls", "icon": "chat" }
+  ],
+  "steps": [
+    {
+      "title": "Your team, before the next feature",
+      "chapter": "setup",
+      "body": [
+        "Meet your team: <b>You</b> (the new PM, ex-backend engineer), Omar (the product designer) and Lena (the engineering lead). Rosa (owner of Rosa's Café, a typical customer) is who you build for.",
+        "Next up: in-app shift swaps, so staff stop texting Rosa to trade shifts. First estimate: four weeks. Lena has joined no customer calls."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "This lesson picks up the shift-swap problem from <b>Problem before solution</b>. Here the question is not what to build, but who decides it, and when."
+      },
+      "metrics": {
+        "rework": { "value": 0, "tone": "good" },
+        "ship": 4,
+        "calls": 0
+      },
+      "scene": {
+        "caption": "Rosa's feedback reaches you. Omar and Lena wait for work.",
+        "nodes": [
+          { "id": "rosa", "x": 1.0, "y": 4.0, "label": "Rosa", "icon": "user", "kind": "person" },
+          { "id": "you", "x": 5.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "omar", "x": 8.8, "y": 0.9, "label": "Omar", "icon": "pencil", "kind": "client" },
+          { "id": "lena", "x": 8.8, "y": 7.1, "label": "Lena", "icon": "code", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "rosa", "to": "you", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "A full spec, thrown over the wall",
+      "chapter": "problem",
+      "body": [
+        "You do what felt right as an engineer: think it all through first. You write a twelve-page <span class=\"term\">spec</span> alone: staff request a swap, Shiftly checks overtime rules live, Rosa approves.",
+        "Omar gets it to draw screens. Lena will get it after him, to build. Nobody else has talked to Rosa."
+      ],
+      "changes": [
+        "+ Spec: your twelve-page shift-swap plan, written alone",
+        "+ Arrows: the spec goes to Omar now, to Lena later"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The spec travels one way: from you, to Omar, then to Lena.",
+        "nodes": [
+          { "id": "you", "status": "active" },
+          { "id": "spec", "x": 8.8, "y": 4.0, "label": "Spec", "icon": "file", "shape": "stack", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "spec", "packet": { "kind": "job" } },
+          { "from": "spec", "to": "omar", "packet": { "kind": "job" } },
+          { "from": "spec", "to": "lena", "style": "dashed", "label": "later" }
+        ]
+      }
+    },
+    {
+      "title": "Week three: Lena finds the catch",
+      "chapter": "problem",
+      "body": [
+        "In week three Lena reads the spec. A live overtime check needs each café's labor rules and pay rates. Shiftly stores neither. It is a <span class=\"term\">feasibility</span> problem nobody saw.",
+        "Omar redesigns the approval flow and Lena re-plans. Three weeks are gone, and the date slips."
+      ],
+      "changes": [
+        "~ Spec and Lena: not buildable as written",
+        "~ Omar: redesigns the flow",
+        "~ Rework 0 → 3 weeks",
+        "~ Time to ship 4 → 7 weeks"
+      ],
+      "metrics": {
+        "rework": { "value": 3, "tone": "bad" },
+        "ship": { "value": 7, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The problem surfaces at the very end of the chain.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "spec", "status": "error" },
+          { "id": "lena", "status": "error" },
+          { "id": "omar", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "spec>lena", "status": "error", "style": "solid", "label": null, "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Three people decide together",
+      "chapter": "idea",
+      "body": [
+        "The fix is a <span class=\"term\">product trio</span>, Teresa Torres' term: the PM, the designer and the engineering lead do <span class=\"term\">discovery</span> together. Discovery is finding out what is worth building before building it.",
+        "Same three people, different timing. Lena and Omar are in the room from the first question, not handed the answer at the end."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "A relay race versus a three-person boat crew. In a relay, a dropped baton is found at the handover. In a boat, everyone feels the problem at the same stroke."
+      },
+      "changes": [
+        "− Spec: no more handing a finished plan down the line",
+        "+ Product trio zone: you, Omar and Lena, side by side",
+        "~ Omar and Lena: in it from the start, not at the end"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "No hand-off chain: three people, one shared problem.",
+        "remove": ["spec"],
+        "zones": [
+          { "id": "trio", "x": 3.7, "y": 0.1, "w": 6.5, "h": 7.8, "label": "Product trio", "status": "active" }
+        ],
+        "nodes": [
+          { "id": "you", "status": "active" },
+          { "id": "omar", "status": "active" },
+          { "id": "lena", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "omar", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "from": "you", "to": "lena", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "from": "omar", "to": "lena", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Lena hears Rosa too",
+      "chapter": "how",
+      "body": [
+        "You restart the swap work as a trio. All three of you join three calls with café owners. Lena hears Rosa in her own words, not through your summary.",
+        "Rosa's real worry is narrow: \"I don't want a swap to push someone into overtime without me noticing.\" She never asked for a rules engine."
+      ],
+      "changes": [
+        "+ Arrow: Rosa's feedback now reaches Lena directly",
+        "~ Lena's calls 0 → 3"
+      ],
+      "metrics": {
+        "calls": { "value": 3, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Customer feedback reaches the engineering lead first-hand.",
+        "nodes": [
+          { "id": "rosa", "status": "active" },
+          { "id": "you", "status": "normal" },
+          { "id": "omar", "status": "normal" },
+          { "id": "lena", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>omar", "status": "dim", "packet": false },
+          { "id": "you>lena", "status": "dim", "packet": false },
+          { "id": "omar>lena", "status": "dim", "packet": false },
+          { "from": "rosa", "to": "lena", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Lena spots a cheaper solution",
+      "chapter": "how",
+      "body": [
+        "Lena knows something you and Omar do not: Shiftly already stores everyone's scheduled hours. So the swap request can show \"hours this week\" for both people, and Rosa decides. No labor rules, no pay data.",
+        "Omar sketches it that afternoon. The estimate drops to two weeks."
+      ],
+      "changes": [
+        "~ Lena: proposes showing hours; Omar sketches it",
+        "~ Time to ship 7 → 2 weeks"
+      ],
+      "metrics": {
+        "ship": { "value": 2, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The cheaper idea comes from the person who knows the system.",
+        "nodes": [
+          { "id": "rosa", "status": "dim" },
+          { "id": "lena", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "rosa>lena", "status": "dim", "packet": false },
+          { "id": "omar>lena", "status": "normal", "packet": { "kind": "response", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Who has the final call on what",
+      "chapter": "how",
+      "body": [
+        "Everyone weighs in on everything, but each area has one owner. You own the <b>problem and priority</b>: why, for whom, and what comes first. Omar owns the experience. Lena owns <b>the how</b> and whether it is feasible.",
+        "You are not the boss of the trio. When you disagree, you argue it out with evidence."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Like a <code>CODEOWNERS</code> file: anyone can comment on any change, but each area has a named owner who signs off."
+      },
+      "changes": [
+        "~ You: owns problem and priority",
+        "~ Omar: owns the experience",
+        "~ Lena: owns the how and feasibility"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Three owners, three areas, one shared decision.",
+        "nodes": [
+          { "id": "you", "status": "active", "pill": "problem" },
+          { "id": "omar", "status": "active", "pill": "experience" },
+          { "id": "lena", "status": "active", "pill": "feasibility" }
+        ],
+        "edges": [
+          { "id": "you>omar", "status": "normal", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "you>lena", "status": "normal", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "omar>lena", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "The trio's week, on one page",
+      "chapter": "example",
+      "body": [
+        "A trio needs a light routine, not more meetings. Here is the one your trio uses, with the <span class=\"term\">decision note</span> from the swap work underneath.",
+        "A <span class=\"term\">spike</span> is a short technical test. The note takes ten minutes and stops the same debate from coming back next month."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "Trio notes: shift swaps",
+        "code": "TRIO WEEK (you, Omar, Lena)\nMon  20 min  Which question do we answer this week?\nTue  2 calls All three listen to café owners\nWed  1 day   Lena: spike if feasibility is unclear\nThu  45 min  Review Omar's sketches together\nFri  10 min  Write down what we decided\n\nDECISION: swap approval, v1\nProblem  Owners fear a swap creates overtime unnoticed\nDecided  Show both people's hours this week on the request.\n         Owner approves. No live labor-rule checks.\nWhy      3 of 3 owners wanted to see hours, not rules\n         Uses data we already store, about 2 weeks\nOwners   Problem: you  Flow: Omar  Build: Lena\nRevisit  If owners keep missing overtime after launch",
+        "caption": "Short enough to write every Friday. The Owners line mirrors who has the final call."
+      },
+      "changes": [
+        "+ Trio Notes: the weekly routine and decision log",
+        "~ Pills cleared: the owners now live in the note"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One shared page keeps the trio's decisions in one place.",
+        "nodes": [
+          { "id": "you", "status": "normal", "pill": null },
+          { "id": "omar", "status": "normal", "pill": null },
+          { "id": "lena", "status": "normal", "pill": null },
+          { "id": "notes", "x": 1.0, "y": 0.9, "label": "Trio Notes", "icon": "list", "shape": "stack", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>omar", "status": "dim", "packet": false },
+          { "id": "you>lena", "status": "dim", "packet": false },
+          { "id": "omar>lena", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "The ex-engineer trap: owning the how",
+      "chapter": "watch-out",
+      "body": [
+        "You still think like a backend engineer. It is tempting to tell Lena which tables and queues to use, then ask to review her pull requests.",
+        "Do that and Lena stops owning feasibility, the team waits on your reviews, and nobody is talking to customers. Your job moved; your old one is Lena's now."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: see a problem, design the implementation. PM instinct: bring the problem and the constraints, then ask Lena \"what are our options, and what does each cost?\" Use your depth to ask sharp questions, not to decide the how."
+      },
+      "changes": [
+        "~ You: steps into Lena's area",
+        "~ Lena: loses ownership of the how"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "When the PM dictates the how, the engineering lead stops owning it.",
+        "nodes": [
+          { "id": "notes", "status": "dim" },
+          { "id": "you", "status": "warn" },
+          { "id": "lena", "status": "error" }
+        ],
+        "edges": [
+          { "id": "you>lena", "status": "error", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: decide together, own your part",
+      "chapter": "recap",
+      "body": [
+        "A spec written alone hid a feasibility problem until week three. As a trio, Lena heard Rosa herself and found a two-week solution.",
+        "You own the problem and priority, Omar the experience, Lena the how. Nobody is the boss; a short weekly routine and a decision note keep the three of you in step."
+      ],
+      "changes": [
+        "~ You, Omar and Lena: working as one trio again",
+        "~ Rosa and Trio Notes: back in view"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Customer, trio and shared notes: the whole loop in one picture.",
+        "nodes": [
+          { "id": "rosa", "status": "normal" },
+          { "id": "notes", "status": "normal" },
+          { "id": "you", "status": "ok" },
+          { "id": "omar", "status": "ok" },
+          { "id": "lena", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "rosa>you", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "rosa>lena", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "you>lena", "status": "ok", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "you>omar", "status": "ok", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "omar>lena", "status": "ok", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "You have a rough idea that payroll export could be Shiftly's next big feature. When should Lena first get involved?",
+      "options": [
+        { "text": "Once your spec is final, so she does not waste time on ideas that change.", "why": "That is the over-the-wall pattern. Feasibility problems then surface late, when they cost the most to fix." },
+        { "text": "Now, as part of the trio: she joins the first customer calls and the early discussions.", "correct": true, "why": "Engineers in discovery hear the problem first-hand, spot feasibility issues early, and often see cheaper solutions you cannot." },
+        { "text": "At sprint planning, when the work is ready to be estimated.", "why": "By then the solution is already chosen. Lena can only estimate it, not shape it." }
+      ]
+    },
+    {
+      "question": "Omar wants the swap request on two screens; you prefer one. Lena says both cost the same to build. Who has the final call?",
+      "options": [
+        { "text": "You, because the PM leads the team.", "why": "The PM is not the boss of the trio. The experience is Omar's area." },
+        { "text": "Put it to a vote of the whole team.", "why": "Votes blur ownership. Each area in a trio has a clear owner, who listens and then decides." },
+        { "text": "Omar, after hearing your concern and the evidence from owners.", "correct": true, "why": "Design owns the experience. Your job is to make sure the problem and what owners need are clear, then trust his call." }
+      ]
+    },
+    {
+      "question": "Lena plans to have the phone app check for new swap requests every minute. You know a push-based approach would be cleaner. What do you do?",
+      "options": [
+        { "text": "Ask what a one-minute delay means for Rosa and Theo, share what you know, and leave the choice to Lena.", "correct": true, "why": "You bring the user impact and a good question. The how and its tradeoffs are Lena's to own." },
+        { "text": "Tell her to build it push-based. You know the backend better than anyone.", "why": "Dictating the how takes ownership away from Lena, and your old knowledge may miss today's constraints." },
+        { "text": "Let her build it, then ask to review the pull request to make sure it is done right.", "why": "Reviewing code makes you a bottleneck and signals you do not trust her. Your time belongs with customers and priorities." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A spec written alone and handed <b>over the wall</b> hides feasibility problems until they are expensive to fix.",
+    "A <b>product trio</b> (PM, designer, engineering lead) does discovery together, so all three hear customers first-hand.",
+    "Engineers in discovery often spot <b>cheaper solutions</b>, because they know what the system already has.",
+    "Ownership is split: the PM owns <b>problem and priority</b>, design the <b>experience</b>, engineering <b>the how</b> and feasibility. The PM is not the boss.",
+    "As an ex-engineer, ask sharp technical questions, but do not <b>dictate the how</b> or review the code."
+  ]
+}

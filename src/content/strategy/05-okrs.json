@@ -1,0 +1,330 @@
+{
+  "id": "okrs",
+  "title": "OKRs that are not task lists",
+  "summary": "Your first quarterly OKRs are a to-do list in disguise. Learn to write outcome key results, align without blind cascading, and run the quarter with weekly check-ins.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "What an <b>objective</b> and a <b>key result</b> are, from Andy Grove and John Doerr",
+    "How to turn a task list into <b>outcome key results</b> with a baseline and a target",
+    "Why blind <b>cascading</b> turns OKRs into orders, and how to align instead",
+    "How Christina Wodtke's weekly <b>check-ins</b> with confidence keep OKRs alive"
+  ],
+  "glossary": {
+    "OKRs": "Objectives and key results: a goal-setting method where a short qualitative goal is paired with a few measurable results that show you reached it.",
+    "objective": "The qualitative goal of an OKR: where you want to be by the end of the quarter, in one memorable sentence.",
+    "key result": "A measurable result, with a starting value and a target, that shows whether the objective was reached.",
+    "initiatives": "The projects and tasks you plan to do to move a key result. They sit below the OKR, not inside it.",
+    "cascading": "Passing OKRs down a company, so each level's goals come from the level above.",
+    "confidence": "In a weekly check-in, the team's honest estimate, out of 10, that it will hit a key result by the end of the quarter."
+  },
+  "metrics": [
+    { "id": "outcome", "label": "Outcome KRs", "icon": "check", "unit": "of 3" },
+    { "id": "conf", "label": "Confidence", "icon": "gear", "unit": "/10" },
+    { "id": "staff", "label": "Staff on app", "icon": "phone", "unit": "%" }
+  ],
+  "steps": [
+    {
+      "title": "A new quarter, and goals are due",
+      "chapter": "setup",
+      "body": [
+        "A new quarter starts. Priya (Head of Product, your manager) asks each team for its goals for the next 13 weeks. You, the new PM, draft them with Lena (your engineering lead).",
+        "Your strategy is set: make Shiftly the whole team's app. Today 42% of café staff open the phone app each week."
+      ],
+      "metrics": {
+        "staff": 42
+      },
+      "scene": {
+        "caption": "Priya asks for the quarter's goals; you and Lena write them.",
+        "nodes": [
+          { "id": "priya", "x": 6.0, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "lena", "x": 2.2, "y": 4.0, "label": "Lena", "icon": "code", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "priya", "to": "you", "packet": { "kind": "request", "speed": "slow" } },
+          { "from": "lena", "to": "you", "arrow": "both" }
+        ]
+      }
+    },
+    {
+      "title": "Your first draft is a to-do list",
+      "chapter": "problem",
+      "body": [
+        "Your draft: \"Objective: improve scheduling. KR1: ship the staff invite flow. KR2: redesign the swap screen. KR3: launch payroll export.\"",
+        "Priya reads it: \"You could finish all three and change nothing for cafés.\" Every key result is a task. None says what should be different. (Foundations called this output over outcome.)"
+      ],
+      "changes": [
+        "+ OKRs: your first draft of the quarter's goals",
+        "~ Outcome KRs – → 0 of 3"
+      ],
+      "metrics": {
+        "outcome": { "value": 0, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The draft lists work to do, not results to reach.",
+        "nodes": [
+          { "id": "okrs", "x": 9.8, "y": 4.0, "label": "OKRs", "icon": "list", "kind": "data", "status": "error" }
+        ],
+        "edges": [
+          { "from": "you", "to": "okrs", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "Objective: where. Key results: how you know",
+      "chapter": "idea",
+      "body": [
+        "<span class=\"term\">OKRs</span> come from Andy Grove at Intel, spread by John Doerr in <em>Measure What Matters</em>. An <span class=\"term\">objective</span> says where you want to be. Each <span class=\"term\">key result</span> is a number that proves you got there.",
+        "A test Doerr quotes: if it has no number, it is not a key result. The work itself lives below, as <span class=\"term\">initiatives</span>."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "The objective is \"run a half marathon in spring\". Key results are distance and pace. The training plan is the initiatives."
+      },
+      "changes": [
+        "~ OKRs active: objective on top, numbers below",
+        "~ Priya and Lena dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One OKR: a direction in words, proof in numbers.",
+        "nodes": [
+          { "id": "okrs", "status": "active" },
+          { "id": "priya", "status": "dim" },
+          { "id": "lena", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "priya>you", "status": "dim", "packet": false },
+          { "id": "lena>you", "status": "dim" }
+        ]
+      }
+    },
+    {
+      "title": "One objective, tied to the strategy",
+      "chapter": "how",
+      "body": [
+        "A good objective is short, memorable and qualitative. It points at the strategy, not at a feature. Fewer is better: Christina Wodtke (<em>Radical Focus</em>) argues for one objective per team per quarter.",
+        "Yours: \"Make Shiftly the app the whole café team runs the week in.\" Lena can repeat it from memory."
+      ],
+      "changes": [
+        "~ OKRs pill: 1 objective"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One objective, in words the team can repeat.",
+        "nodes": [
+          { "id": "okrs", "pill": "1 objective" }
+        ]
+      }
+    },
+    {
+      "title": "Key results: outcomes with a baseline",
+      "chapter": "how",
+      "body": [
+        "Each key result is a change in what cafés do, from a baseline to a target. Staff on app: 42% → 60%. In-app swap share: 31% → 50%. Team-run weeks: 520 → 700.",
+        "Set them so you feel about 50% sure. The invite flow and swap redesign move down to initiatives: bets on how to hit the numbers."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: commit only to what you control, like shipping on time. PM instinct: commit to the result for customers, and treat each project as a bet you may swap out mid-quarter."
+      },
+      "changes": [
+        "~ OKRs ok, pill: 3 outcome KRs",
+        "~ Outcome KRs 0 → 3 of 3",
+        "~ Confidence – → 5 out of 10"
+      ],
+      "metrics": {
+        "outcome": { "value": 3, "tone": "good" },
+        "conf": { "value": 5, "tone": "neutral" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Three numbers now say what should be different by quarter's end.",
+        "nodes": [
+          { "id": "okrs", "status": "ok", "pill": "3 KRs" }
+        ]
+      }
+    },
+    {
+      "title": "Align with the company; do not copy it",
+      "chapter": "how",
+      "body": [
+        "Priya's company OKR: churn from 4% to 3% a month. Rigid <span class=\"term\">cascading</span> would turn her key result into your objective and her guesses into your tasks. Marco (sales lead) wants \"close Bean & Co\" in yours too.",
+        "Instead, you explain how your key results drive hers, and keep sales deals in sales' OKRs."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "A full top-down cascade is slow, and it makes teams order-takers. Agree the company goals, then let each team propose how it will move them."
+      },
+      "changes": [
+        "+ Marco: the sales lead, pushes a deal into your OKRs",
+        "~ Priya active: the company OKR above yours",
+        "~ OKRs warn: pulled from two directions"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Goals arrive from above and from the side; you align, not copy.",
+        "nodes": [
+          { "id": "priya", "status": "active" },
+          { "id": "okrs", "status": "warn" },
+          { "id": "marco", "x": 9.8, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "priya>you", "status": "normal", "packet": { "kind": "request" } },
+          { "from": "marco", "to": "okrs", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Every Monday: check in with confidence",
+      "chapter": "how",
+      "body": [
+        "OKRs die when they sit in a doc until the quarter ends. Wodtke's fix: a short weekly check-in. For each key result, the team gives its <span class=\"term\">confidence</span> out of 10, read from Analytics (Shiftly's usage data).",
+        "In week 6, swaps confidence drops from 5 to 3. That is the signal to change the plan, not to wait."
+      ],
+      "changes": [
+        "+ Analytics: Shiftly's usage data, read every week",
+        "~ Marco dimmed; Priya and OKRs back to normal",
+        "~ Confidence 5 → 3 for the swaps key result"
+      ],
+      "metrics": {
+        "conf": { "value": 3, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Fresh data reaches the OKRs every week, and confidence moves with it.",
+        "nodes": [
+          { "id": "marco", "status": "dim" },
+          { "id": "priya", "status": "normal" },
+          { "id": "okrs", "status": "normal" },
+          { "id": "analytics", "x": 9.8, "y": 7.4, "label": "Analytics", "icon": "chart", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "id": "marco>okrs", "status": "dim", "packet": false },
+          { "id": "priya>you", "packet": false },
+          { "from": "analytics", "to": "okrs", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "The OKR page at the week 6 check-in",
+      "chapter": "example",
+      "body": [
+        "Here is the page the team reviews every Monday. Staff on app is up to 51%. Swaps are stuck: owners miss the approval notification.",
+        "Omar (your designer) proposes a fix, and the team swaps one initiative for another. The key result stays; the plan changes."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "okrs-q1.md",
+        "code": "Objective: make Shiftly the app the whole café\n  team runs the week in.\n\nKey results (baseline → target, now, confidence)\n  KR1 Staff on app weekly   42% → 60%   51%   6/10\n  KR2 In-app swap share     31% → 50%   34%   3/10\n  KR3 Team-run weeks        520 → 700   590   5/10\n\nInitiatives\n  - Invite staff at onboarding        shipped wk 3\n  - Swap screen redesign              shipped wk 5\n  - NEW: approval alert on owner home  start wk 7\n\nWeek 6 notes: owners miss swap approvals.\n  Drop: swap tips email. Add: approval alert.",
+        "caption": "Outcomes on top with confidence; initiatives below, free to change."
+      },
+      "changes": [
+        "~ Staff on app 42% → 51%",
+        "~ Analytics back to normal; OKRs active"
+      ],
+      "metrics": {
+        "staff": { "value": 51, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The page shows progress and confidence, not only done tasks.",
+        "nodes": [
+          { "id": "analytics", "status": "normal" },
+          { "id": "okrs", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "The trap: OKRs as a performance score",
+      "chapter": "watch-out",
+      "body": [
+        "Someone suggests using OKR scores in reviews. Lena reacts at once: \"Then let's set staff on app to 45%. Safe.\" Targets shrink, and nobody admits low confidence.",
+        "Doerr's advice is to keep OKRs apart from pay and ratings. They are a tool for focus and learning; scoring 70% of a bold target beats 100% of a timid one."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Other classic traps: ten objectives, key results nobody checks until week 13, and key results the team cannot influence."
+      },
+      "changes": [
+        "~ Lena active, warn: pushes a safer target",
+        "~ Arrow Lena ↔ You back in focus",
+        "~ OKRs back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Once goals feel like grades, targets shrink.",
+        "nodes": [
+          { "id": "lena", "status": "warn" },
+          { "id": "okrs", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "lena>you", "status": "warn", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: outcomes on top, work below",
+      "chapter": "recap",
+      "body": [
+        "An objective says where you are going; key results are numbers that prove you got there, from a baseline to a stretch target. Tasks are initiatives below them.",
+        "Align with company OKRs instead of copying them down, check in every week with confidence, and keep OKRs out of performance reviews."
+      ],
+      "changes": [
+        "~ Lena back to normal; Marco back in view",
+        "~ OKRs ok: outcomes, aligned, checked weekly"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One honest page connects the company, the team and the data.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "priya", "status": "normal" },
+          { "id": "marco", "status": "normal" },
+          { "id": "okrs", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "lena>you", "status": "normal", "packet": false },
+          { "id": "you>okrs", "packet": { "kind": "job", "speed": "slow" } },
+          { "id": "marco>okrs", "status": "dim", "packet": false }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Which is the best key result for the objective \"Make Shiftly the app the whole café team runs the week in\"?",
+      "options": [
+        { "text": "Ship the staff invite flow by week 4.", "why": "That is an initiative. You could ship it on time and see no change in what staff do." },
+        { "text": "Share of staff who open the phone app weekly: 42% → 60%.", "correct": true, "why": "It measures a change in customer behavior, with a baseline and a target, and leaves the team free to choose how." },
+        { "text": "Improve staff engagement significantly.", "why": "No number, no baseline. Nobody can tell at the end of the quarter whether it happened." }
+      ]
+    },
+    {
+      "question": "Priya's company key result is \"Churn from 4% to 3% a month.\" How should your team's OKRs relate to it?",
+      "options": [
+        { "text": "Copy it exactly as your team's objective.", "why": "Your team cannot own all churn alone, and copying gives no idea of how you will contribute." },
+        { "text": "Ignore it. Team OKRs should come only from the team.", "why": "Unaligned OKRs pull the company apart. Your goals should clearly support the company's." },
+        { "text": "Propose team key results you believe drive churn down, like staff on app, and explain the link to Priya.", "correct": true, "why": "That aligns with the company goal while the team keeps ownership of how it contributes." }
+      ]
+    },
+    {
+      "question": "At the week 6 check-in, the swaps key result is at 34% against a 50% target, and the team's confidence fell from 5 to 3. What do you do?",
+      "options": [
+        { "text": "Find out why it is stuck and change the initiatives, keeping the key result.", "correct": true, "why": "Check-ins exist to catch this early. The outcome stays; the plan to reach it changes." },
+        { "text": "Lower the target to 35% so the team scores well.", "why": "Moving the goalposts hides what you learned and turns OKRs into a grade." },
+        { "text": "Wait until week 13 to see where it lands.", "why": "Then nothing can be done. Weekly confidence is only useful if it changes what you do next week." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "An <b>objective</b> is a short qualitative goal; each <b>key result</b> is a number with a baseline and a target that proves you reached it.",
+    "Tasks are <b>initiatives</b>, not key results. If you could finish every KR and change nothing for customers, rewrite them.",
+    "Align team OKRs with company OKRs; do not blindly <b>cascade</b> someone else's numbers and tasks down.",
+    "Check in every week with <b>confidence</b> out of 10 (Christina Wodtke), and change the plan when it drops.",
+    "Keep OKRs out of performance reviews, or targets shrink and honesty disappears (John Doerr)."
+  ]
+}

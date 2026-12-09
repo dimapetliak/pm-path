@@ -1,0 +1,8 @@
+{
+  "id": "ai-pm",
+  "title": "AI product management",
+  "order": 8,
+  "summary": "Building products on AI models: what changes in discovery, specs, quality and risk.",
+  "color": "violet",
+  "icon": "sparkle"
+}

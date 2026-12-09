@@ -1,0 +1,319 @@
+{
+  "id": "what-ai-changes",
+  "title": "What AI changes for a PM",
+  "summary": "Shiftly's AI draft rota gives two different answers to the same click and is right 85% of the time. Here is why, and what that changes in your job.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "Why a <b>large language model</b> gives different answers to the same input",
+    "Why AI quality is a <b>rate</b> you manage, not a bug you close",
+    "Why the cost of a wrong answer shapes the whole product",
+    "What changes in your job when the product is <b>probabilistic</b>"
+  ],
+  "glossary": {
+    "large language model": "An AI model trained on huge amounts of text that writes a likely continuation of whatever you give it.",
+    "deterministic": "Always giving the same output for the same input, like a normal function in code.",
+    "probabilistic": "Giving outputs that vary by chance, so you describe quality as how often it is right, not whether it is right.",
+    "feature flag": "A switch in the code that turns a feature on for some customers and off for others, without a new release.",
+    "cherry-picking": "Showing only the best examples, so the audience gets a picture better than the truth."
+  },
+  "metrics": [
+    { "id": "beta", "label": "Beta cafés", "icon": "users" },
+    { "id": "usable", "label": "Usable drafts", "icon": "check", "unit": "%" }
+  ],
+  "steps": [
+    {
+      "title": "The AI draft rota beta goes live",
+      "chapter": "setup",
+      "body": [
+        "Shiftly answered the rival's AI launch with a beta: behind a <span class=\"term\">feature flag</span>, 50 cafés see a <b>Suggest a rota</b> button, the AI draft rota.",
+        "Rosa (who owns a 14-person café) clicks it. Shiftly (the product) sends her staff and availability to the AI Model, a <span class=\"term\">large language model</span>. A draft comes back. You, the PM, watch."
+      ],
+      "metrics": {
+        "beta": 50,
+        "usable": "not known"
+      },
+      "scene": {
+        "caption": "Rosa's click goes through Shiftly to the AI Model, and a draft rota comes back.",
+        "nodes": [
+          { "id": "rosa", "x": 1.0, "y": 3.6, "label": "Rosa", "icon": "user", "kind": "person" },
+          { "id": "shiftly", "x": 4.8, "y": 3.6, "label": "Shiftly", "icon": "calendar", "kind": "server" },
+          { "id": "model", "x": 8.6, "y": 3.6, "label": "AI Model", "icon": "sparkle", "kind": "ai" },
+          { "id": "you", "x": 4.8, "y": 7.2, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "rosa", "to": "shiftly", "packet": { "kind": "request", "direction": "both" } },
+          { "from": "shiftly", "to": "model", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Same click, two different rotas",
+      "chapter": "problem",
+      "body": [
+        "Rosa clicks twice to compare. The second draft is different: Theo's Monday shift has moved to Thursday. Nothing about her café changed.",
+        "She reports a bug. Lena (the engineering lead on your team) checks the logs: same input, no error, no crash. \"It is not broken,\" she says. \"That is how the model works.\""
+      ],
+      "changes": [
+        "+ Lena: the engineering lead on your team",
+        "~ AI Model warn: two drafts for one input",
+        "~ Rosa active: she reports a bug"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One input, two answers. Lena finds no bug to fix.",
+        "nodes": [
+          { "id": "rosa", "status": "active" },
+          { "id": "model", "status": "warn" },
+          { "id": "lena", "x": 8.6, "y": 7.2, "label": "Lena", "icon": "code", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "lena", "to": "you", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "A model predicts; it does not compute",
+      "chapter": "idea",
+      "body": [
+        "Normal code is <span class=\"term\">deterministic</span>: same input, same output, so one passing test proves the case. A language model predicts likely next words, one at a time, with some randomness.",
+        "So each answer is a <b>sample</b> from many possible answers. The product is <span class=\"term\">probabilistic</span>: you describe its quality as how often it is right."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: turn the randomness setting to zero and call it fixed. That makes drafts more repeatable, not more correct, and small input changes still move them. PM instinct: ask how often the draft is right."
+      },
+      "changes": [
+        "~ AI Model active: the source of the variation",
+        "~ Rosa and Lena dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The variation comes from the model itself, not from a bug in Shiftly.",
+        "nodes": [
+          { "id": "model", "status": "active" },
+          { "id": "rosa", "status": "dim" },
+          { "id": "lena", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "rosa>shiftly", "status": "dim", "packet": false },
+          { "id": "lena>you", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Quality is a rate, not a pass",
+      "chapter": "how",
+      "body": [
+        "You and Lena score 100 beta drafts by hand. 85 are usable after small edits. 15 have a real mistake, like Theo on a day he cannot work.",
+        "That 85% is a property of the product. No single bug ticket closes it. You decide what rate is good enough, then raise it with better instructions, data and checks."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Think of uptime. Nobody promises 100%; teams pick a target like 99.9% and work toward it. AI quality works the same way, only the numbers are lower and you choose them as the PM."
+      },
+      "changes": [
+        "~ Usable drafts not known → 85%",
+        "~ AI Model warn: 15 of 100 drafts have a mistake",
+        "~ Lena back in focus: she scores drafts with you"
+      ],
+      "metrics": {
+        "usable": { "value": 85, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Scored in bulk, the model's quality turns into one number you can manage.",
+        "nodes": [
+          { "id": "model", "status": "warn" },
+          { "id": "lena", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "lena>you", "status": "normal", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "What a wrong draft costs",
+      "chapter": "how",
+      "body": [
+        "The 15% matters less than <b>where the mistakes land</b>. In a draft Rosa reviews, a wrong shift costs her one drag of the mouse.",
+        "Now imagine drafts went straight to staff. Theo (a barista who sees shifts on the phone app) would turn up on his day off. Same model, same 85%, a very different product."
+      ],
+      "changes": [
+        "+ Theo: a barista who gets shifts on his phone",
+        "~ Rosa back in focus; Lena dimmed",
+        "+ Dashed arrow Rosa → Theo: auto-publish, the risky path"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A mistake Rosa catches costs a click; a mistake Theo receives costs a shift.",
+        "nodes": [
+          { "id": "model", "status": "normal" },
+          { "id": "rosa", "status": "active" },
+          { "id": "lena", "status": "dim" },
+          { "id": "theo", "x": 1.0, "y": 7.2, "label": "Theo", "icon": "phone", "kind": "person", "status": "error" }
+        ],
+        "edges": [
+          { "id": "rosa>shiftly", "status": "normal", "packet": { "kind": "request", "direction": "both" } },
+          { "id": "lena>you", "status": "dim", "packet": false },
+          { "from": "rosa", "to": "theo", "style": "dashed", "status": "error", "label": "auto-publish", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "The model can change under you",
+      "chapter": "how",
+      "body": [
+        "Shiftly rents the AI Model from a provider. One Tuesday the provider updates it. No Shiftly code changed, yet usable drafts drop to 79%.",
+        "With AI, quality can move after launch without a release. So you keep measuring live quality, pin a model version where the provider allows it, and re-check before every switch."
+      ],
+      "changes": [
+        "~ AI Model error: the provider updated it",
+        "~ Usable drafts 85% → 79%",
+        "~ Theo and Rosa dimmed",
+        "− Dashed auto-publish arrow"
+      ],
+      "metrics": {
+        "usable": { "value": 79, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Nothing in Shiftly changed, but the model did, and quality dropped.",
+        "remove": ["rosa>theo"],
+        "nodes": [
+          { "id": "model", "status": "error" },
+          { "id": "theo", "status": "dim" },
+          { "id": "rosa", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "rosa>shiftly", "status": "dim", "packet": false },
+          { "id": "shiftly>model", "status": "error", "packet": { "kind": "error", "direction": "backward" } }
+        ]
+      }
+    },
+    {
+      "title": "Your working rules for the beta",
+      "chapter": "example",
+      "body": [
+        "You pin the old model version, and usable drafts return to 85%. Then you write down how the team runs an AI feature, so nobody relearns this the hard way.",
+        "It is short. Every rule follows from one fact: the output is a sample, and quality is a rate."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "ai-draft-rota-rules.md",
+        "code": "AI draft rota beta: working rules (week 4)\n\n1. Quality is a rate. Target: 90% usable drafts.\n   Today: 85%, from 100 drafts scored by hand.\n2. Always a draft. Owners review before staff\n   see anything. No auto-publish.\n3. Different output for the same input is normal.\n   A bug is a pattern across drafts, not one draft.\n4. Pin the model version. Re-score 100 drafts\n   before any model or instruction change.\n5. Demos use random drafts, never the best one.\n6. Kill switch: feature flag off in one click.",
+        "caption": "Each rule turns a property of the model into a team habit."
+      },
+      "changes": [
+        "~ Usable drafts 79% → 85%: old model version pinned",
+        "~ AI Model back to normal; You active",
+        "− Theo: auto-publish is off the table"
+      ],
+      "metrics": {
+        "usable": { "value": 85, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "With the version pinned, you write the rules the team will follow.",
+        "remove": ["theo"],
+        "nodes": [
+          { "id": "model", "status": "normal" },
+          { "id": "you", "status": "active" }
+        ],
+        "edges": [
+          { "id": "shiftly>model", "status": "normal", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "The demo that always works",
+      "chapter": "watch-out",
+      "body": [
+        "Before your review with Priya (Head of Product, your manager), Lena runs the draft five times on Rosa's café and shows the best one. Priya loves it and tells Marco in sales.",
+        "That is <span class=\"term\">cherry-picking</span>. Beta owners get one random draft, not the best of five. The demo promised a product that does not exist."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "A cherry-picked demo sets expectations the product cannot meet, and sales will repeat them. Show a random draft, and show a bad one too, with the rate next to it."
+      },
+      "changes": [
+        "+ Priya: Head of Product, your manager",
+        "~ Lena active: she picks the best of five drafts",
+        "~ You back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Only the best draft reaches Priya, so she sees a better product than cafés get.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "lena", "status": "active" },
+          { "id": "priya", "x": 1.0, "y": 7.2, "label": "Priya", "icon": "graduation-cap", "kind": "neutral", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "lena>you", "status": "warn", "packet": { "kind": "response" } },
+          { "from": "you", "to": "priya", "status": "warn", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: design for a rate, not a result",
+      "chapter": "recap",
+      "body": [
+        "A language model samples its answers, so the same input can give different drafts, and quality is a rate like 85%. That rate can shift when the provider updates the model.",
+        "So you decide what rate is good enough, make wrong answers cheap to catch, keep measuring after launch, and demo the truth."
+      ],
+      "changes": [
+        "~ Everyone back in focus",
+        "~ Arrows: drafts flow, quality data comes back"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Drafts flow out to Rosa; measured quality flows back to you.",
+        "nodes": [
+          { "id": "rosa", "status": "normal" },
+          { "id": "lena", "status": "normal" },
+          { "id": "priya", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "rosa>shiftly", "status": "normal", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "lena>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "you>priya", "status": "normal", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Rosa files a ticket: \"I clicked Suggest a rota twice and got two different drafts. Please fix.\" What is the best response?",
+      "options": [
+        { "text": "Ask Lena to make the output identical every time, then close the ticket.", "why": "Making drafts repeatable does not make them right, and small input changes still move them. You would fix the symptom Rosa noticed, not her real worry." },
+        { "text": "Explain that drafts vary by design, and check whether both drafts were usable.", "correct": true, "why": "Variation is normal for a model. What matters is whether the drafts are good, so you check quality and help Rosa trust the draft as a starting point." },
+        { "text": "Turn the beta off until the model gives one stable answer.", "why": "A model will never give one guaranteed answer. Turning it off waits for something that will not happen." }
+      ]
+    },
+    {
+      "question": "Lena shows you that 85 of 100 scored drafts are usable. Marco wants to sell drafts that publish straight to staff. What do you weigh first?",
+      "options": [
+        { "text": "Whether 85% is higher than the rival's tool.", "why": "Beating a rival says nothing about what a wrong shift costs Theo and Rosa. The cost of a mistake decides the design." },
+        { "text": "Whether Lena can reach 100% before launch.", "why": "A model-based feature does not reach 100%. Planning on it means never launching, or launching on a false promise." },
+        { "text": "What a wrong shift costs when nobody checks it before staff see it.", "correct": true, "why": "At 85%, one draft in seven has a mistake. Reviewed by Rosa, that costs a click; sent straight to staff, it costs a missed or wasted shift." }
+      ]
+    },
+    {
+      "question": "Usable drafts drop from 85% to 79% in a week when nobody at Shiftly shipped anything. What is the most likely cause, and the right habit?",
+      "options": [
+        { "text": "The provider changed the model. Pin versions where you can and re-check quality before switching.", "correct": true, "why": "A rented model can change under you. Pinning and re-scoring before a switch keeps quality under your control." },
+        { "text": "Random noise. The rate will come back by itself.", "why": "A six-point drop across many drafts is a signal, not noise. Waiting means cafés live with worse drafts meanwhile." },
+        { "text": "Owners got pickier. Run a survey to find out why.", "why": "Possible, but nothing points there. Check the thing that can change without a release, the model, first." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A <b>large language model</b> samples its answers, so the same input can give different outputs. That is how it works, not a bug.",
+    "AI quality is a <b>rate</b>, like uptime. As the PM you choose the rate that is good enough and how to raise it.",
+    "Where mistakes land matters more than how many there are: a draft someone reviews is safe at 85%; an automatic action may not be.",
+    "A rented model can change without a release. <b>Pin versions</b>, re-check before switching, and keep measuring after launch.",
+    "Demo a random output with the rate beside it. A <b>cherry-picked</b> demo becomes a promise sales will repeat."
+  ]
+}

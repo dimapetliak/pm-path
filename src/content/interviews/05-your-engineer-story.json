@@ -1,0 +1,309 @@
+{
+  "id": "your-engineer-story",
+  "title": "Your engineer story",
+  "summary": "How to pass the behavioral round: answer with STAR, turn engineering work into PM evidence of customer impact, influence and decisions, and answer \"why PM?\" and \"why not stay an engineer?\".",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "What behavioral interviewers look for in a PM candidate",
+    "The <b>STAR</b> format: situation, task, action, result",
+    "How to find PM evidence in engineering work: customer impact, influence and decisions",
+    "How to answer \"why PM?\" and \"why not stay an engineer?\" without sounding like you are running away"
+  ],
+  "glossary": {
+    "behavioral interview": "A round about what you did in real past situations, such as a conflict, a failure or a hard decision.",
+    "STAR": "A way to tell a work story: the Situation, your Task, the Actions you took, and the Result, ideally with a number.",
+    "influence without authority": "Getting people who do not report to you to agree and act, using evidence and trust rather than rank.",
+    "story bank": "A short list of your own prepared work stories, each one ready to answer several common interview questions."
+  },
+  "metrics": [
+    { "id": "signals", "label": "PM signals", "icon": "check", "unit": "of 3" },
+    { "id": "stories", "label": "Stories ready", "icon": "list" }
+  ],
+  "steps": [
+    {
+      "title": "The behavioral round with Priya",
+      "chapter": "setup",
+      "body": [
+        "The last round of your loop is the <span class=\"term\">behavioral interview</span>. Priya (Head of Product, and the hiring manager for this role) runs it.",
+        "Every question starts the same way: \"Tell me about a time when…\". You have five years of engineering at Shiftly to draw from."
+      ],
+      "metrics": { "signals": 0, "stories": 0 },
+      "scene": {
+        "caption": "Priya asks about your past, and you answer from it.",
+        "nodes": [
+          { "id": "priya", "x": 1.5, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" },
+          { "id": "you", "x": 1.5, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "priya", "to": "you", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Your answer sounds like a code review",
+      "chapter": "problem",
+      "body": [
+        "\"Tell me about work you are proud of.\" You describe moving the rota tables to a new schema: indexes, a zero-downtime migration, a clever backfill. Eight minutes.",
+        "Priya asks: \"Which cafés noticed, and how did you decide it mattered?\" You do not know. A strong engineering story, but no PM evidence in it."
+      ],
+      "changes": [
+        "~ You: a technical story with no customer in it",
+        "~ PM signals: still 0 of 3"
+      ],
+      "metrics": { "signals": { "value": 0, "tone": "bad" } },
+      "scene": {
+        "extends": "previous",
+        "caption": "A long answer goes out, and Priya's question comes back unanswered.",
+        "nodes": [
+          { "id": "you", "status": "warn" }
+        ]
+      }
+    },
+    {
+      "title": "They want PM evidence from your past",
+      "chapter": "idea",
+      "body": [
+        "Behavioral rounds look for three signals: <b>customer impact</b> (you changed something for users), <b>influence</b> (people followed you without being told to), and <b>decisions</b> (you chose between options and owned it).",
+        "Your engineering years hold all three. You need to pick the right stories and tell them from that angle."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: the most technically impressive project is the best story. PM instinct: the best story is the one where users, a decision and other people were involved, even if the code was dull."
+      },
+      "changes": [
+        "~ You back to normal",
+        "~ Priya active: listening for three signals"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Priya listens for customers, influence and decisions.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "priya", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "STAR: a shape for every story",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">STAR</span> means Situation, Task, Action, Result. Keep situation and task to a few sentences. Spend most of the time on your actions, said with \"I\". End with a result, a number if you have one, and what you learned.",
+        "You start Stories, a list of your own work stories in that shape."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "STAR is like a good bug report: the context, what was expected of you, the steps you took, and the outcome. Nobody wants the full log."
+      },
+      "changes": [
+        "+ Stories: your prepared work stories, in STAR shape",
+        "~ Priya back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Your answers will come from a prepared set of stories.",
+        "nodes": [
+          { "id": "priya", "status": "normal" },
+          { "id": "stories", "x": 5.0, "y": 4.0, "label": "Stories", "icon": "list", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "from": "stories", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Customer impact: the lost rota story",
+      "chapter": "how",
+      "body": [
+        "Last year you were asked to fix timeouts when saving big rotas. Instead of only patching the query, you called Rosa (owner of a 14-person café, a typical customer).",
+        "She built her rota on Sunday nights and twice lost an hour of work to a failed save. So you proposed autosave as well as the fix. That is customer impact."
+      ],
+      "changes": [
+        "+ Rosa: café owner, a typical Shiftly customer",
+        "~ Stories back to normal",
+        "~ PM signals 0 → 1 of 3"
+      ],
+      "metrics": { "signals": 1 },
+      "scene": {
+        "extends": "previous",
+        "caption": "A customer conversation turns a bug fix into a better story.",
+        "nodes": [
+          { "id": "stories", "status": "normal" },
+          { "id": "rosa", "x": 8.5, "y": 4.0, "label": "Rosa", "icon": "user", "kind": "person", "status": "active" }
+        ],
+        "edges": [
+          { "from": "rosa", "to": "stories", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Influence and a decision, no title needed",
+      "chapter": "how",
+      "body": [
+        "Autosave was not on the plan. You pulled Support's ticket count (the team that hears every complaint), wrote one page, and persuaded Lena (then your engineering lead) to swap it for a planned feature. That is <span class=\"term\">influence without authority</span>.",
+        "You also cut offline mode to ship in one sprint. That is a decision."
+      ],
+      "changes": [
+        "+ Support: the team that hears every complaint",
+        "+ Lena: your engineering lead at the time",
+        "~ Rosa back to normal",
+        "~ PM signals 1 → 3 of 3"
+      ],
+      "metrics": { "signals": { "value": 3, "tone": "good" } },
+      "scene": {
+        "extends": "previous",
+        "caption": "Evidence from Support and a persuaded lead join the story.",
+        "nodes": [
+          { "id": "rosa", "status": "normal" },
+          { "id": "support", "x": 5.0, "y": 0.6, "label": "Support", "icon": "chat", "kind": "external", "status": "active" },
+          { "id": "lena", "x": 5.0, "y": 7.3, "label": "Lena", "icon": "code", "kind": "server", "status": "active" }
+        ],
+        "edges": [
+          { "from": "support", "to": "stories", "packet": { "kind": "data" } },
+          { "from": "stories", "to": "lena", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "The story, as one STAR card",
+      "chapter": "example",
+      "body": [
+        "Written as a card, the story takes about two minutes to tell. It answers \"a time you influenced without authority\", \"a time you put users first\" and \"a hard trade-off\".",
+        "Your <span class=\"term\">story bank</span> gets five more: a conflict, a failure, an ambiguous project, a mentoring moment, a time you said no."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "story-lost-rota.txt",
+        "code": "Story: the lost rota (customer, influence, decision)\n\nS  Big cafés' rota saves timed out on Sunday nights.\nT  I was asked to fix the slow query.\nA  I called 3 owners, incl. Rosa: lost work, not speed,\n   was the pain. I pulled 25 \"lost rota\" tickets a month\n   from Support, wrote a one-page case for autosave,\n   and asked Lena to swap it for a planned feature.\n   I cut offline mode so it fit in one sprint.\nR  Lost-rota tickets: 25 a month -> 3. Rosa stopped\n   saving a backup in a spreadsheet.\nL  Next time I call users before I scope the fix.",
+        "caption": "Short S and T, a long A in the first person, a numeric R, and a lesson."
+      },
+      "changes": [
+        "~ Support, Lena and Rosa: their parts in the story",
+        "~ Stories ready 0 → 6"
+      ],
+      "metrics": { "stories": { "value": 6, "tone": "good" } },
+      "scene": {
+        "extends": "previous",
+        "caption": "Three sources of evidence feed one prepared story.",
+        "nodes": [
+          { "id": "support", "status": "ok" },
+          { "id": "lena", "status": "ok" },
+          { "id": "rosa", "status": "ok" },
+          { "id": "stories", "status": "active", "pill": "6 stories" }
+        ]
+      }
+    },
+    {
+      "title": "\"Why PM?\" and \"why not stay?\"",
+      "chapter": "how",
+      "body": [
+        "Answer with a pull, not a push. \"I kept ending up on calls with owners like Rosa, and the question of what to build became more interesting to me than how.\" Your stories are the proof.",
+        "For \"why not stay an engineer?\", say what you keep: you still speak engineering, and now you own whether it was worth building."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Never answer with \"I'm tired of coding\" or \"I want to be the decider\". Both sound like escape or status, and neither says why you would be good at the job."
+      },
+      "changes": [
+        "~ Priya active: the motivation questions",
+        "~ Support, Lena and Rosa dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Your motivation, backed by the stories you already told.",
+        "nodes": [
+          { "id": "priya", "status": "active" },
+          { "id": "support", "status": "dim" },
+          { "id": "lena", "status": "dim" },
+          { "id": "rosa", "status": "dim" },
+          { "id": "stories", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "support>stories", "status": "dim", "packet": false },
+          { "id": "stories>lena", "status": "dim", "packet": false },
+          { "id": "rosa>stories", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "\"We\" hides you; blame hides judgment",
+      "chapter": "watch-out",
+      "body": [
+        "Engineers often say \"we\" from habit. Priya cannot hire \"we\". Say \"I\" for what you did, and credit others by name.",
+        "Failure stories have a second trap: blaming a manager or a teammate. Own your part, say what you changed afterwards, and leave others' mistakes out."
+      ],
+      "changes": [
+        "~ You: answering with \"we\" and blame"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A story where nobody in particular did anything.",
+        "nodes": [
+          { "id": "you", "status": "warn" }
+        ]
+      }
+    },
+    {
+      "title": "Recap: engineering work, PM evidence",
+      "chapter": "recap",
+      "body": [
+        "Behavioral rounds look for customer impact, influence and decisions. Tell each story in STAR shape with \"I\", a number and a lesson. Prepare about six stories that cover the common questions.",
+        "Answer \"why PM?\" with what pulls you toward the job, proven by what you already did."
+      ],
+      "changes": [
+        "~ You: ready, in the first person",
+        "~ Support, Lena and Rosa back in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Your past work, framed as evidence, answers Priya's questions.",
+        "nodes": [
+          { "id": "you", "status": "ok" },
+          { "id": "support", "status": "normal" },
+          { "id": "lena", "status": "normal" },
+          { "id": "rosa", "status": "normal" },
+          { "id": "priya", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "support>stories", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "stories>lena", "status": "normal", "packet": { "kind": "request", "speed": "slow" } },
+          { "id": "rosa>stories", "status": "normal", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Priya asks, \"Tell me about a time you disagreed with a decision.\" Which story fits best?",
+      "options": [
+        { "text": "Choosing a queue library over another after a long debate about throughput.", "why": "A real disagreement, but purely technical. It shows little about users or business trade-offs." },
+        { "text": "Pushing back on a planned feature with owner calls and Support data, then committing to the team's final call.", "correct": true, "why": "It shows customer evidence, influence without authority, and the maturity to commit after disagreeing." },
+        { "text": "A time your manager was clearly wrong and the project failed because of it.", "why": "Blaming a manager is a red flag. The interviewer learns about your manager, not about your judgment." }
+      ]
+    },
+    {
+      "question": "You are asked, \"Why do you want to leave engineering?\" Which answer is strongest?",
+      "options": [
+        { "text": "\"I'm tired of writing code and want more say in decisions.\"", "why": "It sounds like escape and status. It says nothing about why you would be a good PM." },
+        { "text": "\"PMs have a bigger impact than engineers.\"", "why": "It dismisses the people you will work with, and it is not evidence about you." },
+        { "text": "\"I keep being drawn to which problems we solve, like the lost-rota calls. I want to own that, and my engineering background helps the team.\"", "correct": true, "why": "A pull toward the work, backed by a real example, and a reason your background is an asset." }
+      ]
+    },
+    {
+      "question": "Your STAR answer runs eight minutes, six of them on the situation. What should you change?",
+      "options": [
+        { "text": "Cut the situation and task to a few sentences, and spend most of the time on what you did and the result.", "correct": true, "why": "The interviewer scores your actions and their outcome. Context is only there to make those make sense." },
+        { "text": "Add more technical detail so the situation is fully clear.", "why": "More context makes the story longer, not stronger. The interviewer can ask for detail." },
+        { "text": "Skip the result, since outcomes depend on the whole team.", "why": "Without a result, the story has no proof. Share the outcome and credit the team by name." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Behavioral rounds look for three PM signals: <b>customer impact</b>, <b>influence</b> and <b>decisions</b>.",
+    "Tell stories with <b>STAR</b>: short situation and task, most of the time on your actions in the first person, a result with a number, and a lesson.",
+    "Build a <b>story bank</b> of about six stories that together cover conflict, failure, influence, ambiguity and saying no.",
+    "Answer \"why PM?\" with a <b>pull</b> toward the work, proven by something you already did, not a push away from code.",
+    "Say \"I\" for your actions, credit others by name, and never blame a manager or teammate."
+  ]
+}

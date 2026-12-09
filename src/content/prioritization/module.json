@@ -1,0 +1,8 @@
+{
+  "id": "prioritization",
+  "title": "Prioritization and roadmaps",
+  "order": 4,
+  "summary": "Choosing what not to build: frameworks, trade-offs, roadmaps and saying no without burning bridges.",
+  "color": "amber",
+  "icon": "list"
+}

@@ -1,0 +1,350 @@
+{
+  "id": "jobs-to-be-done",
+  "title": "Jobs to be Done: why cafés switch",
+  "summary": "The exit survey says cafés leave because of price. Switch interviews and the four forces of progress show the real reason cafés join Shiftly, and why they leave.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "What <b>Jobs to be Done</b> means: customers hire a product to make progress",
+    "How Bob Moesta's <b>switch interview</b> rebuilds the timeline of a decision",
+    "The four <b>forces of progress</b>: push, pull, anxiety and habit",
+    "Why leaving is a switch too, and why the exit survey hears only the last straw"
+  ],
+  "glossary": {
+    "churn": "The share of paying customers who cancel in a given period; at Shiftly, about 4% of cafés a month.",
+    "exit survey": "The short form a customer fills in when they cancel, usually a list of reasons to tick.",
+    "Jobs to be Done": "Clayton Christensen's idea that customers hire a product to make progress in a specific situation; the job is that progress, the product is one way to get it.",
+    "switch interview": "Bob Moesta's interview style that rebuilds, step by step, the story of how someone moved from their old way to a new product.",
+    "forces of progress": "Four forces behind every switch: the push of today's problem and the pull of the new way, against anxiety about the new and habit of the old.",
+    "job statement": "One sentence that names the situation, the motivation and the outcome a customer wants, with no product in it."
+  },
+  "metrics": [
+    { "id": "churn", "label": "Churn", "icon": "alert", "unit": "%/mo" },
+    { "id": "stories", "label": "Switch stories", "icon": "chat" }
+  ],
+  "steps": [
+    {
+      "title": "Cafés arrive, and cafés leave",
+      "chapter": "setup",
+      "body": [
+        "Shiftly serves about 1,200 Cafés. Each month about 60 join, and about 48 cancel: a <span class=\"term\">churn</span> of 4% a month.",
+        "You (Shiftly's new PM) can see in Analytics, the usage dashboards, exactly what cafés do before they leave. What you cannot see is why they came, or why they went."
+      ],
+      "metrics": {
+        "churn": { "value": 4, "tone": "bad" },
+        "stories": 0
+      },
+      "scene": {
+        "caption": "Usage data reaches you; the reasons behind it do not.",
+        "nodes": [
+          { "id": "cafes", "x": 2.2, "y": 4.0, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "analytics", "x": 6.0, "y": 0.5, "label": "Analytics", "icon": "chart", "kind": "data" }
+        ],
+        "edges": [
+          { "from": "analytics", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "The exit survey blames the price",
+      "chapter": "problem",
+      "body": [
+        "Support (the team that answers customers) runs the <span class=\"term\">exit survey</span>. Most leavers tick \"Too expensive\". Marco (the sales lead) has an answer ready: cut the plan from $49 to $39.",
+        "But the same cafés paid $49 for months without a word. Something changed before they ticked that box."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: the form says price, so change the price field. PM instinct: an exit survey records the last straw, not the cause. Find out what happened in the months before."
+      },
+      "changes": [
+        "+ Support: answers customers, runs the exit survey",
+        "+ Marco: the sales lead, proposes a discount",
+        "~ Analytics dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Two loud answers arrive: the survey says price, Marco says discount.",
+        "nodes": [
+          { "id": "analytics", "status": "dim" },
+          { "id": "support", "x": 9.8, "y": 4.0, "label": "Support", "icon": "chat", "kind": "external", "status": "active" },
+          { "id": "marco", "x": 6.0, "y": 7.5, "label": "Marco", "icon": "handshake", "kind": "external", "status": "active" }
+        ],
+        "edges": [
+          { "id": "analytics>you", "status": "dim", "packet": false },
+          { "from": "support", "to": "you", "packet": { "kind": "error" } },
+          { "from": "marco", "to": "you", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Cafés hire Shiftly for a job",
+      "chapter": "idea",
+      "body": [
+        "<span class=\"term\">Jobs to be Done</span>, Clayton Christensen's idea: people do not buy products, they hire them to make progress in a situation. The job here: get a fair rota out by Sunday night without chasing anyone.",
+        "Shiftly competes with everything that could do that job: a Spreadsheet (the owner's own grid), a group chat, or the Competitor, a rival app."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Christensen's milkshake story: commuters hired a morning milkshake to make a long, dull drive bearable. Its real rivals were bananas and bagels, not other milkshakes."
+      },
+      "changes": [
+        "− You, Analytics, Support and Marco: we zoom out to the job",
+        "+ Shiftly, Spreadsheet and Competitor: all hireable",
+        "~ Cafés active: they choose who does the job"
+      ],
+      "scene": {
+        "caption": "Cafés can hire any of three things to get the rota done.",
+        "nodes": [
+          { "id": "cafes", "x": 2.2, "y": 4.0, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd", "status": "active" },
+          { "id": "shiftly", "x": 6.2, "y": 4.0, "label": "Shiftly", "icon": "calendar", "kind": "server" },
+          { "id": "sheet", "x": 6.2, "y": 0.6, "label": "Spreadsheet", "icon": "table", "kind": "data" },
+          { "id": "rival", "x": 6.2, "y": 7.4, "label": "Competitor", "icon": "incognito", "kind": "threat" }
+        ],
+        "edges": [
+          { "from": "cafes", "to": "shiftly", "label": "hire", "packet": { "kind": "secret" } },
+          { "from": "cafes", "to": "sheet", "style": "dashed" },
+          { "from": "cafes", "to": "rival", "style": "dashed" }
+        ]
+      }
+    },
+    {
+      "title": "A switch interview replays the decision",
+      "chapter": "how",
+      "body": [
+        "Bob Moesta's <span class=\"term\">switch interview</span> rebuilds one decision like a documentary. You call Pier Street Café, which joined last month: \"When did you first think the rota had to change? Where were you?\"",
+        "Then walk forward: first thought, looking around, deciding, signing up, first week. Ask what happened at each point, not why."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Interview people who switched recently, within a few months, while the details are fresh. Old switches turn into tidy stories."
+      },
+      "changes": [
+        "− Cafés, Shiftly, Spreadsheet, Competitor: zoom to one café",
+        "+ Pier: Pier Street Café, joined Shiftly last month",
+        "+ You and Timeline: the decision, step by step",
+        "~ Switch stories 0 → 1"
+      ],
+      "metrics": {
+        "stories": 1
+      },
+      "scene": {
+        "caption": "Pier's story becomes a dated timeline, one event at a time.",
+        "nodes": [
+          { "id": "harbor", "x": 2.2, "y": 4.0, "label": "Pier", "icon": "user", "kind": "person", "status": "active" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "timeline", "x": 9.8, "y": 4.0, "label": "Timeline", "icon": "clock", "kind": "data", "shape": "stack" }
+        ],
+        "edges": [
+          { "from": "harbor", "to": "you", "packet": { "kind": "data" } },
+          { "from": "you", "to": "timeline", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Push and pull move a café forward",
+      "chapter": "how",
+      "body": [
+        "Moesta's <span class=\"term\">forces of progress</span> explain the switch. Push: the problem today. Pier's owner lost a Saturday when two staff swapped by text and nobody showed up.",
+        "Pull: the picture of life with the new way. Staff seeing their shifts on their phones, and no more Sunday texts. Push alone causes complaints; push plus pull causes a switch."
+      ],
+      "changes": [
+        "− You and Timeline: we look at the forces",
+        "+ Push: the no-show Saturday",
+        "+ Pull: shifts on every phone",
+        "~ Pier moves toward Shiftly"
+      ],
+      "scene": {
+        "caption": "The push from behind and the pull ahead both move Pier forward.",
+        "nodes": [
+          { "id": "push", "x": 2.2, "y": 4.0, "label": "Push", "icon": "alert", "kind": "threat" },
+          { "id": "harbor", "x": 6.0, "y": 4.0, "label": "Pier", "icon": "user", "kind": "person", "status": "active" },
+          { "id": "pull", "x": 9.8, "y": 4.0, "label": "Pull", "icon": "sparkle", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "push", "to": "harbor", "packet": { "kind": "error" } },
+          { "from": "harbor", "to": "pull", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Anxiety and habit hold it back",
+      "chapter": "how",
+      "body": [
+        "Two forces push back. Anxiety about the new: \"Will my staff even install an app?\" Habit of the old: the paper rota on the fridge that everyone knows.",
+        "A café switches only when push plus pull beats anxiety plus habit. Pier waited three months, until a free setup call calmed the anxiety."
+      ],
+      "changes": [
+        "+ Anxiety: will staff install the app?",
+        "+ Habit: the paper rota on the fridge",
+        "~ Pier held in place: warn"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Anxiety and habit pull against the switch from both sides.",
+        "nodes": [
+          { "id": "harbor", "status": "warn" },
+          { "id": "anxiety", "x": 6.0, "y": 0.5, "label": "Anxiety", "icon": "bell", "kind": "threat" },
+          { "id": "habit", "x": 6.0, "y": 7.5, "label": "Habit", "icon": "refresh", "kind": "neutral" }
+        ],
+        "edges": [
+          { "from": "anxiety", "to": "harbor", "packet": { "kind": "error", "speed": "slow" } },
+          { "from": "habit", "to": "harbor", "packet": { "kind": "error", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Leaving is a switch too",
+      "chapter": "how",
+      "body": [
+        "Now interview three cafés that left. Little Fig cancelled in March. The push away began in week two: half her staff never installed the app, so availability still came by text, and the rota still took 3 hours.",
+        "The pull was her old spreadsheet, free and familiar. Price was only the day she finally ticked a box."
+      ],
+      "changes": [
+        "− Pier",
+        "+ Little Fig: a café that cancelled in March",
+        "~ Push drives her out; Anxiety dimmed, Habit active",
+        "~ Switch stories 1 → 6"
+      ],
+      "metrics": {
+        "stories": 6
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The same four forces, now carrying a café out of Shiftly.",
+        "remove": ["harbor"],
+        "nodes": [
+          { "id": "fig", "x": 6.0, "y": 4.0, "label": "Little Fig", "icon": "user", "kind": "person", "status": "error" },
+          { "id": "anxiety", "status": "dim" },
+          { "id": "habit", "status": "active" }
+        ],
+        "edges": [
+          { "from": "push", "to": "fig", "packet": { "kind": "error", "speed": "fast" } },
+          { "from": "fig", "to": "pull", "packet": { "kind": "response" } },
+          { "from": "anxiety", "to": "fig", "status": "dim" },
+          { "from": "habit", "to": "fig", "packet": { "kind": "error", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Six stories, one forces sheet",
+      "chapter": "example",
+      "body": [
+        "After six switch interviews, three joiners and three leavers, you fill in one forces sheet, with a <span class=\"term\">job statement</span> on top. The pattern is clear: cafés hire Shiftly to stop chasing staff, and leave when the chasing does not stop.",
+        "A $10 discount touches none of these forces."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "forces-sheet.md",
+        "code": "Job: When the week's rota is due, help me get a\nfair plan out without chasing my staff.\n\nJoiners (Pier + 2)\n  Push:    no-show Saturday; Sunday texts\n  Pull:    shifts on every phone; swaps in app\n  Anxiety: will staff install it? setup time\n  Habit:   paper rota everyone knows\n\nLeavers (Little Fig + 2)\n  Push:    staff not on app; availability by text;\n           rota still ~3 hours\n  Pull:    old spreadsheet, free and familiar\n  Price:   the last straw in 3 of 3, never first\n\nNext: why does availability still arrive by text?",
+        "caption": "The job stays the same for joiners and leavers; only whether it got done changes."
+      },
+      "changes": [
+        "~ Push active: the force to fix",
+        "~ Pull and Habit dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The push away from Shiftly is the force to fix.",
+        "nodes": [
+          { "id": "pull", "status": "dim" },
+          { "id": "push", "status": "active" },
+          { "id": "habit", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "fig>pull", "status": "dim", "packet": false },
+          { "id": "habit>fig", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Do not ask why they switched",
+      "chapter": "watch-out",
+      "body": [
+        "The tempting shortcut: \"So why did you leave Shiftly?\" People answer with a tidy, sensible reason they made up afterwards: \"Too expensive.\" It is the exit survey again, out loud.",
+        "Ask about events instead: \"What was happening the week you cancelled? Who did you talk to? What did you open the next Sunday?\""
+      ],
+      "changes": [
+        "+ You: asking Little Fig a direct why",
+        "~ Push dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A direct why gets back a tidy story, not the timeline.",
+        "nodes": [
+          { "id": "push", "status": "dim" },
+          { "id": "you", "x": 9.8, "y": 7.5, "label": "You", "icon": "id-card", "kind": "person", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "push>fig", "status": "dim", "packet": false },
+          { "from": "you", "to": "fig", "label": "why?", "status": "warn", "packet": { "kind": "request", "direction": "both", "returns": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: find the job, then the forces",
+      "chapter": "recap",
+      "body": [
+        "Cafés hire Shiftly for a job: a fair rota without chasing staff. Switch interviews replay real decisions, joining or leaving, as a timeline of events.",
+        "Push and pull drive a switch; anxiety and habit hold it back. Leavers told you which force to fix, and it was not the price."
+      ],
+      "changes": [
+        "~ All four forces back in view",
+        "~ You and Little Fig back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Four forces around one café decide whether it stays.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "fig", "status": "normal" },
+          { "id": "push", "status": "normal" },
+          { "id": "pull", "status": "normal" },
+          { "id": "anxiety", "status": "normal" },
+          { "id": "habit", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>fig", "status": "normal", "packet": { "kind": "request", "direction": "both", "returns": "data", "speed": "slow" } },
+          { "id": "push>fig", "status": "normal", "packet": { "kind": "error", "speed": "slow" } },
+          { "id": "fig>pull", "status": "normal", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "anxiety>fig", "status": "normal", "packet": { "kind": "error", "speed": "slow" } },
+          { "id": "habit>fig", "status": "normal", "packet": { "kind": "error", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Most cafés tick \"Too expensive\" when they cancel. Marco wants a $39 plan. What do you do first?",
+      "options": [
+        { "text": "Run switch interviews with a few recent leavers to see what happened before they cancelled.", "correct": true, "why": "The survey records the last straw. The timeline shows the push that built up for months, which a discount may not touch." },
+        { "text": "Launch the $39 plan; the survey is clear.", "why": "You would cut revenue on every café to fix a reason that may only be the final excuse." },
+        { "text": "Ignore the survey; leavers always blame price.", "why": "Price can matter. Throwing the data away is as wrong as taking it literally; dig under it." }
+      ]
+    },
+    {
+      "question": "Which is the best job statement for Shiftly?",
+      "options": [
+        { "text": "\"Owners want a scheduling app with AI.\"", "why": "That names a product, not progress. A job statement has no solution in it." },
+        { "text": "\"Busy café owners aged 30-50 with 10-20 staff.\"", "why": "That is a customer segment. Jobs are about the situation and the progress, not demographics." },
+        { "text": "\"When the week's rota is due, help me get a fair plan out without chasing my staff.\"", "correct": true, "why": "It names the situation, the motivation and the outcome, and any solution could compete for it." }
+      ]
+    },
+    {
+      "question": "Several prospects say: \"We love Shiftly, but our staff will never install another app.\" Which force is this, and what helps?",
+      "options": [
+        { "text": "Push; make the old way look worse in sales demos.", "why": "They already feel the push. Something else is stopping them." },
+        { "text": "Anxiety about the new way; lower it, for example with a setup call or a no-install option for staff.", "correct": true, "why": "Anxiety blocks switches even when push and pull are strong. Reducing it can matter more than adding features." },
+        { "text": "Pull; add more features so the app feels worth installing.", "why": "More pull can help, but it does not remove the worry they named. Address the anxiety directly." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Jobs to be Done</b>: customers hire a product to make progress in a situation. Your rivals include spreadsheets and group chats.",
+    "A <b>switch interview</b> replays one real decision as a timeline of events. Interview recent joiners and recent leavers.",
+    "Four <b>forces of progress</b>: push and pull drive a switch; anxiety and habit hold it back.",
+    "The exit survey hears the <b>last straw</b>. Ask what happened, not why they left.",
+    "A good <b>job statement</b> names the situation and the progress, with no product in it."
+  ]
+}

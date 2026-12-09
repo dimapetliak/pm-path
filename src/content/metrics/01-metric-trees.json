@@ -1,0 +1,715 @@
+{
+  "id": "metric-trees",
+  "title": "Metric trees: from a goal to levers",
+  "summary": "Priya wants MRR to grow. You break that goal into a tree of drivers, find the inputs your team can move, and pair each one with a guardrail.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "How to break a business goal into a <b>metric tree</b> of drivers",
+    "The difference between <b>input metrics</b> you can move and <b>output metrics</b> you watch",
+    "How to check that a branch of the tree is a real cause, not a guess",
+    "Why every input needs a <b>counter-metric</b> (a guardrail) next to it"
+  ],
+  "glossary": {
+    "MRR": "Monthly recurring revenue: what all paying customers pay each month, added up.",
+    "metric tree": "A diagram that breaks one goal number into the smaller numbers that add or multiply up to it, level by level. Also called a driver tree.",
+    "output metric": "A number you care about but cannot move directly, such as revenue or churn. It moves because other things moved.",
+    "input metric": "A number your team can move with its own work in weeks, and that you believe drives an output metric.",
+    "activation": "The moment a new customer first gets real value from the product. At Shiftly: an owner publishes a first rota within 7 days of signing up.",
+    "trial": "A free 14-day period in which a new café can use Shiftly before it pays.",
+    "counter-metric": "A number you watch next to the one you push, to catch the damage that pushing might cause. Also called a guardrail metric.",
+    "north star metric": "The one number a whole company agrees best captures the value customers get. At Shiftly it is team-run weeks."
+  },
+  "metrics": [
+    {
+      "id": "mrr",
+      "label": "MRR",
+      "icon": "money",
+      "unit": "$k"
+    },
+    {
+      "id": "net",
+      "label": "Net new cafés",
+      "icon": "users",
+      "unit": "/ mo"
+    },
+    {
+      "id": "act",
+      "label": "Activation",
+      "icon": "check",
+      "unit": "%"
+    },
+    {
+      "id": "guard",
+      "label": "Second rota",
+      "icon": "shield",
+      "unit": "%"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Priya sets a goal for the year",
+      "chapter": "setup",
+      "body": [
+        "Shiftly earns about $59k of <span class=\"term\">MRR</span> from 1,200 cafés at $49 a month. Priya (Head of Product, your manager) sets the goal for the year: grow it.",
+        "You are the new PM. Lena (the engineering lead on your team) is ready to build. Analytics, Shiftly's usage dashboards, holds the numbers."
+      ],
+      "metrics": {
+        "mrr": 58.8,
+        "net": 2
+      },
+      "scene": {
+        "caption": "A goal arrives from Priya; your team and the data are ready.",
+        "nodes": [
+          {
+            "id": "priya",
+            "x": 6.0,
+            "y": 0.5,
+            "label": "Priya",
+            "icon": "graduation-cap",
+            "kind": "neutral"
+          },
+          {
+            "id": "analytics",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Analytics",
+            "icon": "chart",
+            "kind": "data"
+          },
+          {
+            "id": "you",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          },
+          {
+            "id": "lena",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server"
+          }
+        ],
+        "edges": [
+          {
+            "from": "priya",
+            "to": "you",
+            "label": "grow MRR",
+            "packet": {
+              "kind": "request",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "\"Grow MRR\" is not something you can build",
+      "chapter": "problem",
+      "body": [
+        "Analytics shows why MRR is flat: about 50 new cafés start paying each month, and about 48 cancel. Net growth is close to zero.",
+        "Lena asks the fair question: \"Which feature grows MRR?\" You have no answer. MRR is real, but nobody can work on it on a Monday morning. A goal this big gives the team nothing to pull."
+      ],
+      "changes": [
+        "~ Analytics active: data flows to you",
+        "~ Lena asks you what to build; You unsure",
+        "~ Net new cafés: flagged as the problem"
+      ],
+      "metrics": {
+        "net": {
+          "value": 2,
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Data says MRR is flat, and Lena's question has no answer yet.",
+        "nodes": [
+          {
+            "id": "analytics",
+            "status": "active"
+          },
+          {
+            "id": "you",
+            "status": "warn"
+          },
+          {
+            "id": "lena",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "priya>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "analytics",
+            "to": "you",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "lena",
+            "to": "you",
+            "packet": {
+              "kind": "request"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Break the goal into its drivers",
+      "chapter": "idea",
+      "body": [
+        "A <span class=\"term\">metric tree</span> (also called a driver tree) splits one number into the numbers that make it up, level by level. You keep splitting until you reach something a team can act on.",
+        "We zoom into the goal. The first split is plain arithmetic: MRR equals paying cafés times the price."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "It is a profiler for your business. A slow request is the total; the flame graph shows which calls make it up, so you know where to dig."
+      },
+      "changes": [
+        "− Priya, You, Lena and Analytics: we zoom into the goal",
+        "+ MRR: the goal at the root of the tree",
+        "+ Cafés and Price: the two numbers that multiply to MRR"
+      ],
+      "scene": {
+        "caption": "MRR at the root; paying cafés and price feed into it.",
+        "nodes": [
+          {
+            "id": "mrr",
+            "x": 1.6,
+            "y": 4.0,
+            "label": "MRR",
+            "icon": "money",
+            "kind": "data",
+            "shape": "token",
+            "status": "active"
+          },
+          {
+            "id": "cafes",
+            "x": 5.6,
+            "y": 2.2,
+            "label": "Cafés",
+            "icon": "users",
+            "kind": "data",
+            "shape": "token"
+          },
+          {
+            "id": "price",
+            "x": 5.6,
+            "y": 5.8,
+            "label": "Price",
+            "icon": "cart",
+            "kind": "data",
+            "shape": "token"
+          }
+        ],
+        "edges": [
+          {
+            "from": "cafes",
+            "to": "mrr",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          },
+          {
+            "from": "price",
+            "to": "mrr",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Keep splitting until a team can act",
+      "chapter": "how",
+      "body": [
+        "Price stays at $49 this year, so you dim that branch. Paying cafés splits again: new paying cafés each month, minus cafés that cancel.",
+        "Now the flat line has a shape. Both branches matter, but each one is a different problem with different causes. You pick one branch to explore first: new cafés."
+      ],
+      "changes": [
+        "~ Price dimmed: fixed at $49 this year",
+        "+ New: cafés that start paying each month",
+        "+ Lost: cafés that cancel each month"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Paying cafés is new cafés minus lost cafés.",
+        "nodes": [
+          {
+            "id": "mrr",
+            "status": "normal"
+          },
+          {
+            "id": "price",
+            "status": "dim"
+          },
+          {
+            "id": "newc",
+            "x": 9.8,
+            "y": 0.6,
+            "label": "New",
+            "icon": "upload",
+            "kind": "data",
+            "shape": "token",
+            "status": "active"
+          },
+          {
+            "id": "lost",
+            "x": 9.8,
+            "y": 3.8,
+            "label": "Lost",
+            "icon": "download",
+            "kind": "data",
+            "shape": "token"
+          }
+        ],
+        "edges": [
+          {
+            "id": "price>mrr",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "newc",
+            "to": "cafes",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          },
+          {
+            "from": "lost",
+            "to": "cafes",
+            "packet": {
+              "kind": "error",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Inputs you move, outputs you watch",
+      "chapter": "how",
+      "body": [
+        "We zoom into the New branch. Every month about 150 cafés start a free <span class=\"term\">trial</span>, and 36% reach <span class=\"term\">activation</span>: the owner publishes a first rota within 7 days.",
+        "MRR and new cafés are <span class=\"term\" data-term=\"output metric\">output metrics</span>: you watch them. Activation is an <span class=\"term\">input metric</span>: your team can move it with onboarding work in weeks."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "This is the leading and lagging idea from <b>Outcomes over output</b>, arranged as a tree. Outputs sit near the root; inputs sit at the leaves."
+      },
+      "changes": [
+        "− Cafés, Price and Lost: we zoom into the New branch",
+        "+ Trials: cafés that start a free trial each month",
+        "+ Activation: trials that publish a first rota",
+        "~ Activation – → 36%"
+      ],
+      "metrics": {
+        "act": 36
+      },
+      "scene": {
+        "caption": "Outputs near the root, the input your team can move at the leaf.",
+        "nodes": [
+          {
+            "id": "mrr",
+            "x": 1.6,
+            "y": 4.0,
+            "label": "MRR",
+            "icon": "money",
+            "kind": "data",
+            "shape": "token",
+            "status": "dim"
+          },
+          {
+            "id": "newc",
+            "x": 5.6,
+            "y": 4.0,
+            "label": "New",
+            "icon": "upload",
+            "kind": "data",
+            "shape": "token"
+          },
+          {
+            "id": "trials",
+            "x": 9.6,
+            "y": 2.2,
+            "label": "Trials",
+            "icon": "users",
+            "kind": "data",
+            "shape": "token"
+          },
+          {
+            "id": "act",
+            "x": 9.6,
+            "y": 5.8,
+            "label": "Activation",
+            "icon": "check",
+            "kind": "data",
+            "shape": "token",
+            "status": "active",
+            "pill": "input"
+          }
+        ],
+        "edges": [
+          {
+            "from": "newc",
+            "to": "mrr",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "trials",
+            "to": "newc",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          },
+          {
+            "from": "act",
+            "to": "newc",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Check the branch before you trust it",
+      "chapter": "how",
+      "body": [
+        "The top of the tree is arithmetic. Lower branches are <b>bets</b> about cause. Analytics shows 46 of 54 activated trials go on to pay, against 4 of 96 that never activated.",
+        "A strong link, but not proof: keen owners may do both. Treat the branch as a hypothesis until a test checks it."
+      ],
+      "changes": [
+        "+ Analytics: Shiftly's usage dashboards, checking the link",
+        "~ Activation → New link marked as a bet"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Data supports the link from activation to new paying cafés.",
+        "nodes": [
+          {
+            "id": "analytics",
+            "x": 5.6,
+            "y": 7.4,
+            "label": "Analytics",
+            "icon": "chart",
+            "kind": "data",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "act>newc",
+            "status": "warn",
+            "style": "dashed"
+          },
+          {
+            "from": "analytics",
+            "to": "act",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pair every input with a guardrail",
+      "chapter": "how",
+      "body": [
+        "Any number you push can be pushed the wrong way. Auto-publishing a sample rota at sign-up would lift activation and help nobody.",
+        "So you add a <span class=\"term\">counter-metric</span>: activated cafés that publish a second rota the next week. Andy Grove called this <b>paired indicators</b> in <em>High Output Management</em>: one for the effect, one for the side effect."
+      ],
+      "changes": [
+        "− Analytics: the check is done",
+        "+ Guardrail: second rota published the next week",
+        "~ Second rota – → 71%"
+      ],
+      "metrics": {
+        "guard": {
+          "value": 71,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The guardrail watches activation so it cannot be faked.",
+        "remove": [
+          "analytics"
+        ],
+        "nodes": [
+          {
+            "id": "act",
+            "status": "normal"
+          },
+          {
+            "id": "guard",
+            "x": 5.6,
+            "y": 7.4,
+            "label": "Guardrail",
+            "icon": "shield",
+            "kind": "data",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "from": "guard",
+            "to": "act",
+            "style": "dashed",
+            "arrow": "none"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Shiftly's tree on one page",
+      "chapter": "example",
+      "body": [
+        "You write the tree down and share it with Priya and Lena. Each line says whether it is an output or an input, who owns it, and today's value.",
+        "Your team takes one input this quarter, activation, with its guardrail next to it. The Lost branch waits its turn."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "metric-tree-2027.md",
+        "code": "Shiftly metric tree, 2027 (v1)\n\nMRR $58.8k                output  owner: Priya\n├ Paying cafés 1,200      output\n│ ├ New paying ~50/mo     output\n│ │ ├ Trials ~150/mo      input   owner: marketing\n│ │ └ Activation 36%      INPUT   owner: our team\n│ │     guardrail: second rota next week (71%)\n│ └ Lost ~48/mo (4%)      output\n│   └ Weekly rota use     input   owner: our team, later\n└ Price $49               fixed this year\n\nBet to check: activation drives paying (46/54 vs 4/96)\nOur quarter: activation 36% → 45%, second rota ≥ 70%",
+        "caption": "Outputs near the top, owned inputs at the leaves, one guardrail per input."
+      },
+      "changes": [
+        "− MRR, New, Trials, Activation, Guardrail: back to the team",
+        "+ Tree: the one-page metric tree",
+        "+ Priya, You and Lena: the tree goes to both"
+      ],
+      "scene": {
+        "caption": "One page turns Priya's goal into one input for Lena's team.",
+        "nodes": [
+          {
+            "id": "priya",
+            "x": 6.0,
+            "y": 0.5,
+            "label": "Priya",
+            "icon": "graduation-cap",
+            "kind": "neutral"
+          },
+          {
+            "id": "tree",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Tree",
+            "icon": "list",
+            "kind": "data",
+            "shape": "stack",
+            "status": "active"
+          },
+          {
+            "id": "you",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          },
+          {
+            "id": "lena",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server"
+          }
+        ],
+        "edges": [
+          {
+            "from": "tree",
+            "to": "you",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          },
+          {
+            "from": "you",
+            "to": "priya",
+            "packet": {
+              "kind": "response",
+              "speed": "slow"
+            }
+          },
+          {
+            "from": "you",
+            "to": "lena",
+            "label": "activation",
+            "packet": {
+              "kind": "response"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A tree with forty leaves steers nothing",
+      "chapter": "watch-out",
+      "body": [
+        "The tempting move: track every event, build a dashboard of forty charts and call it the tree. Each chart is true; together they give no direction.",
+        "Give each team one or two inputs, each with a guardrail. Shiftly's <span class=\"term\">north star metric</span>, team-run weeks (see the Strategy module), works the same way: a few inputs under it, not forty."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: log every event, chart it all, let the data speak. PM instinct: start from the goal, split it down to one input your team owns, then instrument that path well."
+      },
+      "changes": [
+        "~ Tree: forty charts, no clear input",
+        "~ Lena unsure what to build"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Too many leaves, and the team loses the thread.",
+        "nodes": [
+          {
+            "id": "tree",
+            "status": "error",
+            "pill": {
+              "text": "40 charts",
+              "tone": "bad"
+            }
+          },
+          {
+            "id": "lena",
+            "status": "warn"
+          }
+        ],
+        "edges": [
+          {
+            "id": "you>lena",
+            "status": "warn",
+            "packet": {
+              "kind": "request",
+              "direction": "backward"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: from a goal to one lever",
+      "chapter": "recap",
+      "body": [
+        "A goal like MRR is an output: you watch it, you cannot build it. A metric tree splits it, level by level, until you reach inputs a team can move in weeks.",
+        "Check each lower branch with data, because it is a bet about cause. Give your team one or two inputs, and pair each with a counter-metric."
+      ],
+      "changes": [
+        "~ Tree trimmed to one input and its guardrail",
+        "~ Lena building toward activation"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One input with a guardrail, owned by your team, tied to Priya's goal.",
+        "nodes": [
+          {
+            "id": "tree",
+            "status": "ok",
+            "pill": {
+              "text": "1 input",
+              "tone": "good"
+            }
+          },
+          {
+            "id": "lena",
+            "status": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "id": "you>lena",
+            "status": "normal",
+            "packet": {
+              "kind": "response"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Priya asks your team to \"reduce churn\". Which number should your team work on day to day?",
+      "options": [
+        {
+          "text": "Monthly churn itself, reviewed every Monday.",
+          "why": "Churn is an output: it moves months later and has many causes, from price to rivals. You watch it, but the team cannot steer by it week to week."
+        },
+        {
+          "text": "The share of cafés whose owner publishes the rota in Shiftly every week.",
+          "correct": true,
+          "why": "It is an input your team can move with its own work, and it sits on a plausible branch under churn. Check that link with data and pair it with a guardrail."
+        },
+        {
+          "text": "The number of retention features shipped this quarter.",
+          "why": "That counts output, not a change in what cafés do. Shipping ten features can leave churn exactly where it was."
+        }
+      ]
+    },
+    {
+      "question": "An onboarding change lifts activation from 36% to 52% in a month. Over the same month, the share of activated cafés that publish a second rota falls from 71% to 40%. What do you conclude?",
+      "options": [
+        {
+          "text": "A clear win: activation is the input the team owns, and it rose 16 points.",
+          "why": "The guardrail exists for exactly this case. A jump in the input with a fall in its counter-metric suggests owners are being pushed past the step without getting value."
+        },
+        {
+          "text": "The guardrail is noisy; drop it so the team can focus on one number.",
+          "why": "Dropping the guardrail when it disagrees defeats its purpose. It is the only thing telling you the activation gain may be hollow."
+        },
+        {
+          "text": "The change may be inflating activation without real value. Dig in before you celebrate.",
+          "correct": true,
+          "why": "Paired indicators work as a check: the effect went up and the side effect got worse. Look at what changed and talk to a few of the new owners."
+        }
+      ]
+    },
+    {
+      "question": "Analytics shows cafés that use shift swaps churn half as often as cafés that do not. Marco says: \"Make every café use swaps and churn halves.\" What do you say?",
+      "options": [
+        {
+          "text": "\"Maybe. Busy, engaged cafés may both swap and stay. Let's treat it as a bet and test whether pushing swaps lowers churn.\"",
+          "correct": true,
+          "why": "Lower branches of a tree are bets about cause. A link in the data can come from a third factor, so you check it before you plan the year on it."
+        },
+        {
+          "text": "\"Agreed. Let's make swaps mandatory for all cafés next sprint.\"",
+          "why": "That treats a correlation as a cause and forces a one-size change on 1,200 cafés. If the link is not causal, churn stays put and some owners get annoyed."
+        },
+        {
+          "text": "\"Churn is an output, so it does not belong in our tree.\"",
+          "why": "Churn does belong in the tree, as an output you watch. The question is which inputs underneath it truly drive it."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A <b>metric tree</b> splits a goal like MRR into the numbers that make it up, level by level, until a team can act.",
+    "<b>Outputs</b> (MRR, churn, new cafés) are watched; <b>inputs</b> (activation, weekly rota use) are moved by a team's work in weeks.",
+    "The top of the tree is arithmetic; the lower branches are <b>bets about cause</b>. Check them with data, then with a test.",
+    "Pair every input with a <b>counter-metric</b> (Andy Grove's paired indicators) so the input cannot be pushed in a way that helps nobody.",
+    "Give each team one or two inputs, not a dashboard of forty charts."
+  ]
+}

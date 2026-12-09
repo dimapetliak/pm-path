@@ -1,0 +1,341 @@
+{
+  "id": "market-and-competition",
+  "title": "Market and competition",
+  "summary": "How big can Shiftly get, and how worried should it be about the rival's AI? Size a market from the bottom up and read a competitor without copying it.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "What <b>TAM</b>, <b>SAM</b> and <b>SOM</b> mean, and which one you plan on",
+    "Why a <b>bottom-up</b> estimate beats a <b>top-down</b> one for decisions",
+    "How to read a competitor's bet instead of copying its features",
+    "Why the biggest rival is often a spreadsheet, not another app"
+  ],
+  "glossary": {
+    "market sizing": "Estimating how much money customers like yours could spend on a product like yours, to judge how big the product can grow.",
+    "TAM": "Total addressable market: what everyone who could ever have the problem would spend on solving it each year.",
+    "SAM": "Serviceable addressable market: the part of the TAM your product, price and sales reach could serve today.",
+    "SOM": "Serviceable obtainable market: the part of the SAM you can realistically win in the next few years.",
+    "top-down": "Sizing a market by starting from one big published number and cutting it down by percentages.",
+    "bottom-up": "Sizing a market by counting real buyers and multiplying by what each one pays.",
+    "ARR": "Annual recurring revenue: the subscription money customers pay over a year, usually MRR times 12.",
+    "competitive alternatives": "Whatever customers would use if your product did not exist, including spreadsheets, paper and doing nothing."
+  },
+  "metrics": [
+    { "id": "cafes", "label": "Paying cafés", "icon": "users" },
+    { "id": "sam", "label": "SAM", "icon": "globe", "unit": "$M/yr" },
+    { "id": "som", "label": "SOM", "icon": "rocket", "unit": "$M/yr" },
+    { "id": "rival", "label": "Lost to rival", "icon": "incognito", "unit": "/ mo" }
+  ],
+  "steps": [
+    {
+      "title": "Priya hands you the market section",
+      "chapter": "setup",
+      "body": [
+        "Shiftly serves about 1,200 Cafés (its paying customers) at $49 a month. Priya (Head of Product, your manager) is drafting next year's strategy.",
+        "She asks You, the new PM, to own one part: how big can Shiftly get, and what does the competition look like? Nobody has written it down before."
+      ],
+      "metrics": {
+        "cafes": 1200
+      },
+      "scene": {
+        "caption": "Priya asks you for the market picture; the cafés are what you know so far.",
+        "nodes": [
+          { "id": "cafes", "x": 2.2, "y": 4.0, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "priya", "x": 6.0, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" }
+        ],
+        "edges": [
+          { "from": "priya", "to": "you", "packet": { "kind": "request", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "A slide that says \"just win 1%\"",
+      "chapter": "problem",
+      "body": [
+        "Marco (the sales lead) sends Priya a slide: \"Restaurants spend billions on staff software. If we win just 1%, we are ten times bigger.\"",
+        "It sounds exciting, and it tells you nothing. Which restaurants? At what price? Who sells to them? A number you cannot act on is not a plan. Priya asks you to replace it."
+      ],
+      "changes": [
+        "+ Marco: the sales lead, brings big-customer requests",
+        "+ Arrow Marco → Priya: a top-down slide",
+        "~ Cafés dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A big number arrives from sales, with no buyers behind it.",
+        "nodes": [
+          { "id": "cafes", "status": "dim" },
+          { "id": "marco", "x": 2.2, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external", "status": "warn" }
+        ],
+        "edges": [
+          { "from": "marco", "to": "priya", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Three circles: TAM, SAM, SOM",
+      "chapter": "idea",
+      "body": [
+        "<span class=\"term\">Market sizing</span> uses three nested numbers. <span class=\"term\">TAM</span>: everyone with the problem. <span class=\"term\">SAM</span>: the part your product, price and sales can reach today. <span class=\"term\">SOM</span>: the part you can really win in a few years.",
+        "Marco's slide is a TAM. You plan on the SOM, and you aim at the SAM."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "TAM is every runner in the country. SAM is the runners near your shop who wear your size. SOM is the ones who will walk in this year."
+      },
+      "changes": [
+        "− You, Cafés, Marco and Priya: we zoom into the market",
+        "+ TAM, SAM and SOM: three slices, each inside the last"
+      ],
+      "scene": {
+        "caption": "Each slice is a smaller, more honest part of the one before.",
+        "nodes": [
+          { "id": "tam", "x": 2.2, "y": 4.0, "label": "TAM", "icon": "globe", "kind": "data" },
+          { "id": "sam", "x": 6.0, "y": 4.0, "label": "SAM", "icon": "users", "kind": "data" },
+          { "id": "som", "x": 9.8, "y": 4.0, "label": "SOM", "icon": "rocket", "kind": "data" }
+        ],
+        "edges": [
+          { "from": "tam", "to": "sam", "packet": { "kind": "data", "speed": "slow" } },
+          { "from": "sam", "to": "som", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Top-down: a big number, cut by guesses",
+      "chapter": "how",
+      "body": [
+        "A <span class=\"term\">top-down</span> estimate starts from a report's headline and cuts it by percentages: the share that are cafés, the share small enough, the share in your countries.",
+        "It is fast, and it works as a sanity check. But every cut is a guess, and the guesses multiply. Nobody can tell you which café to call next."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "\"1% of a huge market\" hides the real work. It says nothing about who buys, why they switch, or how you reach them."
+      },
+      "changes": [
+        "~ TAM active: the top-down starting point",
+        "~ SAM and SOM dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Top-down starts at the biggest circle and guesses its way in.",
+        "nodes": [
+          { "id": "tam", "status": "active" },
+          { "id": "sam", "status": "dim" },
+          { "id": "som", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "sam>som", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Bottom-up: count buyers, times price",
+      "chapter": "how",
+      "body": [
+        "A <span class=\"term\">bottom-up</span> estimate counts real buyers. Business registers in Shiftly's countries list about 60,000 independent cafés with 5 to 30 staff: Shiftly's kind of customer.",
+        "Each pays $49 a month, or $588 a year. 60,000 × $588 is about $35M a year. That is Shiftly's SAM, and every input can be checked."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: wait for an exact figure. PM instinct: treat it like capacity planning on a napkin. Get the order of magnitude right and show every assumption, so others can challenge it."
+      },
+      "changes": [
+        "~ TAM dimmed; SAM active",
+        "~ SAM – → $35M a year"
+      ],
+      "metrics": {
+        "sam": { "value": 35, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Bottom-up builds the SAM from cafés you could name and call.",
+        "nodes": [
+          { "id": "tam", "status": "dim" },
+          { "id": "sam", "status": "active" }
+        ],
+        "edges": [
+          { "id": "tam>sam", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "SOM: what you can win in three years",
+      "chapter": "how",
+      "body": [
+        "Shiftly has 1,200 cafés today: about $0.7M of <span class=\"term\">ARR</span> (yearly subscription revenue), 2% of the SAM. Marco's team signs about 100 cafés a month, and churn loses about 48.",
+        "If churn falls to 2%, three years at that pace lands near 3,000 cafés, about $1.8M a year. That is the SOM: built from sales pace and churn, not hope."
+      ],
+      "changes": [
+        "~ SOM active; SAM back to normal",
+        "~ SOM – → $1.8M a year"
+      ],
+      "metrics": {
+        "som": { "value": 1.8, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The SOM is the slice your sales pace and churn can actually reach.",
+        "nodes": [
+          { "id": "sam", "status": "normal" },
+          { "id": "som", "status": "active" }
+        ],
+        "edges": [
+          { "id": "sam>som", "status": "normal", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Read the rival's bet, not its features",
+      "chapter": "how",
+      "body": [
+        "Back to the company. The Competitor (a rival scheduling app) launched AI auto-scheduling. You sign up, read its pricing page and watch its demos. Who is it for? Chains with 10 or more sites, priced per location.",
+        "Its bet: big chains want autopilot. That is a different customer from Rosa's 14-person café."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "List the <span class=\"term\">competitive alternatives</span> too: what cafés use if Shiftly did not exist. For most, that is a spreadsheet and group texts, not another app."
+      },
+      "changes": [
+        "− TAM, SAM and SOM: back to the company",
+        "+ You and Cafés return",
+        "+ Competitor: a rival app, now with AI scheduling"
+      ],
+      "scene": {
+        "caption": "You study the rival's customer and price, not only its feature list.",
+        "nodes": [
+          { "id": "cafes", "x": 2.2, "y": 4.0, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd", "status": "dim" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person", "status": "active" },
+          { "id": "rival", "x": 9.8, "y": 4.0, "label": "Competitor", "icon": "incognito", "kind": "threat", "status": "warn" }
+        ],
+        "edges": [
+          { "from": "rival", "to": "you", "style": "dashed", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "The market page in the strategy doc",
+      "chapter": "example",
+      "body": [
+        "You send Priya one page. Every number shows where it came from, so she can argue with the inputs instead of the total.",
+        "The competitor section names the rival's customer and bet, and what it means for Shiftly: a threat at the chain end, not yet for small cafés."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "strategy-2027-market.md",
+        "code": "Market: who we can serve and win (draft for Priya)\n\nSAM (bottom-up)\n  ~60,000 independent cafés, 5-30 staff, our countries\n  x $588 a year = ~$35M a year\nToday: 1,200 cafés, ~$0.7M a year = 2% of SAM\nSOM (3 years): ~3,000 cafés, ~$1.8M a year\n  needs: ~100 signups a month, churn down to 2%\n\nCompetitor (AI auto-scheduling)\n  Who: chains with 10+ sites, priced per location\n  Bet: owners want autopilot, not a draft\n  For us: watch at the chain end; small cafés\n  mostly leave us for spreadsheets, not for them\nOpen question: do chains belong in our SAM?",
+        "caption": "Assumptions on the page, an open question at the bottom."
+      },
+      "changes": [
+        "+ Priya returns",
+        "~ Arrow You → Priya: the market page",
+        "~ Competitor dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The page goes to Priya with its assumptions showing.",
+        "nodes": [
+          { "id": "rival", "status": "dim" },
+          { "id": "priya", "x": 6.0, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "rival>you", "status": "dim", "packet": false },
+          { "from": "you", "to": "priya", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "The trap: copying the rival's roadmap",
+      "chapter": "watch-out",
+      "body": [
+        "Lena (the engineering lead on your team) worries: \"Should we build full AI scheduling before we lose everyone?\" You check Support's cancellation calls. Of about 48 cafés lost each month, 3 name the rival. Most closed, or went back to spreadsheets.",
+        "Copying chases their customer and leaves yours. Answer with evidence, as Shiftly did with a small AI beta."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "A feature race lets the rival set your roadmap. You end up a worse copy of their product, built for their customer."
+      },
+      "changes": [
+        "+ Lena: the engineering lead, pitches copying the AI",
+        "~ Competitor back in focus; Priya dimmed",
+        "~ Lost to rival – → 3 a month"
+      ],
+      "metrics": {
+        "rival": { "value": 3, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The rival feels loud, but the cancellation data shows a small leak.",
+        "nodes": [
+          { "id": "priya", "status": "dim" },
+          { "id": "rival", "status": "warn" },
+          { "id": "lena", "x": 6.0, "y": 7.4, "label": "Lena", "icon": "code", "kind": "server", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>priya", "status": "dim", "packet": false },
+          { "id": "rival>you", "status": "normal", "packet": { "kind": "error", "speed": "slow" } },
+          { "from": "lena", "to": "you", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: count buyers, read bets",
+      "chapter": "recap",
+      "body": [
+        "TAM is everyone with the problem, SAM is who you can serve, SOM is what you can win. Build them bottom-up from buyers and price, and show every assumption.",
+        "Read competitors for their customer and their bet, and check your own churn data before you react. Then the market tells your strategy where to aim."
+      ],
+      "changes": [
+        "~ Cafés back in focus; Lena back to normal",
+        "~ Priya back in focus: the page is her input"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Cafés, the rival and the market page all feed the strategy.",
+        "nodes": [
+          { "id": "cafes", "status": "normal" },
+          { "id": "lena", "status": "normal" },
+          { "id": "priya", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>priya", "status": "normal", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "lena>you", "packet": false }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "An investor deck says: \"The scheduling market is $5 billion; we only need 1%.\" Priya asks if Shiftly should plan next year on that. What do you say?",
+      "options": [
+        { "text": "Yes. 1% is a small, safe share of a big market.", "why": "A share of a top-down TAM hides who buys, why and how you reach them. It is a hope, not a plan." },
+        { "text": "Plan on a bottom-up SOM: the cafés we can count, at our price, with our sales pace and churn.", "correct": true, "why": "Every input can be checked and changed, and it points at real actions: more signups, lower churn." },
+        { "text": "Skip market sizing. Shiftly should focus on its current customers.", "why": "Current customers matter, but the strategy still needs to know how much room there is to grow and where." }
+      ]
+    },
+    {
+      "question": "Your bottom-up SAM uses 60,000 cafés and $588 a year. Lena says the café count from the business register includes many that closed. What do you do?",
+      "options": [
+        { "text": "Ignore it. Market sizes are rough anyway.", "why": "Rough is fine; known bias is not. A visible assumption exists so people can correct it." },
+        { "text": "Throw out bottom-up and use the report's top-down number instead.", "why": "The top-down number has the same kind of error, only hidden. One bad input is a reason to fix the input." },
+        { "text": "Adjust the count, note why on the page, and see if the SAM changes the decision.", "correct": true, "why": "That is the point of showing inputs. Then ask whether the new number changes what Shiftly should do." }
+      ]
+    },
+    {
+      "question": "The rival's AI auto-scheduling gets press. Lena wants to match it feature for feature. Cancellation calls show 3 of about 48 lost cafés a month name the rival. What is the best next step?",
+      "options": [
+        { "text": "Match the rival's features this quarter, before the leak grows.", "why": "That lets the rival set your roadmap for its own customer, chains, while most of your churn has other causes." },
+        { "text": "Note who the rival targets, keep watching the number, and work on what causes most of your churn.", "correct": true, "why": "You react to evidence, not noise. A small, watched leak plus a small beta beats a feature race." },
+        { "text": "Ignore the rival. Competitors do not matter if you listen to customers.", "why": "Competitors shape what customers expect. You read them; you do not copy them or ignore them." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>TAM</b> is everyone with the problem, <b>SAM</b> is who you can serve today, <b>SOM</b> is what you can win in a few years. Plan on the SOM.",
+    "Prefer <b>bottom-up</b> sizing: count real buyers, multiply by price, and show every assumption so others can challenge it.",
+    "A top-down \"1% of a huge market\" is a sanity check, never a plan.",
+    "Read a competitor for its <b>customer</b> and its <b>bet</b>, not its feature list. Copying chases their customer, not yours.",
+    "List the <b>competitive alternatives</b>: spreadsheets, paper and group texts are often the real rival."
+  ]
+}

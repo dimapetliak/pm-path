@@ -1,0 +1,862 @@
+{
+  "id": "ab-testing",
+  "title": "A/B testing without fooling yourself",
+  "summary": "Omar's onboarding fix is ready. You learn to test it fairly: a written hypothesis, the right randomization unit, a sample big enough to see the effect, and what significance really means.",
+  "minutes": 12,
+  "level": "intermediate",
+  "youWillLearn": [
+    "Why before-and-after comparisons mislead, and how random splits fix that",
+    "How to write a <b>hypothesis</b> and pick the <b>randomization unit</b>",
+    "<b>Sample size</b>, <b>power</b> and <b>minimum detectable effect</b> in plain words",
+    "What <b>statistical significance</b> means, and when not to A/B test at all"
+  ],
+  "glossary": {
+    "feature flag": "A switch in the code that turns a feature on for chosen customers only, without a new release.",
+    "A/B test": "An experiment that randomly splits customers into groups, shows each group a different version, and compares one metric between them.",
+    "hypothesis": "A written, testable claim made before an experiment: what you change, which metric should move, by how much, and why.",
+    "randomization unit": "The thing that is randomly assigned to a group, such as a café or a staff member. Results are counted per unit.",
+    "minimum detectable effect": "The smallest change in the metric that a test of a given size can reliably detect. Smaller effects need many more customers.",
+    "power": "The chance that a test detects a real effect of at least the minimum detectable effect. 80% is a common choice.",
+    "p-value": "If the change truly did nothing, the chance that random assignment alone would produce a gap at least as large as the one you saw.",
+    "statistically significant": "A result whose p-value is below the threshold you set in advance, often 0.05, so chance alone is an unlikely explanation."
+  },
+  "metrics": [
+    {
+      "id": "a",
+      "label": "Activation A",
+      "icon": "calendar",
+      "unit": "%"
+    },
+    {
+      "id": "b",
+      "label": "Activation B",
+      "icon": "sparkle",
+      "unit": "%"
+    },
+    {
+      "id": "n",
+      "label": "Sample / group",
+      "icon": "users"
+    },
+    {
+      "id": "p",
+      "label": "p-value",
+      "icon": "chart"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Omar's fix is ready behind a flag",
+      "chapter": "setup",
+      "body": [
+        "Owners stalled at adding staff, so Omar (the product designer on your team) designed a fix: publish the rota first, invite staff after. Lena's engineers built it behind a <span class=\"term\">feature flag</span>, a switch that turns it on for chosen cafés.",
+        "About 150 Trials (new cafés) reach Shiftly each month; 36% activate. You, the PM, decide how to judge it."
+      ],
+      "metrics": {
+        "a": 36
+      },
+      "scene": {
+        "caption": "New cafés arrive; Omar's change waits behind a switch.",
+        "nodes": [
+          {
+            "id": "trials",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Trials",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd"
+          },
+          {
+            "id": "shiftly",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "Shiftly",
+            "icon": "calendar",
+            "kind": "server",
+            "pill": "flag off"
+          },
+          {
+            "id": "omar",
+            "x": 6.0,
+            "y": 0.6,
+            "label": "Omar",
+            "icon": "pencil",
+            "kind": "client"
+          },
+          {
+            "id": "you",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          }
+        ],
+        "edges": [
+          {
+            "from": "trials",
+            "to": "shiftly",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "omar",
+            "to": "shiftly",
+            "packet": {
+              "kind": "job",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Before and after cannot tell you why",
+      "chapter": "problem",
+      "body": [
+        "Last spring the team shipped a new welcome email, and activation rose from 32% to 36% the next month. Did the email do it?",
+        "That same month Marco (the sales lead) ran a trade-show campaign, and spring is when cafés hire. Any of the three could explain the rise. A before-and-after comparison cannot pull them apart."
+      ],
+      "changes": [
+        "+ Marco: the sales lead, ran a campaign that month",
+        "~ Trials: a different mix of cafés arrived",
+        "~ Activation A: the 36% is in doubt"
+      ],
+      "metrics": {
+        "a": {
+          "value": 36,
+          "tone": "warn"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Several things changed at once; the number cannot say which one mattered.",
+        "nodes": [
+          {
+            "id": "marco",
+            "x": 2.2,
+            "y": 0.6,
+            "label": "Marco",
+            "icon": "handshake",
+            "kind": "external",
+            "status": "active"
+          },
+          {
+            "id": "trials",
+            "status": "warn"
+          },
+          {
+            "id": "omar",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "from": "marco",
+            "to": "trials",
+            "packet": {
+              "kind": "request",
+              "speed": "fast"
+            }
+          },
+          {
+            "id": "omar>shiftly",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "Split at random, change one thing",
+      "chapter": "idea",
+      "body": [
+        "An <span class=\"term\">A/B test</span> splits new cafés at random into two groups. Group A gets today's onboarding. Group B gets Omar's version. Analytics compares their activation.",
+        "Because a coin decides who goes where, both groups get the same mix of seasons, campaigns and café types. The only systematic difference left is the change, plus chance."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "It is a controlled experiment, like comparing two builds on the same traffic at the same time instead of this week against last week."
+      },
+      "changes": [
+        "− Shiftly, Omar, Marco and You: we zoom into the test",
+        "+ Group A and Group B: random halves of Trials",
+        "+ Analytics: Shiftly's usage dashboards, compares the groups"
+      ],
+      "scene": {
+        "caption": "Trials split at random; Analytics compares the halves.",
+        "nodes": [
+          {
+            "id": "trials",
+            "x": 1.6,
+            "y": 4.0,
+            "label": "Trials",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd"
+          },
+          {
+            "id": "ga",
+            "x": 5.6,
+            "y": 1.8,
+            "label": "Group A",
+            "icon": "calendar",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "current"
+          },
+          {
+            "id": "gb",
+            "x": 5.6,
+            "y": 6.2,
+            "label": "Group B",
+            "icon": "sparkle",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "new flow"
+          },
+          {
+            "id": "analytics",
+            "x": 9.6,
+            "y": 4.0,
+            "label": "Analytics",
+            "icon": "chart",
+            "kind": "data"
+          }
+        ],
+        "edges": [
+          {
+            "from": "trials",
+            "to": "ga",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "trials",
+            "to": "gb",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "ga",
+            "to": "analytics",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "gb",
+            "to": "analytics",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Write the hypothesis before the test",
+      "chapter": "how",
+      "body": [
+        "Before launch, write a <span class=\"term\">hypothesis</span>: what you change, which metric moves, by how much, and why you believe it. Name one primary metric, activation, and guardrails like the second rota.",
+        "Written first, it stops you from hunting through twenty metrics afterwards for one that happened to go up."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "A hypothesis is the failing test you write before the code. Engineer instinct: ship the flag and look at the dashboards. PM instinct: decide the metric and the bar for success before a single café sees it."
+      },
+      "changes": [
+        "+ Hypothesis: the claim, metric and reason, written first",
+        "~ Trials and groups dimmed; Analytics back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The hypothesis is fixed before any café joins the test.",
+        "nodes": [
+          {
+            "id": "hyp",
+            "x": 9.6,
+            "y": 0.6,
+            "label": "Hypothesis",
+            "icon": "file",
+            "kind": "data",
+            "shape": "stack",
+            "status": "active"
+          },
+          {
+            "id": "trials",
+            "status": "dim"
+          },
+          {
+            "id": "ga",
+            "status": "dim"
+          },
+          {
+            "id": "gb",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "from": "hyp",
+            "to": "analytics",
+            "packet": {
+              "kind": "job",
+              "speed": "slow"
+            }
+          },
+          {
+            "id": "trials>ga",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "trials>gb",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "Split by café, not by staff member",
+      "chapter": "how",
+      "body": [
+        "The <span class=\"term\">randomization unit</span> is what the coin flips over. Picture a swap nudge test in the staff app, split by person: Theo (a barista at Rosa's) gets it, his colleague Ana does not.",
+        "But they swap with each other, and Rosa (the owner) approves both. The groups leak. Split by café instead, and count results per café."
+      ],
+      "changes": [
+        "− Trials, Group A, Group B, Analytics and Hypothesis",
+        "+ Theo and Ana: two baristas at Rosa's, in different groups",
+        "+ Rosa: the owner who approves their swaps"
+      ],
+      "scene": {
+        "caption": "Two groups inside one café leak into each other.",
+        "zones": [
+          {
+            "id": "cafe",
+            "x": 1.0,
+            "y": 0.6,
+            "w": 7.2,
+            "h": 6.6,
+            "label": "Rosa's Café"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "theo",
+            "x": 2.6,
+            "y": 2.2,
+            "label": "Theo",
+            "icon": "phone",
+            "kind": "person",
+            "pill": "B",
+            "status": "warn"
+          },
+          {
+            "id": "ana",
+            "x": 2.6,
+            "y": 5.8,
+            "label": "Ana",
+            "icon": "phone",
+            "kind": "person",
+            "pill": "A",
+            "status": "warn"
+          },
+          {
+            "id": "rosa",
+            "x": 6.6,
+            "y": 4.0,
+            "label": "Rosa",
+            "icon": "user",
+            "kind": "person"
+          }
+        ],
+        "edges": [
+          {
+            "from": "theo",
+            "to": "ana",
+            "label": "swap",
+            "status": "warn",
+            "packet": {
+              "kind": "request",
+              "direction": "both"
+            }
+          },
+          {
+            "from": "theo",
+            "to": "rosa",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "ana",
+            "to": "rosa",
+            "packet": {
+              "kind": "request"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Small effects need big samples",
+      "chapter": "how",
+      "body": [
+        "Chance moves small groups a lot. The <span class=\"term\">minimum detectable effect</span> (MDE) is the smallest lift a test can reliably catch; <span class=\"term\" data-term=\"power\">statistical power</span> is how reliably, usually 80%.",
+        "Catching 36% to 42% needs about 1,000 cafés per group: 14 months of trials. Catching 36% to 50% needs about 200 per group: 3 months. You accept the bigger MDE."
+      ],
+      "changes": [
+        "− Theo, Ana and Rosa: back to the test",
+        "+ Trials, Group A, Group B and Analytics return",
+        "~ Sample / group – → 200, not 1,000: a bigger MDE"
+      ],
+      "metrics": {
+        "n": {
+          "value": 200,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "caption": "About 200 cafés in each group, about three months of sign-ups.",
+        "nodes": [
+          {
+            "id": "trials",
+            "x": 1.6,
+            "y": 4.0,
+            "label": "Trials",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd"
+          },
+          {
+            "id": "ga",
+            "x": 5.6,
+            "y": 1.8,
+            "label": "Group A",
+            "icon": "calendar",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "200 cafés"
+          },
+          {
+            "id": "gb",
+            "x": 5.6,
+            "y": 6.2,
+            "label": "Group B",
+            "icon": "sparkle",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "200 cafés"
+          },
+          {
+            "id": "analytics",
+            "x": 9.6,
+            "y": 4.0,
+            "label": "Analytics",
+            "icon": "chart",
+            "kind": "data"
+          }
+        ],
+        "edges": [
+          {
+            "from": "trials",
+            "to": "ga",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "trials",
+            "to": "gb",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "ga",
+            "to": "analytics",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "gb",
+            "to": "analytics",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Significant means chance is unlikely",
+      "chapter": "how",
+      "body": [
+        "Three months later: A activates 36%, B 49%. The <span class=\"term\">p-value</span> asks: if the change did nothing, how often would a random split show a gap this big? Here 0.009, under your 0.05 bar: <span class=\"term\">statistically significant</span>.",
+        "That is not the chance that B is better. The true lift could be anywhere from about 3 to 23 points."
+      ],
+      "changes": [
+        "~ Group B ahead: 49% vs 36%",
+        "~ Activation B – → 49%",
+        "~ p-value – → 0.009"
+      ],
+      "metrics": {
+        "b": {
+          "value": 49,
+          "tone": "good"
+        },
+        "p": {
+          "value": 0.009,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "B is ahead by more than chance would plausibly produce.",
+        "nodes": [
+          {
+            "id": "ga",
+            "pill": "36%"
+          },
+          {
+            "id": "gb",
+            "pill": {
+              "text": "49%",
+              "tone": "good"
+            },
+            "status": "ok"
+          },
+          {
+            "id": "analytics",
+            "status": "active"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Shiftly's experiment plan",
+      "chapter": "example",
+      "body": [
+        "Here is the one-page plan you agreed with Lena (the engineering lead) and Omar before the flag went on. Every number in it was fixed in advance.",
+        "The last lines say what you will do with each result, so the outcome cannot be argued after the fact."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "experiment-publish-first.md",
+        "code": "Experiment: publish first, invite staff after\nOwner: you. Build: Lena. Design: Omar.\n\nHypothesis: if owners can publish before adding staff,\nmore trials activate, because 4 of 5 stalled owners we\ncalled said inviting staff was the step they put off.\nUnit: café (new trials only), split 50/50 at sign-up\nPrimary metric: activation (rota published in 7 days)\nGuardrails: second rota next week; tickets per trial\nBaseline 36%. MDE 14 points. Power 80%. Threshold 0.05\nSample: ~200 cafés per group, about 3 months of trials\nNo decision before 400 cafés are in.\n  B wins, guardrails hold: roll out to everyone\n  No clear difference: keep A, revisit the call notes",
+        "caption": "Hypothesis, unit, metrics, MDE and the decision rule, all set before launch."
+      },
+      "changes": [
+        "+ Plan: the experiment plan, fixed before launch",
+        "~ Trials and groups dimmed; Analytics back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The plan sets every rule the analysis follows.",
+        "nodes": [
+          {
+            "id": "plan",
+            "x": 9.6,
+            "y": 0.6,
+            "label": "Plan",
+            "icon": "file",
+            "kind": "data",
+            "shape": "stack",
+            "status": "active"
+          },
+          {
+            "id": "trials",
+            "status": "dim"
+          },
+          {
+            "id": "ga",
+            "status": "dim"
+          },
+          {
+            "id": "gb",
+            "status": "dim"
+          },
+          {
+            "id": "analytics",
+            "status": "normal"
+          }
+        ],
+        "edges": [
+          {
+            "from": "plan",
+            "to": "analytics",
+            "packet": {
+              "kind": "job",
+              "speed": "slow"
+            }
+          },
+          {
+            "id": "trials>ga",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "trials>gb",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "When not to run an A/B test",
+      "chapter": "watch-out",
+      "body": [
+        "Marco wants to A/B test payroll export with Bean&Co, his 30-café prospect. Split it and each group has 15 cafés, all run by one buyer. No test that size can detect anything but a giant effect.",
+        "Small B2B samples, one-way doors and changes you cannot hide, like prices, need other evidence: interviews, prototypes, and a careful staged rollout."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "With tiny samples, a \"no difference\" result does not mean no effect. It means the test could not see one. Do not let it kill a good idea or bless a bad one."
+      },
+      "changes": [
+        "− Trials, groups, Analytics and Plan",
+        "+ Bean&Co: Marco's 30-café prospect",
+        "+ Marco, plus Group A and Group B of 15 cafés each"
+      ],
+      "scene": {
+        "caption": "Fifteen cafés a side is far too few to learn anything.",
+        "nodes": [
+          {
+            "id": "marco",
+            "x": 2.2,
+            "y": 0.6,
+            "label": "Marco",
+            "icon": "handshake",
+            "kind": "external",
+            "status": "active"
+          },
+          {
+            "id": "bean",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Bean&Co",
+            "icon": "users",
+            "kind": "external",
+            "shape": "crowd",
+            "pill": "30 cafés"
+          },
+          {
+            "id": "ga",
+            "x": 6.2,
+            "y": 2.0,
+            "label": "Group A",
+            "icon": "calendar",
+            "kind": "data",
+            "shape": "tile",
+            "pill": {
+              "text": "15",
+              "tone": "bad"
+            },
+            "status": "error"
+          },
+          {
+            "id": "gb",
+            "x": 6.2,
+            "y": 6.0,
+            "label": "Group B",
+            "icon": "sparkle",
+            "kind": "data",
+            "shape": "tile",
+            "pill": {
+              "text": "15",
+              "tone": "bad"
+            },
+            "status": "error"
+          }
+        ],
+        "edges": [
+          {
+            "from": "marco",
+            "to": "bean",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "bean",
+            "to": "ga",
+            "status": "error",
+            "packet": {
+              "kind": "error"
+            }
+          },
+          {
+            "from": "bean",
+            "to": "gb",
+            "status": "error",
+            "packet": {
+              "kind": "error"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: a fair coin and a plan",
+      "chapter": "recap",
+      "body": [
+        "An A/B test splits customers at random, by the right unit, so the change is the only real difference. Write the hypothesis, metrics and MDE first; size the sample from them.",
+        "Significance means chance is an unlikely explanation, not that the lift is exactly what you saw. When samples are small, use other evidence instead."
+      ],
+      "changes": [
+        "− Marco and Bean&Co",
+        "+ Trials and Analytics return; groups back to ~200 each",
+        "~ Group B rolled out: the decision rule said so"
+      ],
+      "scene": {
+        "caption": "Random halves, a fixed plan, and a result you can trust.",
+        "nodes": [
+          {
+            "id": "trials",
+            "x": 1.6,
+            "y": 4.0,
+            "label": "Trials",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd"
+          },
+          {
+            "id": "ga",
+            "x": 5.6,
+            "y": 1.8,
+            "label": "Group A",
+            "icon": "calendar",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "36%"
+          },
+          {
+            "id": "gb",
+            "x": 5.6,
+            "y": 6.2,
+            "label": "Group B",
+            "icon": "sparkle",
+            "kind": "data",
+            "shape": "tile",
+            "pill": {
+              "text": "49%",
+              "tone": "good"
+            },
+            "status": "ok"
+          },
+          {
+            "id": "analytics",
+            "x": 9.6,
+            "y": 4.0,
+            "label": "Analytics",
+            "icon": "chart",
+            "kind": "data",
+            "status": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "from": "trials",
+            "to": "ga",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "trials",
+            "to": "gb",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "ga",
+            "to": "analytics",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "gb",
+            "to": "analytics",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "You want to test a new \"swap reminder\" push message in the staff phone app. How should you assign the groups?",
+      "options": [
+        {
+          "text": "By staff member, because there are far more staff than cafés.",
+          "why": "More units sounds better, but staff at one café swap with each other and share an owner. The groups would leak into each other and blur the result."
+        },
+        {
+          "text": "By café, so all staff at one café see the same version, and count results per café.",
+          "correct": true,
+          "why": "Swaps happen inside a café, so the café is the unit that keeps groups apart. You then analyse per café, which is what you randomized."
+        },
+        {
+          "text": "Turn it on for the 100 most active cafés and compare them with the rest.",
+          "why": "That is not random. Active cafés differ in many ways, so any gap could come from who they are, not from the reminder."
+        }
+      ]
+    },
+    {
+      "question": "A test finishes as planned with 200 cafés per group. B is 5 points ahead, p = 0.21. Your MDE was 14 points. What is the honest conclusion?",
+      "options": [
+        {
+          "text": "B does not work; the change has no effect.",
+          "why": "The test was sized to detect about 14 points. A real 5-point lift is easily missed at this size, so \"no effect\" is not what the data says."
+        },
+        {
+          "text": "B works; 5 points is a meaningful lift for us.",
+          "why": "With p = 0.21, a gap this size often appears by chance alone. You cannot claim it as a win."
+        },
+        {
+          "text": "The test found no lift as large as 14 points; a smaller one is still possible. Decide on other evidence, or run a bigger test if it matters.",
+          "correct": true,
+          "why": "A non-significant result rules out large effects, not small ones. Whether to dig further depends on how much a small lift is worth."
+        }
+      ]
+    },
+    {
+      "question": "Marco wants to A/B test a new payroll export screen with Bean&Co's 30 cafés, all managed by one operations team. What do you suggest?",
+      "options": [
+        {
+          "text": "Skip the A/B test. Prototype it with their ops team, then roll it out and watch closely.",
+          "correct": true,
+          "why": "Thirty cafés under one buyer is far too small and too connected for a fair split. Direct feedback and a careful rollout teach you more."
+        },
+        {
+          "text": "Run it, but for longer, so the sample grows.",
+          "why": "The sample is fixed at 30 cafés and one team; waiting adds weeks, not independent units."
+        },
+        {
+          "text": "Run it and accept p &lt; 0.20 instead of 0.05.",
+          "why": "Loosening the threshold after seeing the sample size just raises the chance of a false win. It does not create evidence."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Before-and-after comparisons mix your change with everything else that changed. An <b>A/B test</b> splits at random so only your change differs.",
+    "Write the <b>hypothesis</b>, primary metric, guardrails and decision rule before the test starts.",
+    "Randomize by the unit that keeps groups apart (at Shiftly, usually the <b>café</b>), and count results per unit.",
+    "Smaller effects need far bigger samples. Pick a <b>minimum detectable effect</b> you can afford, with about 80% <b>power</b>.",
+    "Significant means chance is an unlikely explanation, not that B is surely better or the lift is exact. With small B2B samples, use interviews, prototypes and staged rollouts instead."
+  ]
+}

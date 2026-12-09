@@ -1,0 +1,8 @@
+{
+  "id": "execution",
+  "title": "Execution and delivery",
+  "order": 5,
+  "summary": "Turning decisions into shipped product: specs, working with engineering and design, scope, and launches.",
+  "color": "green",
+  "icon": "rocket"
+}

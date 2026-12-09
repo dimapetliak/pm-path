@@ -1,0 +1,636 @@
+{
+  "id": "finding-ai-use-cases",
+  "title": "Finding good AI use cases",
+  "summary": "Marco brings five AI ideas after losing a demo to the rival. You sort them with two questions and keep the two that earn their place.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "The two questions that sort AI ideas: <b>what does a wrong answer cost</b>, and <b>can a person check it fast</b>",
+    "What <b>human in the loop</b> means and when to keep it",
+    "Why every AI idea must beat a <b>boring baseline</b> without AI",
+    "The difference between AI as a feature and AI as the product"
+  ],
+  "glossary": {
+    "use case": "One specific job a feature does for one kind of user, like turning a staff member's note into availability settings.",
+    "human in the loop": "A design where a person reviews or approves the AI's output before it takes effect.",
+    "baseline": "The simplest solution without AI, used as the bar the AI version has to clearly beat.",
+    "AI washing": "Putting AI into a product or its marketing to look modern, when it does not solve a real problem better."
+  },
+  "metrics": [
+    {
+      "id": "ideas",
+      "label": "AI ideas",
+      "icon": "list"
+    }
+  ],
+  "steps": [
+    {
+      "title": "One AI beta, and a rival that shouts",
+      "chapter": "setup",
+      "body": [
+        "The AI draft rota beta runs for 50 cafés, including Rosa's (Rosa owns a 14-person café). It is the only AI item in the Backlog, the list of ideas and requests.",
+        "Meanwhile the Competitor, a rival scheduling app, advertises \"AI-powered everything\". You, the PM, have not felt the pressure yet."
+      ],
+      "metrics": {
+        "ideas": 1
+      },
+      "scene": {
+        "caption": "One AI idea in the backlog, and a rival making noise in the corner.",
+        "nodes": [
+          {
+            "id": "competitor",
+            "x": 1.0,
+            "y": 0.4,
+            "label": "Competitor",
+            "icon": "incognito",
+            "kind": "threat"
+          },
+          {
+            "id": "rosa",
+            "x": 1.0,
+            "y": 3.6,
+            "label": "Rosa",
+            "icon": "user",
+            "kind": "person"
+          },
+          {
+            "id": "you",
+            "x": 4.8,
+            "y": 3.6,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          },
+          {
+            "id": "backlog",
+            "x": 8.6,
+            "y": 3.6,
+            "label": "Backlog",
+            "icon": "list",
+            "kind": "data",
+            "pill": "1 AI item"
+          }
+        ],
+        "edges": [
+          {
+            "from": "rosa",
+            "to": "you",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          },
+          {
+            "from": "you",
+            "to": "backlog"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Marco wants AI on everything",
+      "chapter": "problem",
+      "body": [
+        "Marco (the sales lead) loses a demo to the Competitor. He arrives with five AI ideas: a staff chatbot, AI payroll calculation, auto-publishing the rota, AI summaries of swap requests, and an AI that reads staff availability notes.",
+        "\"We need AI in every screen by next quarter.\" The Backlog now has six AI ideas and no way to choose."
+      ],
+      "changes": [
+        "+ Marco: the sales lead, brings big-customer requests",
+        "~ Competitor active: it just won a demo",
+        "~ AI ideas 1 → 6",
+        "~ Backlog warn: six AI ideas"
+      ],
+      "metrics": {
+        "ideas": {
+          "value": 6,
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The rival's win turns into a pile of AI ideas on your desk.",
+        "nodes": [
+          {
+            "id": "competitor",
+            "status": "active"
+          },
+          {
+            "id": "marco",
+            "x": 4.8,
+            "y": 0.4,
+            "label": "Marco",
+            "icon": "handshake",
+            "kind": "external",
+            "status": "active"
+          },
+          {
+            "id": "backlog",
+            "status": "warn",
+            "pill": {
+              "text": "6 AI items",
+              "tone": "warn"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "competitor",
+            "to": "marco",
+            "packet": {
+              "kind": "error"
+            }
+          },
+          {
+            "from": "marco",
+            "to": "you",
+            "packet": {
+              "kind": "request",
+              "speed": "fast"
+            }
+          },
+          {
+            "id": "you>backlog",
+            "packet": {
+              "kind": "job",
+              "speed": "fast"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Good AI jobs: cheap errors, quick checks",
+      "chapter": "idea",
+      "body": [
+        "Every AI <span class=\"term\">use case</span> will be wrong some of the time. So ask two questions. <b>What does a wrong answer cost?</b> <b>Can a person spot it quickly?</b>",
+        "Cheap and quick to check: a good fit. Costly and hidden: a bad fit, however good the demo. And first, as always, name the real problem it solves."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Spell-check underlines a word and lets you decide: wrong guesses cost nothing. Autocorrect that sends the message for you is a different product, with the same model behind it."
+      },
+      "changes": [
+        "~ Marco and Competitor dimmed",
+        "~ You active: two questions for every idea"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Every idea now passes through two questions before it reaches the backlog.",
+        "nodes": [
+          {
+            "id": "marco",
+            "status": "dim"
+          },
+          {
+            "id": "competitor",
+            "status": "dim"
+          },
+          {
+            "id": "you",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "competitor>marco",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "marco>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "you>backlog",
+            "packet": {
+              "kind": "job"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Two ideas fail the questions",
+      "chapter": "how",
+      "body": [
+        "<b>AI payroll calculation</b>: a wrong number means a wrong wage, nobody spots it until payday, and it may break the law. Out.",
+        "<b>Staff chatbot</b>: no café has asked for it, and Support sees no tickets it would answer. There is no problem behind it (see Foundations: problem before solution). Out."
+      ],
+      "changes": [
+        "~ AI ideas 6 → 4: payroll and chatbot dropped",
+        "~ Backlog active; You back to normal"
+      ],
+      "metrics": {
+        "ideas": {
+          "value": 4,
+          "tone": "warn"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Costly, hidden errors and ideas with no problem behind them leave the backlog.",
+        "nodes": [
+          {
+            "id": "you",
+            "status": "normal"
+          },
+          {
+            "id": "backlog",
+            "status": "active",
+            "pill": {
+              "text": "4 AI items",
+              "tone": "warn"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Keep a human in the loop",
+      "chapter": "how",
+      "body": [
+        "<b>Auto-publishing the rota</b> sends drafts straight to staff. At 85% usable, one week in seven a café would get a wrong shift nobody checked.",
+        "Rosa already reviews each draft before publishing. That is <span class=\"term\">human in the loop</span>: a person approves the output before it takes effect. Auto-publish folds back into the draft rota, with Rosa's review kept."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: removing the human is the elegant end state. PM instinct: keep the human while errors are costly and checks are quick. Automate a step later, when the measured rate has earned it."
+      },
+      "changes": [
+        "~ Rosa active: she reviews every draft",
+        "~ AI ideas 4 → 3: auto-publish folded into drafts",
+        "~ Backlog back to normal"
+      ],
+      "metrics": {
+        "ideas": {
+          "value": 3,
+          "tone": "warn"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Rosa stays between the model's draft and her staff.",
+        "nodes": [
+          {
+            "id": "rosa",
+            "status": "active"
+          },
+          {
+            "id": "backlog",
+            "status": "normal",
+            "pill": "3 AI items"
+          }
+        ],
+        "edges": [
+          {
+            "id": "rosa>you",
+            "status": "active",
+            "packet": {
+              "kind": "data",
+              "direction": "both",
+              "returns": "response"
+            }
+          },
+          {
+            "id": "you>backlog",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "Beat the boring baseline",
+      "chapter": "how",
+      "body": [
+        "Every AI idea must beat a <span class=\"term\">baseline</span>: the plain version without AI. Lena (the engineering lead) shows that a sorted list of swap requests with filters does what AI summaries would, in a day. Out.",
+        "The availability reader passes: staff type \"no mornings until June\", AI turns it into settings, and staff confirm. Rules cannot read free text."
+      ],
+      "changes": [
+        "+ Lena: the engineering lead on your team",
+        "~ AI ideas 3 → 2: swap summaries lose to a list",
+        "~ Rosa back to normal"
+      ],
+      "metrics": {
+        "ideas": {
+          "value": 2,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Lena's plain version wins where it can; AI stays only where rules cannot do the job.",
+        "nodes": [
+          {
+            "id": "rosa",
+            "status": "normal"
+          },
+          {
+            "id": "lena",
+            "x": 4.8,
+            "y": 7.2,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server",
+            "status": "active"
+          },
+          {
+            "id": "backlog",
+            "pill": {
+              "text": "2 AI items",
+              "tone": "good"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "rosa>you",
+            "status": "normal",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          },
+          {
+            "from": "lena",
+            "to": "you",
+            "packet": {
+              "kind": "response"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "AI as a feature, not the product",
+      "chapter": "how",
+      "body": [
+        "The Competitor sells AI as the product: \"the AI schedules for you\". Cafés do not buy AI. They buy a fair rota done fast and staff who turn up.",
+        "For Shiftly, AI is a <b>feature</b> inside a scheduling product. You judge it by the outcome, hours saved and drafts kept, not by whether the word AI is on the box."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "When AI is the product, model quality is the whole business. When it is a feature, a weak model hurts one screen, and the rest of the product still has to win on its own."
+      },
+      "changes": [
+        "~ Competitor active again; Lena dimmed",
+        "+ Arrow Competitor → Rosa: the rival's pitch"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The rival pitches AI to Rosa; Rosa still judges by her rota.",
+        "nodes": [
+          {
+            "id": "competitor",
+            "status": "active"
+          },
+          {
+            "id": "lena",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "id": "lena>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "competitor",
+            "to": "rosa",
+            "packet": {
+              "kind": "request"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "The AI idea scorecard",
+      "chapter": "example",
+      "body": [
+        "You turn the sorting into a one-page scorecard and share it with Marco, Lena and Priya. Every AI idea, now and later, goes through the same rows.",
+        "Marco gets a clear answer and something real to demo: two AI features that solve problems cafés have."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "ai-idea-scorecard.md",
+        "code": "AI idea scorecard            Cost if   Quick   Beats\n                             wrong     check   baseline\nDraft rota (owner reviews)   low       yes     yes  KEEP\nAvailability reader          low       yes     yes  KEEP\nAuto-publish rota            high      no      -    fold in\nSwap request summaries       low       yes     no   OUT\nAI payroll calculation       high      no      -    OUT\nStaff chatbot           no problem behind it        OUT\n\nRule: real problem first, then all three columns.\nRevisit auto-publish when drafts are 95%+ usable\nfor 8 weeks in a row.",
+        "caption": "Three columns and a problem check. Two ideas survive."
+      },
+      "changes": [
+        "~ Marco back in focus: he gets the scorecard",
+        "~ Competitor dimmed; Backlog ok"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The decision goes back to Marco with reasons attached.",
+        "nodes": [
+          {
+            "id": "competitor",
+            "status": "dim"
+          },
+          {
+            "id": "marco",
+            "status": "normal"
+          },
+          {
+            "id": "backlog",
+            "status": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "id": "competitor>rosa",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "marco>you",
+            "status": "normal",
+            "packet": {
+              "kind": "response",
+              "direction": "backward"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Shipping AI to answer a press release",
+      "chapter": "watch-out",
+      "body": [
+        "The trap: ship the staff chatbot anyway because it demos well and puts \"AI\" in the sales deck. That is <span class=\"term\">AI washing</span>.",
+        "It costs twice. The team spends weeks on something nobody needed, and owners who try it and get wrong answers stop trusting the AI features that do work."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Matching a rival feature for feature lets them set your roadmap. Ask what problem it solves, what a wrong answer costs, who checks it, and what the plain version gets you."
+      },
+      "changes": [
+        "~ Competitor and Marco active: the pressure returns",
+        "~ You warn: tempted to ship for the deck"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Pressure flows from the rival through sales to you.",
+        "nodes": [
+          {
+            "id": "competitor",
+            "status": "active"
+          },
+          {
+            "id": "marco",
+            "status": "active"
+          },
+          {
+            "id": "you",
+            "status": "warn"
+          }
+        ],
+        "edges": [
+          {
+            "id": "competitor>marco",
+            "status": "normal",
+            "packet": {
+              "kind": "error",
+              "speed": "fast"
+            }
+          },
+          {
+            "id": "marco>you",
+            "packet": {
+              "kind": "request",
+              "speed": "fast"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: AI where errors are cheap",
+      "chapter": "recap",
+      "body": [
+        "Start from a real problem. Then ask what a wrong answer costs and whether a person can check it fast. Keep a human in the loop while errors are costly.",
+        "Make AI beat the plain version without it. Treat AI as a feature that serves the outcome, not as the product."
+      ],
+      "changes": [
+        "~ You back to normal; Competitor and Marco dimmed",
+        "~ Lena back in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Ideas reach the backlog only after they pass your questions.",
+        "nodes": [
+          {
+            "id": "you",
+            "status": "normal"
+          },
+          {
+            "id": "competitor",
+            "status": "dim"
+          },
+          {
+            "id": "marco",
+            "status": "dim"
+          },
+          {
+            "id": "lena",
+            "status": "normal"
+          }
+        ],
+        "edges": [
+          {
+            "id": "competitor>marco",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "marco>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "lena>you",
+            "status": "normal",
+            "packet": {
+              "kind": "response",
+              "speed": "slow"
+            }
+          },
+          {
+            "id": "you>backlog",
+            "packet": {
+              "kind": "job",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "An owner asks for AI that reads her till receipts and tells her exactly how much to pay each staff member in tips. How does it score?",
+      "options": [
+        {
+          "text": "Good fit: it saves owners time every week.",
+          "why": "Time saved is real, but a wrong tip payout costs staff money and is hard to spot. Cost of error comes first."
+        },
+        {
+          "text": "Poor fit as described: wrong money is costly and hard to check. Look for a plain calculation or a reviewed suggestion.",
+          "correct": true,
+          "why": "Money errors are expensive and hidden. A clear rule, or AI that drafts a split the owner reviews line by line, is safer."
+        },
+        {
+          "text": "Fine if the model is the best on the market.",
+          "why": "Even a strong model is wrong some of the time. The question is what that wrong answer costs and who catches it."
+        }
+      ]
+    },
+    {
+      "question": "Lena says a simple rule, \"suggest whoever worked this shift most often in the last 8 weeks\", gets drafts 70% usable. The AI draft rota is at 85%. What do you do with that?",
+      "options": [
+        {
+          "text": "Treat 70% as the baseline the AI has to clearly beat, and weigh the gap against the AI's cost and risk.",
+          "correct": true,
+          "why": "A baseline turns \"AI is better\" into a number. A 15-point gain may be worth it; you decide with cost and risk in view."
+        },
+        {
+          "text": "Drop the rule. Customers expect AI now.",
+          "why": "Customers expect a good rota. Ignoring a cheap, predictable option because it is not AI is AI washing in reverse."
+        },
+        {
+          "text": "Ship the rule and cancel the AI beta.",
+          "why": "The AI is 15 points better in this story. The baseline is a yardstick, not an automatic winner."
+        }
+      ]
+    },
+    {
+      "question": "Marco says: \"The rival's AI publishes rotas with zero clicks. We look slow.\" Your drafts are 85% usable. What is your answer?",
+      "options": [
+        {
+          "text": "Turn on auto-publish so the demo matches.",
+          "why": "At 85%, about one week in seven a café would send staff a wrong shift with nobody checking. A matching demo is not worth that."
+        },
+        {
+          "text": "Tell Marco that AI features are not sales' business.",
+          "why": "Marco's signal about the market is useful evidence. Your job is to weigh it, not to wave it away."
+        },
+        {
+          "text": "Keep the owner's review now, and set the bar for when auto-publish could earn its place.",
+          "why": "Human in the loop fits today's error rate, and a clear bar gives Marco a real future answer instead of a flat no.",
+          "correct": true
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Start from a real problem, then ask two questions: <b>what does a wrong answer cost</b>, and <b>can a person check it fast</b>.",
+    "Keep a <b>human in the loop</b> while errors are costly. Automate a step only when the measured rate has earned it.",
+    "Every AI idea must clearly beat a <b>baseline</b>, the plain version without AI.",
+    "For most products, AI is a <b>feature</b> judged by the outcome it moves, not the product itself.",
+    "Shipping AI because a rival did is <b>AI washing</b>: it costs build time and owners' trust."
+  ]
+}

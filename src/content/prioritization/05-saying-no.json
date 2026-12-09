@@ -1,0 +1,349 @@
+{
+  "id": "saying-no",
+  "title": "Saying no well",
+  "summary": "Sales, your biggest customer and the CEO all ask in the same week. Learn to say \"not now\" with the trade-off attached, keep a request log, and disagree without burning bridges.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "Why \"not now, and here is why\" is a decision, not a rejection",
+    "How to find the problem behind a request before answering it",
+    "How to share the <b>trade-off</b> instead of only the no",
+    "How a <b>request log</b> turns noise into evidence",
+    "How to disagree with your CEO respectfully"
+  ],
+  "glossary": {
+    "trade-off": "What you give up to get something else; here, the work that slips if a request goes in.",
+    "request log": "A simple shared list of every ask: who asked, the problem behind it, the decision and when to revisit.",
+    "soft no": "A vague reply like \"I'll see what I can do\" that the asker hears as a yes."
+  },
+  "metrics": [
+    { "id": "open", "label": "Open asks", "icon": "bell" },
+    { "id": "logged", "label": "Logged asks", "icon": "log" }
+  ],
+  "steps": [
+    {
+      "title": "A full quarter, agreed with the team",
+      "chapter": "setup",
+      "body": [
+        "The quarter's plan is set. The Roadmap (the plan of what comes next) is full: copy-last-week fix, payroll link, AI beta.",
+        "You agreed it with Lena (the engineering lead), and her team has started. No new asks are open."
+      ],
+      "metrics": {
+        "open": { "value": 0, "tone": "good" },
+        "logged": 0
+      },
+      "scene": {
+        "caption": "The plan goes from you, through the Roadmap, to Lena's team.",
+        "nodes": [
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "roadmap", "x": 2.2, "y": 4.0, "label": "Roadmap", "icon": "calendar", "kind": "data", "pill": "full" },
+          { "id": "lena", "x": 6.0, "y": 7.5, "label": "Lena", "icon": "code", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "roadmap", "to": "you" },
+          { "from": "you", "to": "lena", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Three asks you cannot ignore",
+      "chapter": "problem",
+      "body": [
+        "In one week: Marco (sales lead) says Bean & Co wants their logo in the staff app before signing. Harbor Bakery (9 locations, your largest customer) wants a custom labor report. The CEO (Shiftly's founder) wants tip splitting.",
+        "Each is important. None fits."
+      ],
+      "changes": [
+        "+ Marco: the sales lead, for Bean & Co",
+        "+ Harbor Bakery: largest customer, 9 locations",
+        "+ CEO: Shiftly's founder",
+        "~ Open asks 0 → 3"
+      ],
+      "metrics": {
+        "open": { "value": 3, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Three powerful people ask at once; the Roadmap is already full.",
+        "nodes": [
+          { "id": "marco", "x": 6.0, "y": 0.5, "label": "Marco", "icon": "handshake", "kind": "external", "status": "active" },
+          { "id": "harbor", "x": 10.0, "y": 4.0, "label": "Harbor Bakery", "icon": "users", "kind": "person", "status": "active" },
+          { "id": "ceo", "x": 2.2, "y": 0.5, "label": "CEO", "icon": "rocket", "kind": "neutral", "status": "active" }
+        ],
+        "edges": [
+          { "from": "marco", "to": "you", "packet": { "kind": "request", "speed": "fast" } },
+          { "from": "harbor", "to": "you", "packet": { "kind": "request" } },
+          { "from": "ceo", "to": "you", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "\"Not now\" is a decision, not a rejection",
+      "chapter": "idea",
+      "body": [
+        "Saying no is part of the job: every yes pushes something out. The goal is a no that leaves the relationship stronger.",
+        "A good no is about the request, never the person. It is usually \"not now\", it comes with a reason, and it says what would change your mind."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: \"can we build it?\" Yes, so say yes. PM instinct: \"should we, now, instead of what?\" Being able to build something is never the reason to build it."
+      },
+      "changes": [
+        "~ Marco, Harbor Bakery and CEO back to normal",
+        "~ You active: the answer is yours to give"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The asks wait while you decide how to answer.",
+        "nodes": [
+          { "id": "marco", "status": "normal" },
+          { "id": "harbor", "status": "normal" },
+          { "id": "ceo", "status": "normal" },
+          { "id": "you", "status": "active" }
+        ],
+        "edges": [
+          { "id": "marco>you", "packet": { "kind": "request", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Ask what problem it solves first",
+      "chapter": "how",
+      "body": [
+        "Before answering, dig under each ask (Foundations covered how). You call Harbor Bakery: the custom report exists so their owner can see labor cost per location each week.",
+        "The payroll link already in the plan gives them that. Their real problem gets a yes; the custom report gets a no. Open asks drop to two."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Many no's become \"yes to the problem, no to this solution\". That is the easiest no to hear, because the person still gets what they needed."
+      },
+      "changes": [
+        "~ Harbor Bakery ok: their problem is already planned",
+        "~ You back to normal",
+        "~ Open asks 3 → 2"
+      ],
+      "metrics": {
+        "open": 2
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Harbor's real need is already on the Roadmap.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "harbor", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "harbor>you", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Share the trade-off, not only the no",
+      "chapter": "how",
+      "body": [
+        "The CEO outranks you, so you do not refuse. You show the <span class=\"term\">trade-off</span>: tip splitting is about four team-weeks, so the payroll link slips past Bean & Co's deadline.",
+        "\"Happy to swap if you think tips matter more. Which would you rather have this quarter?\" Now the CEO makes a real choice with the cost in view."
+      ],
+      "changes": [
+        "~ CEO active: sees what tip splitting would push out",
+        "~ Arrow CEO ↔ You: the ask, and the trade-off back"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The CEO's ask comes back with its cost attached.",
+        "nodes": [
+          { "id": "ceo", "status": "active" }
+        ],
+        "edges": [
+          { "id": "ceo>you", "packet": { "kind": "request", "direction": "both" } },
+          { "id": "marco>you", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Keep a request log",
+      "chapter": "how",
+      "body": [
+        "Every ask goes in a <span class=\"term\">request log</span>: who, the problem behind it, the decision and when to revisit. Lena drops out of this picture; the log takes her place.",
+        "Over months it becomes evidence. Tip splitting now has 11 cafés asking. And you can honestly tell people: \"It's logged, and I'll tell you if it moves.\""
+      ],
+      "changes": [
+        "− Lena: out of this picture",
+        "+ Request log: every ask, its problem and decision",
+        "~ CEO back to normal",
+        "~ Logged asks 0 → 3"
+      ],
+      "metrics": {
+        "logged": { "value": 3, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Each ask lands in one log, so patterns become visible.",
+        "remove": ["lena"],
+        "nodes": [
+          { "id": "ceo", "status": "normal" },
+          { "id": "log", "x": 6.0, "y": 7.5, "label": "Request log", "icon": "log", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "id": "ceo>you", "packet": false },
+          { "from": "you", "to": "log", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "The log, and the reply to Marco",
+      "chapter": "example",
+      "body": [
+        "Marco's ask is the hardest: a real deal and a deadline. Lena checks it: a logo in the staff app is two days, not two weeks. You say yes, with the cost written down.",
+        "Each entry in the log gets a decision and a revisit trigger. The answer to each person goes out the same day."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "request-log.md",
+        "code": "Date   From      Ask / problem behind it      Decision\n03-04  Harbor    Custom labor report /       Yes to problem:\n                 labor cost per location     payroll link, Q2\n03-05  CEO       Tip splitting /             Not now: would\n                 owners split tips by hand   slip payroll link\n                 11 cafés asked so far       Revisit: Q3 plan\n03-06  Marco     Bean & Co logo in app /     Yes: 2 days,\n                 chain wants its brand       from Q2 buffer\n\nTo Marco: yes to the logo, from the buffer.\nNo other custom work for Bean & Co this\nquarter without a trade-off.",
+        "caption": "Each row keeps the problem, the decision and the reason together."
+      },
+      "changes": [
+        "~ Marco ok: yes, with the cost written down",
+        "~ Request log back to normal",
+        "~ Open asks 2 → 0: everyone has an answer"
+      ],
+      "metrics": {
+        "open": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Every ask has an answer and a line in the log.",
+        "nodes": [
+          { "id": "marco", "status": "ok" },
+          { "id": "log", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "marco>you", "packet": { "kind": "response", "direction": "backward" } }
+        ]
+      }
+    },
+    {
+      "title": "Disagree with the CEO, respectfully",
+      "chapter": "how",
+      "body": [
+        "A week later the CEO pushes again: tips matter more. You disagree once, in private, with evidence: 11 cafés want tips; Bean & Co is 30 cafés on a deadline.",
+        "If the CEO still decides tips, you commit fully and say so to the team (the Foundations lesson on decisions covers disagree and commit). You never undermine it later."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Disagree in private, align in public. Bring options, not complaints: \"We could ship a manual tip report in three days and keep payroll on time.\""
+      },
+      "changes": [
+        "~ CEO warn: pushing back on your no",
+        "~ Marco back to normal",
+        "~ Arrow CEO ↔ You: a private disagreement"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One honest disagreement, then one decision everyone backs.",
+        "nodes": [
+          { "id": "ceo", "status": "warn" },
+          { "id": "marco", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "marco>you", "packet": false },
+          { "id": "ceo>you", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "The soft no that sounds like yes",
+      "chapter": "watch-out",
+      "body": [
+        "The tempting answer is a <span class=\"term\">soft no</span>: \"Let me see what I can do.\" It avoids an awkward moment today.",
+        "But Marco hears yes and tells Bean & Co. Weeks later, the real no arrives as a broken promise. A clear \"not now\" today costs far less than a surprise no later."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Silence and \"it's in the backlog\" are soft no's too. If you will not do it this quarter, say so, say why, and say when you will look again."
+      },
+      "changes": [
+        "~ Marco error: he heard a yes that was not one",
+        "~ CEO back to normal",
+        "~ Open asks 0 → 1: a promise you never made"
+      ],
+      "metrics": {
+        "open": { "value": 1, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A vague answer turns into a promise and comes back as a problem.",
+        "nodes": [
+          { "id": "marco", "status": "error" },
+          { "id": "ceo", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "ceo>you", "packet": false },
+          { "id": "marco>you", "status": "error", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: a clear no, with the cost shown",
+      "chapter": "recap",
+      "body": [
+        "Find the problem first; often you can say yes to it. Say \"not now\" clearly, with the trade-off attached, so powerful people choose with the cost in view.",
+        "Log every ask with its decision and a revisit trigger. Disagree once, in private, with evidence, then commit."
+      ],
+      "changes": [
+        "~ Marco back to normal: clear answers only",
+        "~ Open asks 1 → 0",
+        "~ Arrows: asks in, answers out"
+      ],
+      "metrics": {
+        "open": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Asks come in, clear answers go out, and the log remembers.",
+        "nodes": [
+          { "id": "marco", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "marco>you", "status": "normal", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "harbor>you", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "ceo>you", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Your largest customer asks for a custom export in their exact spreadsheet layout. What is your first move?",
+      "options": [
+        { "text": "Ask what they do with the export and what decision it feeds.", "correct": true, "why": "The problem behind the ask may already be solved, or solvable more cheaply. Then you can say yes to the problem." },
+        { "text": "Say no: custom work for one customer never makes sense.", "why": "Maybe not this solution, but their underlying need may be shared by many cafés. You do not know yet." },
+        { "text": "Say yes: they are the largest customer.", "why": "Size earns them a careful hearing, not an automatic yes. Every yes pushes something else out." }
+      ]
+    },
+    {
+      "question": "The CEO asks for a feature that would push the payroll link past a prospect's deadline. What is the best reply?",
+      "options": [
+        { "text": "\"No, the roadmap is locked.\"", "why": "The CEO can unlock it. A flat refusal loses the argument and the relationship, and hides the real cost." },
+        { "text": "\"Sure,\" and quietly ask the team to fit in both.", "why": "That hides the trade-off. Something slips anyway, and nobody chose it." },
+        { "text": "\"We can. It would push the payroll link past Bean & Co's deadline. Which would you rather have this quarter?\"", "correct": true, "why": "You show the trade-off and let the person with the authority make a real choice with the cost in view." }
+      ]
+    },
+    {
+      "question": "Marco asks for a small custom feature. You are unsure and want to avoid an awkward talk. Which reply causes the most trouble later?",
+      "options": [
+        { "text": "\"Not this quarter, because it would push out X. I've logged it and will revisit in the Q3 plan.\"", "why": "This is clear and honest, with a reason and a next check. It causes the least trouble." },
+        { "text": "\"Let me see what I can do.\"", "correct": true, "why": "A soft no. Marco hears yes, passes it on, and the real no later lands as a broken promise." },
+        { "text": "\"Tell me more about what the customer needs it for.\"", "why": "Asking about the problem first is a good move, not a source of trouble." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "\"Not now\" with a reason is a <b>decision</b>, not a rejection. Keep it about the request, not the person.",
+    "Dig for the problem first. Often you can say yes to the problem and no to the requested solution.",
+    "With people who outrank you, share the <b>trade-off</b> and let them choose with the cost in view.",
+    "Keep a <b>request log</b>: who, the problem, the decision, and when to revisit. It turns noise into evidence.",
+    "Avoid the <b>soft no</b>. Disagree once, in private, with evidence, then commit."
+  ]
+}

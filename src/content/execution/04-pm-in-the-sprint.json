@@ -1,0 +1,340 @@
+{
+  "id": "pm-in-the-sprint",
+  "title": "The PM in the sprint",
+  "summary": "Payroll export is in its first sprint and you disappear for three days. You learn what the PM brings to each ritual, why fast answers matter more than status updates, and why you are not the team's project manager.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "What a PM brings to <b>refinement</b>, <b>planning</b>, <b>standup</b>, the <b>demo</b> and the <b>retro</b>",
+    "How the same job works in <b>Kanban</b>, without sprints",
+    "Why being reachable for questions is part of the job",
+    "Why you are not the team's project manager"
+  ],
+  "glossary": {
+    "Scrum": "A way of working in fixed sprints, usually two weeks, with a set of regular meetings, described in Ken Schwaber and Jeff Sutherland's Scrum Guide.",
+    "Kanban": "A way of working without sprints: work flows across a board, with a limit on how much is in progress at once.",
+    "refinement": "A regular session where the team reads upcoming stories, asks questions, and sizes them before they are planned.",
+    "sprint goal": "One sentence saying what the sprint should achieve for users, so the team can make trade-offs without asking.",
+    "sprint review": "The meeting at the end of a sprint where the team shows what it built and gets feedback; often called the demo.",
+    "retro": "Short for retrospective: the team's meeting at the end of a sprint to improve how it works together.",
+    "product owner": "The Scrum role that owns what the team works on and in what order. At many companies the PM plays it."
+  },
+  "metrics": [
+    { "id": "blocked", "label": "Blocked tickets", "icon": "alert" },
+    { "id": "wait", "label": "Answer time", "icon": "clock", "unit": "hours" }
+  ],
+  "steps": [
+    {
+      "title": "Sprint one of payroll export",
+      "chapter": "setup",
+      "body": [
+        "Lena's team works in two-week sprints. The first payroll slice, the walking skeleton, is in the Sprint (the work the team committed to for these two weeks).",
+        "Lena (engineering lead) and her engineers build; Omar (product designer) designs. Questions to you usually get an answer within a few hours."
+      ],
+      "metrics": {
+        "blocked": { "value": 0, "tone": "good" },
+        "wait": { "value": 4, "tone": "good" }
+      },
+      "scene": {
+        "caption": "You, the Sprint, and the team building from it.",
+        "nodes": [
+          { "id": "you", "x": 1.8, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "sprint", "x": 5.6, "y": 4.0, "label": "Sprint", "icon": "calendar", "kind": "data" },
+          { "id": "lena", "x": 9.4, "y": 4.0, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "omar", "x": 9.4, "y": 0.6, "label": "Omar", "icon": "pencil", "kind": "client" }
+        ],
+        "edges": [
+          { "from": "you", "to": "sprint", "packet": { "kind": "job", "speed": "slow" } },
+          { "from": "sprint", "to": "lena", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Three days away, three tickets stuck",
+      "chapter": "problem",
+      "body": [
+        "Marco (the sales lead) pulls you into three days of Bean & Co meetings. Meanwhile an engineer asks: should a 6-hour shift with an unpaid 30-minute break export as 6 or 5.5 hours?",
+        "Nobody can reach you. One engineer guesses, two others stop and wait. You come back to three blocked tickets and a guess in the code."
+      ],
+      "changes": [
+        "+ Marco: the sales lead, pulling you into meetings",
+        "~ You dimmed: away; Lena error: questions go unanswered",
+        "~ Blocked tickets 0 → 3",
+        "~ Answer time 4 → 48 hours"
+      ],
+      "metrics": {
+        "blocked": { "value": 3, "tone": "bad" },
+        "wait": { "value": 48, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "You are pulled away; the team's questions have nowhere to go.",
+        "nodes": [
+          { "id": "you", "status": "dim" },
+          { "id": "lena", "status": "error" },
+          { "id": "marco", "x": 1.8, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>sprint", "status": "dim", "packet": false },
+          { "id": "sprint>lena", "packet": { "kind": "request", "direction": "backward" } },
+          { "from": "marco", "to": "you", "packet": { "kind": "request", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Each ritual has a job for the PM",
+      "chapter": "idea",
+      "body": [
+        "<span class=\"term\">Scrum</span> gives a sprint a few regular meetings, its rituals. In Scrum terms you often play the <span class=\"term\">product owner</span>: you own what the team works on and in what order. In each ritual you bring the why and answer questions.",
+        "<span class=\"term\">Kanban</span> teams skip sprints, but the job is the same."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "pm-sprint-week.md",
+        "code": "Ritual       How often     What you bring\nRefinement   weekly        stories with the why; answers\nPlanning     sprint start  priority and a sprint goal\nStandup      daily         listen for product questions\nDemo         sprint end    a customer, or their feedback\nRetro        sprint end    yourself, as one team member\nAnytime      -             answers within a few hours",
+        "caption": "Your part in each ritual. The last line matters most."
+      },
+      "changes": [
+        "~ You back in focus; Marco dimmed",
+        "~ Lena back to normal: the rituals are the fix"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "You return to the team's rhythm.",
+        "nodes": [
+          { "id": "you", "status": "active" },
+          { "id": "marco", "status": "dim" },
+          { "id": "lena", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "marco>you", "status": "dim", "packet": false },
+          { "id": "you>sprint", "status": "normal", "packet": { "kind": "job", "speed": "slow" } },
+          { "id": "sprint>lena", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Refinement: questions before the sprint",
+      "chapter": "how",
+      "body": [
+        "In <span class=\"term\">refinement</span> the team reads the next stories a week or two ahead. You explain the why; they ask, poke at edge cases, and size the work.",
+        "Questions you cannot answer leave with you and come back before planning. The break question would have surfaced here, not mid-sprint."
+      ],
+      "changes": [
+        "~ You back to normal; Sprint active",
+        "~ Arrow You ↔ Sprint: questions both ways"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Stories go in with a why; questions come back before the sprint starts.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "sprint", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>sprint", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Planning: you set the goal, they size it",
+      "chapter": "how",
+      "body": [
+        "In planning you bring the priority and a <span class=\"term\">sprint goal</span>: \"Rosa can download one correct pay period.\" The team decides how much fits and how to build it.",
+        "The goal lets them make small trade-offs without you: if a ticket does not serve it, it can wait."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: argue an estimate down because you could build it faster. PM instinct: the people doing the work own the estimate. You own the priority and the goal."
+      },
+      "changes": [
+        "~ Sprint back to normal; Lena active",
+        "~ Sprint now carries a goal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The goal comes from you; the plan comes from the team.",
+        "nodes": [
+          { "id": "sprint", "status": "normal", "pill": "goal set" },
+          { "id": "lena", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>sprint", "packet": { "kind": "response" } },
+          { "id": "sprint>lena", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Standup: listen, then be reachable",
+      "chapter": "how",
+      "body": [
+        "Standup is the team's sync, not a status report to you. Listen for product questions and blockers you can clear. Then stay reachable: answer in hours, not days.",
+        "Before Marco's next meetings, you name a stand-in for questions. The three stuck tickets move again."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "If a question cannot wait and you cannot answer, let the engineer decide, write the choice in the ticket, and review it together later. A logged guess beats a silent one."
+      },
+      "changes": [
+        "~ Lena back to normal; questions flow to you",
+        "~ Blocked tickets 3 → 0",
+        "~ Answer time 48 → 2 hours"
+      ],
+      "metrics": {
+        "blocked": { "value": 0, "tone": "good" },
+        "wait": { "value": 2, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Questions reach you fast, and answers flow straight back.",
+        "nodes": [
+          { "id": "lena", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>sprint", "packet": { "kind": "request", "direction": "both", "speed": "fast" } },
+          { "id": "sprint>lena", "packet": { "kind": "request", "direction": "both", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Demo: show it to the people it is for",
+      "chapter": "how",
+      "body": [
+        "At the <span class=\"term\">sprint review</span>, the demo, the team shows working software. Make it about users: invite Rosa (owner of Rosa's Café) to download her own pay period live, or bring her recorded feedback.",
+        "Engineers hearing \"this saves me an evening\" from a real owner beats any slide you could make."
+      ],
+      "changes": [
+        "+ Rosa: café owner, tries the slice at the demo",
+        "+ Arrow Lena ↔ Rosa: the demo and her feedback",
+        "~ Sprint pill: goal set → goal met"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The team hears straight from the owner it built for.",
+        "nodes": [
+          { "id": "sprint", "pill": { "text": "goal met", "tone": "good" } },
+          { "id": "rosa", "x": 9.4, "y": 7.4, "label": "Rosa", "icon": "user", "kind": "person", "status": "active" }
+        ],
+        "edges": [
+          { "from": "lena", "to": "rosa", "packet": { "kind": "response", "direction": "both", "returns": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Retro: you are one member of the team",
+      "chapter": "how",
+      "body": [
+        "The <span class=\"term\">retro</span> is the team's meeting about how it works. You take part as one member, not as a judge. Ask, \"What did I do that slowed you down?\"",
+        "This sprint the answer is clear: three days unreachable. The team's fix is a named stand-in and a shared channel for product questions."
+      ],
+      "changes": [
+        "~ Rosa back to normal; Omar and Lena active",
+        "+ Arrow You ↔ Omar: feedback on how you work"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Feedback in the retro flows to you as much as from you.",
+        "nodes": [
+          { "id": "rosa", "status": "normal" },
+          { "id": "omar", "status": "active" },
+          { "id": "lena", "status": "active" }
+        ],
+        "edges": [
+          { "id": "lena>rosa", "status": "dim", "packet": false },
+          { "from": "you", "to": "omar", "route": "y-first", "packet": { "kind": "data", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "The trap: becoming the project manager",
+      "chapter": "watch-out",
+      "body": [
+        "The opposite failure: you run standup, assign tickets, chase dates and update the tracker. It feels like control. But the team stops owning its plan, and your week vanishes into coordination.",
+        "Meanwhile nobody talks to Bean & Co's head office or checks the export numbers. That was your job."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "A PM who manages tasks becomes a bottleneck: every decision waits for you, and the work only a PM does stops."
+      },
+      "changes": [
+        "~ You warn: assigning and chasing tickets",
+        "~ Lena and Omar dimmed: waiting for instructions",
+        "~ Arrow You → Sprint: a stream of tasks"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Every task now flows through you, and the team waits.",
+        "nodes": [
+          { "id": "you", "status": "warn" },
+          { "id": "lena", "status": "dim" },
+          { "id": "omar", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "you>omar", "status": "dim", "packet": false },
+          { "id": "you>sprint", "status": "warn", "packet": { "kind": "job", "speed": "fast" } },
+          { "id": "sprint>lena", "packet": { "kind": "job", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: present, reachable, not in charge",
+      "chapter": "recap",
+      "body": [
+        "Three days away left three tickets stuck. In each ritual you bring the why: stories in refinement, a goal in planning, an ear at standup, a customer at the demo, yourself at the retro.",
+        "Between rituals, answer fast. Leave the plan and the how to the team."
+      ],
+      "changes": [
+        "~ You back to normal; Lena and Omar back in focus",
+        "~ Arrows: questions in, answers out"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Questions flow to you; answers and the why flow back.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "lena", "status": "normal" },
+          { "id": "omar", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>omar", "status": "normal", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "you>sprint", "status": "normal", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "sprint>lena", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "At standup an engineer says the payroll export ticket is blocked: nobody knows whether unpaid breaks count. You are not sure either. What do you do?",
+      "options": [
+        { "text": "Note it and bring it to next week's refinement.", "why": "That leaves a ticket stuck for a week. Blockers need an answer in hours." },
+        { "text": "Call two owners today, decide by afternoon, and write the answer in the ticket.", "correct": true, "why": "It is a product question, so it is yours. A fast, evidence-based answer, written down, unblocks the work." },
+        { "text": "Tell the engineer to pick whatever is easiest to build.", "why": "Breaks change people's pay. Handing a product decision to whatever is easiest builds the wrong thing quietly." }
+      ]
+    },
+    {
+      "question": "In sprint planning Lena's team sizes the chain export at eight days. You think it is four. What is your move?",
+      "options": [
+        { "text": "Ask what drives the eight days, and whether a smaller slice would meet the sprint goal.", "correct": true, "why": "The team owns the estimate. You own the goal, so you look for a smaller way to meet it." },
+        { "text": "Push for four days; you have built exports before.", "why": "Overriding the people doing the work damages trust, and their estimate likely includes things you cannot see from outside." },
+        { "text": "Accept eight and move on without comment.", "why": "You can ask questions about scope. Silent acceptance misses the chance to find a smaller slice." }
+      ]
+    },
+    {
+      "question": "Three sprints in, you run standup, assign every ticket and update the tracker daily. The team ships on time. What is the risk?",
+      "options": [
+        { "text": "None: delivery is on time, so things are working.", "why": "On-time delivery is output. The work only a PM does, like customers and outcomes, has stopped." },
+        { "text": "Lena might want to run standup herself.", "why": "That is a symptom, not the risk. The real cost is a team that waits for you and a PM with no time for product work." },
+        { "text": "You have become the team's project manager: they wait on you, and nobody is talking to customers.", "correct": true, "why": "Task management makes you a bottleneck and crowds out your real job: the why, the what, and the outcome." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "In each ritual the PM brings the <b>why</b>: stories in refinement, a <b>sprint goal</b> in planning, a customer at the demo.",
+    "Standup is the team's sync, not your status report. Listen for product questions you can answer.",
+    "Being <b>reachable</b> is part of the job: answer in hours, and name a stand-in when you are away.",
+    "In the <b>retro</b> you are one team member. Ask what you did that slowed the team down.",
+    "You are not the team's <b>project manager</b>: the team owns its plan and the how; you own priority, goal and outcome."
+  ]
+}

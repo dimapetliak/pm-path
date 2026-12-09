@@ -1,0 +1,302 @@
+{
+  "id": "sales-and-support-partnership",
+  "title": "Partnering with sales and support",
+  "summary": "Turn Marco's deal requests and Support's tickets into evidence instead of orders, with one intake, a regular review and a loop that closes back to the customer.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "Why requests from sales and support are <b>input</b>, not orders",
+    "A simple <b>intake</b> that captures the problem, not only the feature",
+    "A monthly <b>feedback loop</b> with sales and support",
+    "<b>Closing the loop</b>: telling requesters and customers what happened"
+  ],
+  "glossary": {
+    "intake": "The one agreed way requests reach the product team, with the same few questions answered every time.",
+    "feedback loop": "A regular routine where what customers say reaches the product team, gets weighed, and the outcome goes back to them.",
+    "closing the loop": "Telling the person who asked, and the customer behind them, what was decided and why.",
+    "verbatim": "A customer's exact words, quoted as they said them, not a summary."
+  },
+  "metrics": [
+    { "id": "untracked", "label": "Untracked asks", "icon": "bell" },
+    { "id": "closed", "label": "Loop closed", "icon": "refresh", "unit": "%" }
+  ],
+  "steps": [
+    {
+      "title": "Requests arrive from two directions",
+      "chapter": "setup",
+      "body": [
+        "Two teams send you requests. Marco (the sales lead) messages you what prospects ask for. Support (the team that answers customers, led by Ines) forwards what the Cafés (Shiftly's 1,200 paying customers) complain about.",
+        "You (Shiftly's PM) read them as they come. A handful a week feels manageable."
+      ],
+      "metrics": {
+        "untracked": 6,
+        "closed": 0
+      },
+      "scene": {
+        "caption": "Asks from sales and from customers, through Support, land on you directly.",
+        "nodes": [
+          { "id": "marco", "x": 6.0, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external" },
+          { "id": "support", "x": 2.2, "y": 4.0, "label": "Support", "icon": "chat", "kind": "external" },
+          { "id": "cafes", "x": 2.2, "y": 7.4, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd" },
+          { "id": "you", "x": 9.8, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "cafes", "to": "support", "packet": { "kind": "data" } },
+          { "from": "support", "to": "you", "packet": { "kind": "request" } },
+          { "from": "marco", "to": "you", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Forty asks, no system",
+      "chapter": "problem",
+      "body": [
+        "After payroll export, requests triple. Marco writes \"Bean & Co needs SSO by June\" in a direct message. Support pastes \"customers want reports\" in a channel. The same request shows up three times in different words.",
+        "Each one reads like an order. You lose track, Marco feels ignored, and Support stops sending."
+      ],
+      "changes": [
+        "~ Marco and Support: requests arrive as orders",
+        "~ You overloaded",
+        "~ Untracked asks 6 → 40"
+      ],
+      "metrics": {
+        "untracked": { "value": 40, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Requests pile up on you with nowhere to go.",
+        "nodes": [
+          { "id": "you", "status": "error" }
+        ],
+        "edges": [
+          { "id": "support>you", "packet": { "kind": "job", "speed": "fast" } },
+          { "id": "marco>you", "packet": { "kind": "job", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Requests are evidence, not orders",
+      "chapter": "idea",
+      "body": [
+        "Marco and Support hear customers more than you ever will. Their requests are <b>evidence</b> about customer problems. They are not orders, and they are not noise.",
+        "So give them one door: an <span class=\"term\">intake</span> into the Backlog (the team's list of ideas and requests). Every request goes in the same way, and every one gets an answer."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: a request is a ticket to size and do. PM instinct: a request is a bug report from the field. Log it, find the cause, look for duplicates, then decide."
+      },
+      "changes": [
+        "+ Backlog: the one place every request goes",
+        "~ Arrows now run through the Backlog",
+        "~ You back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One door in: every request goes through the Backlog before it reaches you.",
+        "remove": ["support>you", "marco>you"],
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "backlog", "x": 6.0, "y": 4.0, "label": "Backlog", "icon": "list", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "from": "marco", "to": "backlog", "packet": { "kind": "request" } },
+          { "from": "support", "to": "backlog", "packet": { "kind": "request" } },
+          { "from": "backlog", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Capture the problem, not the feature",
+      "chapter": "how",
+      "body": [
+        "The intake asks the same five things every time: who the customer is, what they are trying to do, what they do today instead, what happens if nothing changes, and a <span class=\"term\">verbatim</span> quote.",
+        "Marco fills it in on the call. \"SSO by June\" becomes \"Bean & Co's IT team must remove staff in one place when they leave.\""
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Keep the form to five questions. A long form gets skipped, and then the direct messages come back."
+      },
+      "changes": [
+        "~ Marco active: fills in the intake",
+        "~ Backlog back to normal",
+        "~ Untracked asks 40 → 0"
+      ],
+      "metrics": {
+        "untracked": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Each request arrives with the problem behind it.",
+        "nodes": [
+          { "id": "marco", "status": "active" },
+          { "id": "backlog", "status": "normal" }
+        ]
+      }
+    },
+    {
+      "title": "A monthly review with sales and support",
+      "chapter": "how",
+      "body": [
+        "Once a month, you, Marco and Ines spend an hour on the Backlog. You merge duplicates into problems, and count how many cafés and how much revenue sit behind each.",
+        "That is your <span class=\"term\">feedback loop</span>. Marco and Ines see their asks weighed in the open. You see patterns no single ticket shows."
+      ],
+      "changes": [
+        "~ Marco and Support active: the monthly review",
+        "~ Backlog pill: 9 problems"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Forty requests become nine problems, each with a count behind it.",
+        "nodes": [
+          { "id": "support", "status": "active" },
+          { "id": "backlog", "pill": "9 problems" }
+        ],
+        "edges": [
+          { "id": "marco>backlog", "packet": { "kind": "data", "direction": "both" } },
+          { "id": "support>backlog", "packet": { "kind": "data", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Close the loop, all the way out",
+      "chapter": "how",
+      "body": [
+        "Every request gets an answer: yes, later or not now, with the reason. Marco hears it first, so he can tell Bean & Co honestly.",
+        "When something ships, Support tells the cafés that asked for it. <span class=\"term\">Closing the loop</span> is what keeps sales and support sending you good evidence."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Like a pull request review. Silence is the worst response. Even \"not now, here is why\" lets the author move on."
+      },
+      "changes": [
+        "~ Arrows carry answers back out to the Cafés",
+        "~ Cafés active; Marco and Support back to normal",
+        "~ Loop closed 0 → 85%"
+      ],
+      "metrics": {
+        "closed": { "value": 85, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Decisions travel back the way the requests came in.",
+        "nodes": [
+          { "id": "marco", "status": "normal" },
+          { "id": "support", "status": "normal" },
+          { "id": "cafes", "status": "active" }
+        ],
+        "edges": [
+          { "id": "backlog>you", "packet": { "kind": "response", "direction": "backward" } },
+          { "id": "marco>backlog", "packet": { "kind": "response", "direction": "backward" } },
+          { "id": "support>backlog", "packet": { "kind": "response", "direction": "backward" } },
+          { "id": "cafes>support", "packet": { "kind": "response", "direction": "backward" } }
+        ]
+      }
+    },
+    {
+      "title": "One request, start to finish",
+      "chapter": "example",
+      "body": [
+        "Here is one intake record from the Backlog, from Marco's call to the answer that went back. Note what it holds: the problem in the customer's words, the count from the monthly review, and the reply.",
+        "Anyone can read it and see why the decision went the way it did."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "intake-0142.txt",
+        "code": "Request #142   From: Marco   Account: Bean & Co\nAsked for: SSO by June\nTrying to: remove leavers from every tool at once\nToday: IT deletes each Shiftly login by hand\nIf nothing changes: \"We can't roll out to 30 cafés\"\nVerbatim: \"Last month an ex-manager still had\n  access for three weeks.\"\n\nReview (Mar): merged with #97, #130 → problem P4\n  3 accounts, 41 cafés, ~$2k MRR at stake\nDecision: later. Quick fix first: bulk remove\n  staff in admin (Q2). SSO re-checked in July.\nReplied to Marco: Mar 28. Support told 3 accounts.",
+        "caption": "The ask, the problem under it, the count and the answer, in one place."
+      },
+      "changes": [
+        "~ Backlog active: one record in full",
+        "~ Cafés back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One record carries a request all the way from Marco back to the cafés.",
+        "nodes": [
+          { "id": "backlog", "status": "active" },
+          { "id": "cafes", "status": "normal" }
+        ]
+      }
+    },
+    {
+      "title": "A tally is not a priority",
+      "chapter": "watch-out",
+      "body": [
+        "The trap: once requests are counted, the top count feels like the plan. But 30 small cafés asking for dark mode is not worth more than churn from a rota bug nobody files a ticket about.",
+        "The Backlog is evidence for prioritization, not a vote. The <b>Prioritization</b> module covers how to weigh it and say no."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Requests show what people ask for. Analytics shows what they do. Weigh both, or the loudest channel sets your roadmap."
+      },
+      "changes": [
+        "~ Backlog warns: the top count is not the plan"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A ranked list of requests is evidence, not a roadmap.",
+        "nodes": [
+          { "id": "backlog", "status": "warn" }
+        ]
+      }
+    },
+    {
+      "title": "Recap: one door in, answers out",
+      "chapter": "recap",
+      "body": [
+        "Forty untracked asks became nine clear problems. Requests from sales and support are evidence, not orders. Give them one intake that captures the problem, review it monthly with Marco and Ines, and close the loop back to every customer.",
+        "Answered partners keep sending good evidence."
+      ],
+      "changes": [
+        "~ Backlog back to normal",
+        "~ All arrows: requests in, answers out"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Evidence flows in through one door; answers flow back to every requester.",
+        "nodes": [
+          { "id": "backlog", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "marco>backlog", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "support>backlog", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "cafes>support", "packet": { "kind": "data", "direction": "both", "returns": "response", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Marco messages you: \"Bean & Co needs custom shift colors per café, or they walk.\" What do you do first?",
+      "options": [
+        { "text": "Add \"custom shift colors\" to the sprint so the deal is safe.", "why": "That treats the request as an order. You do not yet know the problem behind it, or whether a smaller answer works." },
+        { "text": "Ask Marco to put it through the intake, and join his next call to learn what the colors are for.", "correct": true, "why": "The intake captures the problem, and hearing the customer yourself turns a demand into evidence you can weigh." },
+        { "text": "Reply that sales requests go to the bottom of the backlog.", "why": "Marco hears the market every day. Dismissing him means you lose that evidence and his trust." }
+      ]
+    },
+    {
+      "question": "Support sends 12 tickets that all say \"reports are broken.\" Reading them, you find four different problems. What is the right move?",
+      "options": [
+        { "text": "Split them into four problems in the Backlog, each with its own count and quotes.", "correct": true, "why": "Merging and splitting by problem, not by wording, is what makes the count mean something." },
+        { "text": "Log one item, \"fix reports\", with a count of 12.", "why": "One vague item hides four problems that may need four different fixes, and inflates its count." },
+        { "text": "Ignore them: \"broken\" is too vague to act on.", "why": "Vague tickets are still evidence. Your job is to find the problem behind the words." }
+      ]
+    },
+    {
+      "question": "Three months in, Support has stopped logging requests. Ines says: \"We never hear what happens to them.\" What is missing?",
+      "options": [
+        { "text": "A longer intake form, so requests are better.", "why": "The form is not the problem. People stop sending when they never hear back." },
+        { "text": "A dashboard of all requests by count.", "why": "Useful, but a dashboard is not an answer. Ines needs to know what was decided and why." },
+        { "text": "Closing the loop: an answer on every request, and a heads-up when something ships so Support can tell customers.", "correct": true, "why": "Answers are what make the effort worth it. Closing the loop keeps the evidence flowing." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Requests from sales and support are <b>evidence</b> about customer problems, not orders and not noise.",
+    "One <b>intake</b> with five fixed questions captures the problem, the customer and a verbatim quote, not only the feature.",
+    "A monthly <b>feedback loop</b> with sales and support turns many requests into a few counted problems.",
+    "<b>Close the loop</b>: every request gets an answer with a reason, and customers hear when it ships.",
+    "A count of requests feeds prioritization; it does not replace it."
+  ]
+}

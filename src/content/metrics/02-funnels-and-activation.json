@@ -1,0 +1,726 @@
+{
+  "id": "funnels-and-activation",
+  "title": "Funnels and activation",
+  "summary": "Most new cafés sign up and never publish a rota. You map the onboarding funnel, define activation, find the step that leaks, and place it in AARRR.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "How to build a <b>funnel</b> from sign-up to activation that counts the right things",
+    "How to pick an <b>activation</b> event from the <b>aha moment</b>",
+    "How to find the step that leaks the most",
+    "Dave McClure's <b>AARRR</b> stages, and where your work sits in them"
+  ],
+  "glossary": {
+    "trial": "A free 14-day period in which a new café can use Shiftly before it pays.",
+    "funnel": "The ordered steps a group of new customers takes toward a goal, with a count of how many reach each step.",
+    "aha moment": "The moment a new customer first feels the value of the product for themselves.",
+    "activation": "The measurable action that best stands for the aha moment. At Shiftly: an owner publishes a first rota within 7 days of signing up.",
+    "AARRR": "Dave McClure's five stages of a business: Acquisition, Activation, Retention, Referral and Revenue. Often called pirate metrics."
+  },
+  "metrics": [
+    {
+      "id": "signups",
+      "label": "Trial sign-ups",
+      "icon": "users",
+      "unit": "/ mo"
+    },
+    {
+      "id": "act",
+      "label": "Activation",
+      "icon": "check",
+      "unit": "%"
+    },
+    {
+      "id": "leak",
+      "label": "Biggest drop",
+      "icon": "alert",
+      "unit": "%"
+    }
+  ],
+  "steps": [
+    {
+      "title": "New cafés try Shiftly every month",
+      "chapter": "setup",
+      "body": [
+        "About 150 cafés start a free 14-day <span class=\"term\">trial</span> of Shiftly each month. Shiftly is the scheduling app; Trials are those new cafés, drawn as one crowd.",
+        "Analytics (Shiftly's usage dashboards) reports one number to you, the PM: 36% of trials reach activation, a first rota published within 7 days."
+      ],
+      "metrics": {
+        "signups": 150,
+        "act": 36
+      },
+      "scene": {
+        "caption": "New cafés flow into Shiftly; Analytics reports how many activate.",
+        "nodes": [
+          {
+            "id": "trials",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Trials",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd"
+          },
+          {
+            "id": "shiftly",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "Shiftly",
+            "icon": "calendar",
+            "kind": "server"
+          },
+          {
+            "id": "analytics",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Analytics",
+            "icon": "chart",
+            "kind": "data"
+          },
+          {
+            "id": "you",
+            "x": 9.8,
+            "y": 0.6,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          }
+        ],
+        "edges": [
+          {
+            "from": "trials",
+            "to": "shiftly",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "shiftly",
+            "to": "analytics",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "analytics",
+            "to": "you",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "96 of 150 trials quietly disappear",
+      "chapter": "problem",
+      "body": [
+        "Every month, 96 new cafés sign up and never publish a rota. Almost none of them go on to pay. Each one is an owner who wanted help and gave up.",
+        "But 36% is a single number. It tells you that cafés leave, not where. You cannot fix a leak you cannot find."
+      ],
+      "changes": [
+        "~ Trials: most never reach a first rota",
+        "~ Activation 36%: flagged as the problem"
+      ],
+      "metrics": {
+        "act": {
+          "value": 36,
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Many trials enter, few come out the other side.",
+        "nodes": [
+          {
+            "id": "trials",
+            "status": "error"
+          }
+        ],
+        "edges": [
+          {
+            "id": "trials>shiftly",
+            "packet": {
+              "kind": "error",
+              "speed": "fast"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A funnel: the steps every new café takes",
+      "chapter": "idea",
+      "body": [
+        "A <span class=\"term\">funnel</span> lists the steps a new customer takes, in order, and counts how many reach each one. We zoom into onboarding.",
+        "At Shiftly there are four steps. Sign-up: the café creates an account. Draft: the owner starts a rota. Staff: the owner adds the team. Publish: the rota goes live on staff phones."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "It is a request trace across services. Every hop drops a few requests. You do not tune all of them; you find the hop that drops the most."
+      },
+      "changes": [
+        "− Trials, Shiftly, Analytics and You: we zoom into onboarding",
+        "+ Sign-up, Draft, Staff and Publish: the four steps"
+      ],
+      "scene": {
+        "caption": "Four steps from a new account to a published rota.",
+        "nodes": [
+          {
+            "id": "signup",
+            "x": 0.8,
+            "y": 4.0,
+            "label": "Sign-up",
+            "icon": "user",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "150"
+          },
+          {
+            "id": "draft",
+            "x": 4.3,
+            "y": 4.0,
+            "label": "Draft",
+            "icon": "calendar",
+            "kind": "data",
+            "shape": "tile"
+          },
+          {
+            "id": "staff",
+            "x": 7.8,
+            "y": 4.0,
+            "label": "Staff",
+            "icon": "users",
+            "kind": "data",
+            "shape": "tile"
+          },
+          {
+            "id": "publish",
+            "x": 11.3,
+            "y": 4.0,
+            "label": "Publish",
+            "icon": "check",
+            "kind": "data",
+            "shape": "tile"
+          }
+        ],
+        "edges": [
+          {
+            "from": "signup",
+            "to": "draft",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "draft",
+            "to": "staff",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "staff",
+            "to": "publish",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "The finish line is the aha moment",
+      "chapter": "how",
+      "body": [
+        "The <span class=\"term\">aha moment</span> is when a new customer first feels the product's value. For an owner, it is staff seeing their shifts on their phones, with no texts to answer.",
+        "You cannot measure a feeling, so you pick the closest action as the <span class=\"term\">activation</span> event: a first rota published within 7 days. That is the funnel's last step."
+      ],
+      "changes": [
+        "~ Publish marked as activation: the finish line",
+        "~ Publish shows 54 cafés"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Publish is where an owner first gets the value.",
+        "nodes": [
+          {
+            "id": "publish",
+            "status": "ok",
+            "pill": "54"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Find the step that loses the most",
+      "chapter": "how",
+      "body": [
+        "Fill in every step for March's 150 trials. 120 start a draft (80%). Only 66 add their staff (55% of 120). Then 54 publish (82% of 66).",
+        "Compare each step with the one before. The worst step is <b>Draft to Staff</b>: 45% of owners who start a rota never add their team. That is the leak to study first."
+      ],
+      "changes": [
+        "~ Draft 120 and Staff 66: the counts appear",
+        "~ Staff flagged: the biggest drop",
+        "~ Biggest drop – → 45%"
+      ],
+      "metrics": {
+        "leak": {
+          "value": 45,
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The drop from Draft to Staff dwarfs the others.",
+        "nodes": [
+          {
+            "id": "draft",
+            "pill": "120"
+          },
+          {
+            "id": "staff",
+            "pill": {
+              "text": "66",
+              "tone": "bad"
+            },
+            "status": "error"
+          },
+          {
+            "id": "publish",
+            "status": "normal"
+          }
+        ],
+        "edges": [
+          {
+            "id": "draft>staff",
+            "status": "error",
+            "packet": {
+              "kind": "error"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Same cafés, same window, in order",
+      "chapter": "how",
+      "body": [
+        "A funnel follows one group of cafés: everyone who signed up in March, for 7 days each. A café counts at a step only if it did every step before it.",
+        "Count distinct cafés, not events. Ten clicks on Publish by one owner are one café."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: <code>COUNT(*)</code> each event type in the events table for last week. PM instinct: follow one sign-up group through ordered steps in a fixed window, counting cafés, so the numbers mean the same thing."
+      },
+      "changes": [
+        "~ Draft to Staff leak set aside",
+        "~ Funnel counted per café, one March group"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One group of cafés, followed step by step.",
+        "nodes": [
+          {
+            "id": "staff",
+            "status": "normal",
+            "pill": "66"
+          },
+          {
+            "id": "signup",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "draft>staff",
+            "status": "normal",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "The whole business is a funnel too",
+      "chapter": "how",
+      "body": [
+        "Dave McClure, an investor, named five stages for a whole business in 2007: Acquisition, Activation, Retention, Referral, Revenue. <span class=\"term\">AARRR</span> is read aloud as \"pirate metrics\".",
+        "Use it as a map, not a law. Your team works on Activation now. Retention, whether cafés keep using Shiftly, is the next lesson."
+      ],
+      "changes": [
+        "− Sign-up, Draft, Staff and Publish: we zoom out",
+        "+ Acquisition, Activation, Retention, Referral, Revenue"
+      ],
+      "scene": {
+        "caption": "Five stages from first visit to paying, with Activation in focus.",
+        "nodes": [
+          {
+            "id": "acq",
+            "x": 1.2,
+            "y": 1.4,
+            "label": "Acquisition",
+            "icon": "globe",
+            "kind": "data",
+            "shape": "token",
+            "status": "dim"
+          },
+          {
+            "id": "actv",
+            "x": 5.2,
+            "y": 1.4,
+            "label": "Activation",
+            "icon": "check",
+            "kind": "data",
+            "shape": "token",
+            "status": "active"
+          },
+          {
+            "id": "ret",
+            "x": 9.2,
+            "y": 1.4,
+            "label": "Retention",
+            "icon": "refresh",
+            "kind": "data",
+            "shape": "token"
+          },
+          {
+            "id": "ref",
+            "x": 9.2,
+            "y": 5.4,
+            "label": "Referral",
+            "icon": "link",
+            "kind": "data",
+            "shape": "token",
+            "status": "dim"
+          },
+          {
+            "id": "rev",
+            "x": 5.2,
+            "y": 5.4,
+            "label": "Revenue",
+            "icon": "money",
+            "kind": "data",
+            "shape": "token",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "from": "acq",
+            "to": "actv",
+            "status": "dim"
+          },
+          {
+            "from": "actv",
+            "to": "ret",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "ret",
+            "to": "ref",
+            "status": "dim"
+          },
+          {
+            "from": "ref",
+            "to": "rev",
+            "status": "dim"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Shiftly's funnel report",
+      "chapter": "example",
+      "body": [
+        "You turn the funnel into a one-page report. It states the group, the window and the unit, so anyone can rebuild the numbers.",
+        "It ends with a bet about why owners stall, and the next step. Omar (the product designer on your team) sketches \"publish first, invite staff after\"."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "onboarding-funnel-march.md",
+        "code": "Onboarding funnel: March trial group (150 cafés)\nWindow: 7 days from sign-up. Unit: café. Steps in order.\n\nStep                  Cafés  From previous  From start\n1 Signed up             150        –           100%\n2 Drafted a rota        120       80%           80%\n3 Added staff            66       55%           44%\n4 Published (activated)  54       82%           36%\n\nBiggest drop: 2 → 3 (54 cafés lost)\nBet: owners stall adding staff one by one by phone number.\nNext: 5 calls with owners who stalled at step 3.\nIdea to test: publish first, invite staff after (Omar).\nGuardrail: second rota published the next week.",
+        "caption": "Group, window and unit first; then the counts; then a bet and a next step."
+      },
+      "changes": [
+        "− Acquisition, Activation, Retention, Referral, Revenue",
+        "+ Sign-up, Draft, Staff and Publish return",
+        "+ Omar: the product designer, sketching a fix"
+      ],
+      "scene": {
+        "caption": "Omar's idea targets the step that loses the most.",
+        "nodes": [
+          {
+            "id": "signup",
+            "x": 0.8,
+            "y": 4.0,
+            "label": "Sign-up",
+            "icon": "user",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "150",
+            "status": "dim"
+          },
+          {
+            "id": "draft",
+            "x": 4.3,
+            "y": 4.0,
+            "label": "Draft",
+            "icon": "calendar",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "120"
+          },
+          {
+            "id": "staff",
+            "x": 7.8,
+            "y": 4.0,
+            "label": "Staff",
+            "icon": "users",
+            "kind": "data",
+            "shape": "tile",
+            "pill": {
+              "text": "66",
+              "tone": "bad"
+            },
+            "status": "active"
+          },
+          {
+            "id": "publish",
+            "x": 11.3,
+            "y": 4.0,
+            "label": "Publish",
+            "icon": "check",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "54",
+            "status": "dim"
+          },
+          {
+            "id": "omar",
+            "x": 7.8,
+            "y": 7.6,
+            "label": "Omar",
+            "icon": "pencil",
+            "kind": "client",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "from": "signup",
+            "to": "draft",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "draft",
+            "to": "staff",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "staff",
+            "to": "publish",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "omar",
+            "to": "staff",
+            "packet": {
+              "kind": "job"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A leaky funnel does not need more water",
+      "chapter": "watch-out",
+      "body": [
+        "Marco (the sales lead) has a faster idea: double the ads. But at 36%, 150 more trials bring about 54 more activated cafés and 96 more owners who give up.",
+        "Ad traffic is also often less ready than word of mouth, so the rate can fall. Fix the leak first: every later sign-up benefits from it, month after month."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "More sign-ups make a weak activation rate look like growth for a while. Watch the rate, not only the count."
+      },
+      "changes": [
+        "+ Marco: the sales lead, wants to double the ads",
+        "− Omar: his sketch is parked",
+        "~ Sign-up floods; Staff still leaks"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Pouring more trials in also pours more of them out.",
+        "remove": [
+          "omar"
+        ],
+        "nodes": [
+          {
+            "id": "marco",
+            "x": 0.8,
+            "y": 0.6,
+            "label": "Marco",
+            "icon": "handshake",
+            "kind": "external",
+            "status": "active"
+          },
+          {
+            "id": "signup",
+            "status": "warn"
+          },
+          {
+            "id": "staff",
+            "status": "error"
+          }
+        ],
+        "edges": [
+          {
+            "from": "marco",
+            "to": "signup",
+            "packet": {
+              "kind": "request",
+              "speed": "fast"
+            }
+          },
+          {
+            "id": "signup>draft",
+            "packet": {
+              "kind": "data",
+              "speed": "fast"
+            }
+          },
+          {
+            "id": "draft>staff",
+            "status": "error",
+            "packet": {
+              "kind": "error",
+              "speed": "fast"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: find the leak before you pour",
+      "chapter": "recap",
+      "body": [
+        "A funnel follows one group of new customers through ordered steps and counts them at each one. Its last step is activation, the closest action to the aha moment.",
+        "Compare each step with the one before to find the biggest leak, and fix it before buying more sign-ups. AARRR places that work inside the whole business."
+      ],
+      "changes": [
+        "− Marco: ads wait until the leak is fixed",
+        "~ Sign-up back to normal; Staff in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One funnel, one leak to fix, and the team knows which.",
+        "remove": [
+          "marco"
+        ],
+        "nodes": [
+          {
+            "id": "signup",
+            "status": "normal"
+          },
+          {
+            "id": "staff",
+            "status": "active"
+          },
+          {
+            "id": "publish",
+            "status": "ok"
+          }
+        ],
+        "edges": [
+          {
+            "id": "signup>draft",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "id": "draft>staff",
+            "status": "normal",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "A new funnel shows 200 sign-ups, 180 drafted rotas, 60 cafés with staff added, and 50 published rotas. Where do you look first?",
+      "options": [
+        {
+          "text": "Sign-ups: more cafés at the top means more at the bottom.",
+          "why": "More sign-ups also means more drop-outs at the same leak. The top is not where most cafés are lost here."
+        },
+        {
+          "text": "Staff to Publish, because it is the last step before activation.",
+          "why": "Being last does not make a step the worst. 50 of 60 is 83%, a small drop compared with the step before."
+        },
+        {
+          "text": "Draft to Staff, where 120 of 180 owners stop.",
+          "correct": true,
+          "why": "Two thirds of owners who start a rota never add staff. Compared step by step, that is by far the biggest leak."
+        }
+      ]
+    },
+    {
+      "question": "Lena counts last week's events per step for a quick funnel: 150 sign-ups, but 900 rota publishes. Something looks off. What is wrong?",
+      "options": [
+        {
+          "text": "It counts events from all cafés, including old customers who publish every week. A funnel follows one group of new cafés, counted once each.",
+          "correct": true,
+          "why": "Existing cafés publish too, and one café can publish many times. A funnel needs one starting group, ordered steps, a fixed window and a count of cafés."
+        },
+        {
+          "text": "Nothing: more publishes than sign-ups means activation is above 100%.",
+          "why": "A rate above 100% is a sign the counting is broken, not a success."
+        },
+        {
+          "text": "The events table is buggy; ask Lena to fix the logging.",
+          "why": "The logging may be fine. The problem is the question asked of it: events from different people in one week are not a funnel."
+        }
+      ]
+    },
+    {
+      "question": "You are choosing Shiftly's activation event. Which one fits best?",
+      "options": [
+        {
+          "text": "The owner logged in twice in the first week.",
+          "why": "Logging in shows interest, not value. An owner can log in twice, get stuck, and leave."
+        },
+        {
+          "text": "The owner published a first rota within 7 days, so staff can see their shifts.",
+          "correct": true,
+          "why": "It is the closest measurable action to the aha moment: the rota is live and staff stop texting. It is also strongly linked to paying."
+        },
+        {
+          "text": "The owner watched the full onboarding video.",
+          "why": "Watching a video is a step toward value at best. Many owners who never watch it still publish a rota and stay."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A <b>funnel</b> follows one group of new customers through ordered steps in a fixed window, counting customers, not events.",
+    "<b>Activation</b> is the measurable action closest to the <b>aha moment</b>, when the customer first feels the value. At Shiftly: a first rota published within 7 days.",
+    "Compare each step with the one before it. Fix the <b>biggest leak</b> first.",
+    "Do not pour more sign-ups into a leaky funnel: fixing the leak helps every later sign-up.",
+    "Dave McClure's <b>AARRR</b> (Acquisition, Activation, Retention, Referral, Revenue) is a map of where a piece of work sits in the business."
+  ]
+}

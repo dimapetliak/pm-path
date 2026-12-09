@@ -1,0 +1,312 @@
+{
+  "id": "managing-scope-and-deadlines",
+  "title": "Managing scope and deadlines",
+  "summary": "Week four of six, and payroll export is two weeks behind. You learn which levers really move a date, why you fix the time and flex the scope, and how to deliver bad news early.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "The <b>iron triangle</b>: scope, time and people, with quality in the middle",
+    "Why adding people or overtime rarely saves a late project",
+    "How to <b>fix the time and flex the scope</b>, with options",
+    "How to tell people early, and why <b>hero mode</b> backfires"
+  ],
+  "glossary": {
+    "iron triangle": "The old project rule that scope, time and people are linked: fix two and the third has to move, or quality pays.",
+    "Brooks's law": "Fred Brooks' observation that adding people to a late software project makes it later.",
+    "hero mode": "When a team hits a date through nights, weekends and skipped checks instead of changing the plan.",
+    "employee ID": "The number a payroll tool uses to know which person a row of hours belongs to."
+  },
+  "metrics": [
+    { "id": "left", "label": "Weeks to trial", "icon": "calendar" },
+    { "id": "work", "label": "Work left", "icon": "list", "unit": "weeks" },
+    { "id": "over", "label": "Overtime", "icon": "clock", "unit": "h/week" }
+  ],
+  "steps": [
+    {
+      "title": "Week four of six, on track",
+      "chapter": "setup",
+      "body": [
+        "Payroll export is in week four of its six-week plan. Rosa's café uses the skeleton every payday. Bean & Co's trial starts in three weeks, and Marco (sales lead) has the date in his deal.",
+        "Lena (engineering lead) reports three weeks of work left in the Backlog. Priya (Head of Product, your manager) is relaxed."
+      ],
+      "metrics": {
+        "left": 3,
+        "work": { "value": 3, "tone": "good" },
+        "over": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "caption": "Marco and Priya on one side of you, Lena and the work on the other.",
+        "nodes": [
+          { "id": "marco", "x": 1.8, "y": 4.0, "label": "Marco", "icon": "handshake", "kind": "external" },
+          { "id": "you", "x": 5.6, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "lena", "x": 9.4, "y": 4.0, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "priya", "x": 5.6, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" },
+          { "id": "backlog", "x": 9.4, "y": 7.4, "label": "Backlog", "icon": "list", "kind": "data" }
+        ],
+        "edges": [
+          { "from": "lena", "to": "you", "packet": { "kind": "data", "speed": "slow" } },
+          { "from": "backlog", "to": "lena", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Two weeks of surprise",
+      "chapter": "problem",
+      "body": [
+        "Lena tests the chain export with Bean & Co's payroll tool. It rejects every row: it needs each person's <span class=\"term\">employee ID</span>, and Shiftly does not store one.",
+        "Adding IDs to profiles, imports and the export is two more weeks. Five weeks of work, three weeks to the trial."
+      ],
+      "changes": [
+        "~ Lena error: the chain export is rejected",
+        "~ Backlog grows: employee IDs added",
+        "~ Work left 3 → 5 weeks"
+      ],
+      "metrics": {
+        "work": { "value": 5, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "One test against a real payroll tool turns three weeks into five.",
+        "nodes": [
+          { "id": "lena", "status": "error" },
+          { "id": "backlog", "status": "warn", "pill": { "text": "+2 weeks", "tone": "bad" } }
+        ],
+        "edges": [
+          { "id": "lena>you", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "The iron triangle: something has to move",
+      "chapter": "idea",
+      "body": [
+        "Project managers call it the <span class=\"term\">iron triangle</span>: scope, time and people are linked. When work grows, one of them must give. If none does, quality gives instead, quietly.",
+        "So the real question is not \"how do we keep everything?\" It is \"which side moves?\" That is a product decision, and it is yours to make with the team."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "A full suitcase and a fixed flight: you can take a bigger bag, pack less, or sit on the lid. Sitting on the lid is how zips break."
+      },
+      "changes": [
+        "~ Lena back to normal; You active: a choice to make",
+        "~ Backlog back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The problem lands on you as a choice, not a disaster.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "you", "status": "active" },
+          { "id": "backlog", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "lena>you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "More people, more hours: both backfire",
+      "chapter": "how",
+      "body": [
+        "Priya offers two engineers from another team. In <em>The Mythical Man-Month</em>, Fred Brooks warned that adding people to a late software project makes it later: <span class=\"term\">Brooks's law</span>. New people need onboarding, and the work does not split cleanly.",
+        "Overtime looks cheaper and is not. Tired people write payroll bugs."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: work harder and catch up quietly. PM instinct: treat the slip as information. Change the plan in the open instead of asking people to absorb it."
+      },
+      "changes": [
+        "~ You back to normal; Priya active: offers more people",
+        "+ Arrow Priya → You: an offer of two engineers"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "More people is the obvious lever, and usually the wrong one this late.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "priya", "status": "active" }
+        ],
+        "edges": [
+          { "from": "priya", "to": "you", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Fix the time, flex the scope",
+      "chapter": "how",
+      "body": [
+        "The trial date is real, so time is fixed. Scope moves. You ask Lena for options, not a new estimate. Option one: Bean & Co uploads a spreadsheet of IDs once, instead of IDs in every profile. One week, not two.",
+        "Option two: the second payroll format moves after the trial. Together, the work fits again."
+      ],
+      "changes": [
+        "~ Priya and her arrow back in the background",
+        "~ Lena and Backlog active",
+        "~ Backlog: ID upload in, second format out",
+        "~ Work left 5 → 3 weeks"
+      ],
+      "metrics": {
+        "work": { "value": 3, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Options come back from Lena; the Backlog reshapes to fit the date.",
+        "nodes": [
+          { "id": "priya", "status": "normal" },
+          { "id": "lena", "status": "active" },
+          { "id": "backlog", "status": "active", "pill": { "text": "fits 3 wks", "tone": "good" } }
+        ],
+        "edges": [
+          { "id": "priya>you", "status": "dim", "packet": false },
+          { "id": "lena>you", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Tell people the day you know",
+      "chapter": "how",
+      "body": [
+        "You tell Marco and Priya the same afternoon, not the week before the trial. Early bad news gives them choices: Marco can reset Bean & Co's expectations while there is still time.",
+        "Say what changed, what it means, the options, and what you recommend. Then Marco tells Bean & Co (the chain in his deal) himself."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Nobody remembers a slip announced early with a plan. Everyone remembers a surprise announced late."
+      },
+      "changes": [
+        "~ Lena and Backlog back to normal; Marco active",
+        "+ Arrows You → Marco and You → Priya: the update"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The news goes out the same day, with options attached.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "backlog", "status": "normal" },
+          { "id": "marco", "status": "active" }
+        ],
+        "remove": ["priya>you"],
+        "edges": [
+          { "id": "lena>you", "packet": { "kind": "data", "speed": "slow" } },
+          { "from": "you", "to": "marco", "packet": { "kind": "response" } },
+          { "from": "you", "to": "priya", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "The update you send",
+      "chapter": "example",
+      "body": [
+        "Here is the message. It is short, leads with the news, and ends with a decision and a date for the next update.",
+        "Marco is not thrilled, but he can work with it. Bean & Co's head office agrees to one ID upload; they had the list already."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "payroll-update-week-4.md",
+        "code": "Payroll export: trial date holds, scope changes\n\nWhat changed  Bean & Co's payroll tool needs employee\n              IDs. Shiftly has none. +2 weeks of work.\nImpact        Full plan no longer fits before the trial.\nOptions       A) Move the trial 2 weeks\n              B) Keep the date: one-time ID upload;\n                 second payroll format after the trial\nDecision      B. Chain export with IDs is in the trial.\nNot cut       Correct hours, tests, legal review.\nNext update   Friday, after Bean & Co tries the upload.",
+        "caption": "News first, options second, decision and next date last."
+      },
+      "changes": [
+        "~ Marco ok: he has a plan he can sell",
+        "~ Priya ok: she knows before anyone asks"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Marco and Priya both have what they need to act.",
+        "nodes": [
+          { "id": "marco", "status": "ok" },
+          { "id": "priya", "status": "ok" }
+        ]
+      }
+    },
+    {
+      "title": "The trap: hero mode",
+      "chapter": "watch-out",
+      "body": [
+        "The alternative was <span class=\"term\">hero mode</span>: say nothing, keep all the scope, and let the team work nights and weekends to make it. It might even work once.",
+        "But it hides the real cost, teaches everyone that dates are free, and the next plan starts from a tired team and a payroll bug nobody had time to catch."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Every hero sprint turns a planning problem into a people problem. Celebrate the plan that changed in time, not the weekend that saved it."
+      },
+      "changes": [
+        "~ Lena error and Backlog warn: everything kept, nights added",
+        "~ Overtime 0 → 15 h/week"
+      ],
+      "metrics": {
+        "over": { "value": 15, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "In hero mode the plan never changes; the team absorbs the slip.",
+        "nodes": [
+          { "id": "lena", "status": "error" },
+          { "id": "backlog", "status": "warn", "pill": { "text": "all scope", "tone": "bad" } }
+        ],
+        "edges": [
+          { "id": "backlog>lena", "packet": { "kind": "job", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: move scope, early and in the open",
+      "chapter": "recap",
+      "body": [
+        "A real payroll tool added two weeks of work. The iron triangle says something must move. More people and overtime backfire, so you fixed the date and flexed scope with Lena's options.",
+        "Then you told Marco and Priya the same day, with options and a recommendation."
+      ],
+      "changes": [
+        "~ Lena and Backlog back to normal",
+        "~ Overtime 15 → 0 h/week: the plan you chose"
+      ],
+      "metrics": {
+        "over": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The plan changed, so the team did not have to break.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "backlog", "status": "normal", "pill": { "text": "fits 3 wks", "tone": "good" } }
+        ],
+        "edges": [
+          { "id": "backlog>lena", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Week four of six: Lena says the chain export needs two more weeks. The trial date is in Marco's contract. What do you do first?",
+      "options": [
+        { "text": "Ask Lena for ways to cut or simplify scope so the date holds.", "correct": true, "why": "The date is fixed, so scope is the lever. Options from the person who owns the how give you something real to decide on." },
+        { "text": "Wait a week in case the team catches up.", "why": "Waiting removes options. Marco loses the time he needs to reset expectations." },
+        { "text": "Ask Priya for two more engineers.", "why": "Brooks's law: new people this late need onboarding and usually slow the work down." }
+      ]
+    },
+    {
+      "question": "You need to tell Marco about the slip. Which message is best?",
+      "options": [
+        { "text": "\"Small hiccup on payroll, nothing to worry about yet.\"", "why": "It hides the news, so Marco cannot act. When the truth comes out later, trust drops." },
+        { "text": "\"Engineering underestimated. Not my call, sorry.\"", "why": "Blaming the team damages trust inside and out, and still gives Marco no plan." },
+        { "text": "\"Bean & Co's tool needs employee IDs: +2 weeks. We keep the date with a one-time ID upload; the second format moves after the trial. Next update Friday.\"", "correct": true, "why": "What changed, the impact, the decision and the next date. Marco can take that straight to Bean & Co." }
+      ]
+    },
+    {
+      "question": "The team offers to work two weekends so nothing has to be cut. They seem keen. What do you say?",
+      "options": [
+        { "text": "Accept with thanks: it is their choice, and the trial matters.", "why": "That is hero mode. It hides the cost, raises the risk of payroll bugs, and sets the next plan up the same way." },
+        { "text": "Thank them, and cut scope instead so the plan fits normal hours.", "correct": true, "why": "Scope is the honest lever. A rested team ships fewer bugs, and the date stays credible next time." },
+        { "text": "Accept, but only for the engineers who volunteer.", "why": "Still hero mode, and it quietly pressures everyone else. The plan should fit without it." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "The <b>iron triangle</b>: scope, time and people are linked. If none moves, quality pays quietly.",
+    "Adding people late slows things down (<b>Brooks's law</b>), and overtime breeds bugs.",
+    "When the date matters, <b>fix the time and flex the scope</b>. Ask the team for options, not a new estimate.",
+    "Share bad news <b>the day you know</b>: what changed, impact, options, recommendation, next update.",
+    "Avoid <b>hero mode</b>. Celebrate the plan that changed in time, not the weekend that saved it."
+  ]
+}

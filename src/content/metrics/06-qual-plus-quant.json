@@ -1,0 +1,682 @@
+{
+  "id": "qual-plus-quant",
+  "title": "Numbers plus conversations",
+  "summary": "The data says small cafés skip swaps. Calls say why, the data sizes what the calls found, and a weekly review makes the habit stick.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "What numbers can tell you (what, how many) and what only people can (why)",
+    "How to go from a number to a call list, and from a story back to a number",
+    "How <b>triangulation</b> across data, calls and Support builds confidence",
+    "How to run a 30-minute <b>weekly metrics review</b>"
+  ],
+  "glossary": {
+    "triangulation": "Checking a finding against several independent sources, such as usage data, customer calls and support tickets, and trusting it more when they agree."
+  },
+  "metrics": [
+    {
+      "id": "swaps",
+      "label": "Swap share",
+      "icon": "refresh",
+      "unit": "%"
+    },
+    {
+      "id": "small",
+      "label": "Small cafés",
+      "icon": "user",
+      "unit": "%"
+    },
+    {
+      "id": "agree",
+      "label": "Sources agree",
+      "icon": "check",
+      "unit": "of 3"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Numbers in, complaints in, calls to make",
+      "chapter": "setup",
+      "body": [
+        "Three sources reach you, the PM, every week. Analytics (Shiftly's usage dashboards) shows what cafés do. Support (the team that answers customers) forwards complaints. Cafés, the 1,200 paying customers, are a phone call away.",
+        "Today 31% of swaps happen in the app. Among small cafés, under 10 staff, it is 15%."
+      ],
+      "metrics": {
+        "swaps": 31,
+        "small": 15,
+        "agree": 0
+      },
+      "scene": {
+        "caption": "Data, complaints and customers all reach you.",
+        "nodes": [
+          {
+            "id": "analytics",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Analytics",
+            "icon": "chart",
+            "kind": "data"
+          },
+          {
+            "id": "you",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          },
+          {
+            "id": "cafes",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Cafés",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd"
+          },
+          {
+            "id": "support",
+            "x": 6.0,
+            "y": 0.6,
+            "label": "Support",
+            "icon": "chat",
+            "kind": "external"
+          }
+        ],
+        "edges": [
+          {
+            "from": "analytics",
+            "to": "you",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "support",
+            "to": "you",
+            "packet": {
+              "kind": "error",
+              "speed": "slow"
+            }
+          },
+          {
+            "from": "cafes",
+            "to": "you",
+            "style": "dashed"
+          }
+        ]
+      }
+    },
+    {
+      "title": "The data says what, and nothing more",
+      "chapter": "problem",
+      "body": [
+        "Small cafés use swaps far less, and the number slipped last quarter. Lena (the engineering lead on your team) is ready to build a swap reminder for them.",
+        "But nobody knows <b>why</b> small cafés skip swaps. A reminder is a guess. If the reason is something else, the team spends a month and the number stays at 15%."
+      ],
+      "changes": [
+        "+ Lena: the engineering lead, ready to build a reminder",
+        "~ Small cafés 15%: flagged, cause unknown"
+      ],
+      "metrics": {
+        "small": {
+          "value": 15,
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A build plan rests on a number with no reason attached.",
+        "nodes": [
+          {
+            "id": "lena",
+            "x": 7.8,
+            "y": 7.4,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server",
+            "status": "warn"
+          },
+          {
+            "id": "you",
+            "status": "warn"
+          }
+        ],
+        "edges": [
+          {
+            "from": "you",
+            "to": "lena",
+            "status": "warn",
+            "packet": {
+              "kind": "job"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Numbers say what; people say why",
+      "chapter": "idea",
+      "body": [
+        "Quantitative data, the numbers, tells you <b>what</b> happens and <b>how many</b>. Qualitative data, from conversations and observation, tells you <b>why</b>.",
+        "Neither is enough alone. Numbers without reasons lead to guessed fixes. Stories without numbers lead to building for the loudest café. You use each for its own job."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: trust the logs, distrust anecdotes. PM instinct: logs show where to look and how big it is; conversations explain the cause. A fix needs both."
+      },
+      "changes": [
+        "~ Analytics labelled what; Cafés labelled why",
+        "~ Lena paused; Support dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Two kinds of evidence, each answering its own question.",
+        "nodes": [
+          {
+            "id": "lena",
+            "status": "dim"
+          },
+          {
+            "id": "support",
+            "status": "dim"
+          },
+          {
+            "id": "you",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "you>lena",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "support>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "analytics>you",
+            "label": "what"
+          },
+          {
+            "id": "cafes>you",
+            "label": "why",
+            "style": "solid",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "From a number to a conversation",
+      "chapter": "how",
+      "body": [
+        "Use the data to choose whom to call. With Omar (the product designer on your team) you call six small-café owners with low swap use, and ask about the last swap.",
+        "Four say staff swap face to face at the counter, with the owner on shift. Nothing hurts. Two say staff never saw the owner's approval, so swaps fell through."
+      ],
+      "changes": [
+        "+ Omar: the product designer, joins the calls",
+        "~ Cafés active: six owner calls"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The segment the data flagged becomes the call list.",
+        "nodes": [
+          {
+            "id": "omar",
+            "x": 4.2,
+            "y": 7.4,
+            "label": "Omar",
+            "icon": "pencil",
+            "kind": "client",
+            "status": "active"
+          },
+          {
+            "id": "cafes",
+            "status": "active",
+            "pill": "6 calls"
+          },
+          {
+            "id": "analytics",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "id": "analytics>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "omar",
+            "to": "you",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "From a story back to a number",
+      "chapter": "how",
+      "body": [
+        "Two owners is a clue, not a size. So you go back to Analytics: how many staff at small cafés have push notifications off? 38%, against 20% at larger cafés.",
+        "Now the story has a size. And the other finding matters too: for most small cafés, a low swap number is not a problem to fix."
+      ],
+      "changes": [
+        "~ Analytics active: sizing what the calls found",
+        "~ Cafés and Omar back to normal",
+        "~ Small cafés: low use is mostly fine"
+      ],
+      "metrics": {
+        "small": {
+          "value": 15,
+          "tone": "neutral"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The calls raised a question; the data sizes it.",
+        "nodes": [
+          {
+            "id": "analytics",
+            "status": "active",
+            "pill": "38% push off"
+          },
+          {
+            "id": "cafes",
+            "status": "normal"
+          },
+          {
+            "id": "omar",
+            "status": "normal"
+          }
+        ],
+        "edges": [
+          {
+            "id": "analytics>you",
+            "status": "normal",
+            "packet": {
+              "kind": "data",
+              "direction": "both",
+              "returns": "request"
+            }
+          },
+          {
+            "id": "omar>you",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "Triangulate: three sources, one story",
+      "chapter": "how",
+      "body": [
+        "A third source helps. Support finds 22 tickets last month about approvals staff never saw. Calls, data and tickets now point the same way.",
+        "That is <span class=\"term\">triangulation</span>: checking a finding against independent sources. When they agree, act with more confidence. When they disagree, that gap is the next thing to dig into."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Different sources fail differently. Support over-hears angry cafés, calls hear a few, data misses reasons. Where all three overlap is where you can trust the finding most."
+      },
+      "changes": [
+        "~ Support active: 22 tickets on missed approvals",
+        "~ Analytics pill cleared",
+        "~ Sources agree 0 → 3 of 3"
+      ],
+      "metrics": {
+        "agree": {
+          "value": 3,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Three independent sources point at the same cause.",
+        "nodes": [
+          {
+            "id": "support",
+            "status": "active"
+          },
+          {
+            "id": "analytics",
+            "pill": null
+          },
+          {
+            "id": "cafes",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "support>you",
+            "status": "normal",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "id": "analytics>you",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Make it a weekly habit",
+      "chapter": "how",
+      "body": [
+        "One good investigation is luck; a weekly rhythm is a habit. Every Monday, you, Lena and Omar spend 30 minutes on the same few numbers, always in the same order, each against its target.",
+        "For each move, write a guess why and one question for this week's calls. Amazon's well-known Weekly Business Review works on the same idea."
+      ],
+      "changes": [
+        "− Analytics, Cafés and Support: we zoom into the meeting",
+        "+ Review: a 30-minute Monday meeting",
+        "~ Lena and Omar back, in the review"
+      ],
+      "scene": {
+        "caption": "The same numbers, the same people, every Monday.",
+        "nodes": [
+          {
+            "id": "you",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          },
+          {
+            "id": "review",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "Review",
+            "icon": "clock",
+            "kind": "data",
+            "shape": "stack",
+            "status": "active",
+            "pill": "Mon 30 min"
+          },
+          {
+            "id": "lena",
+            "x": 9.8,
+            "y": 2.2,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server"
+          },
+          {
+            "id": "omar",
+            "x": 9.8,
+            "y": 5.8,
+            "label": "Omar",
+            "icon": "pencil",
+            "kind": "client"
+          }
+        ],
+        "edges": [
+          {
+            "from": "you",
+            "to": "review",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "review",
+            "to": "lena",
+            "packet": {
+              "kind": "response"
+            }
+          },
+          {
+            "from": "review",
+            "to": "omar",
+            "packet": {
+              "kind": "response"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Shiftly's Monday review page",
+      "chapter": "example",
+      "body": [
+        "Here is this week's page. The north star, team-run weeks, sits at the top, as set in the Strategy module. Each row has a target, last week and this week.",
+        "The note column links numbers to calls. The page ends with one question and one decision, each with an owner. No decision, no meeting next week."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "weekly-review.md",
+        "code": "Weekly metrics review: Monday 9:30, 30 min\nWho: you, Lena, Omar. Same numbers, same order, every week.\n\nNumber               Target  Last wk  This wk  Note\nTeam-run weeks          600      521      528  north star\nSwap share (in app)     60%      31%      32%\nSmall-café swap share   n/a      15%      15%  calls: fine\nApprovals missed (tix)  <10       22       19  push prompt\nActivation (7 days)     45%      36%      38%  test running\n\nWhat moved, and our best guess why (2 lines max):\n  Activation +2: noise until the test ends; do not act.\nQuestion for this week's calls:\n  Do staff who turn push on keep it on after a month?\nDecisions / owners: push prompt to 50 cafés (Lena)",
+        "caption": "Same rows every week, a short why, one question for the calls, decisions with owners."
+      },
+      "changes": [
+        "~ Review: this week's page filled in",
+        "~ Lena owns the push prompt test"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The review ends with a decision and an owner.",
+        "nodes": [
+          {
+            "id": "review",
+            "status": "ok"
+          },
+          {
+            "id": "lena",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "review>lena",
+            "packet": {
+              "kind": "job"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Six calls are not a percentage",
+      "chapter": "watch-out",
+      "body": [
+        "The tempting slide for Priya (Head of Product, your manager): \"67% of small cafés don't need swaps.\" That was four of six owners you picked yourself.",
+        "Report calls as what they are: \"4 of 6 owners we called\". Use them for reasons, not rates. And quote the call that surprised you, not only the one that backs your plan."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Cherry-picking quotes is the qualitative version of peeking: you keep looking until the evidence agrees with you. Share the calls that disagree too."
+      },
+      "changes": [
+        "− Review, Lena and Omar",
+        "+ Cafés: the six owners you called",
+        "+ Priya: Head of Product, your manager"
+      ],
+      "scene": {
+        "caption": "Six calls dressed up as a market statistic.",
+        "nodes": [
+          {
+            "id": "cafes",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Cafés",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd",
+            "pill": "6 calls"
+          },
+          {
+            "id": "you",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person",
+            "status": "warn"
+          },
+          {
+            "id": "priya",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Priya",
+            "icon": "graduation-cap",
+            "kind": "neutral"
+          }
+        ],
+        "edges": [
+          {
+            "from": "cafes",
+            "to": "you",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "you",
+            "to": "priya",
+            "status": "error",
+            "packet": {
+              "kind": "error"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: what from data, why from people",
+      "chapter": "recap",
+      "body": [
+        "Numbers show what happens and how much; conversations show why. Let data pick whom to call, then size what calls reveal. Trust findings most where independent sources agree.",
+        "Keep it going with a 30-minute weekly review: the same numbers, a guess why, a question for calls, and a decision with an owner."
+      ],
+      "changes": [
+        "+ Analytics and Support: back as sources",
+        "~ You and Priya: evidence goes up as it really is"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Data, calls and tickets combine into one honest story.",
+        "nodes": [
+          {
+            "id": "you",
+            "status": "ok"
+          },
+          {
+            "id": "analytics",
+            "x": 6.0,
+            "y": 0.6,
+            "label": "Analytics",
+            "icon": "chart",
+            "kind": "data"
+          },
+          {
+            "id": "support",
+            "x": 6.0,
+            "y": 7.4,
+            "label": "Support",
+            "icon": "chat",
+            "kind": "external"
+          }
+        ],
+        "edges": [
+          {
+            "id": "you>priya",
+            "status": "normal",
+            "packet": {
+              "kind": "response"
+            }
+          },
+          {
+            "from": "analytics",
+            "to": "you",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "support",
+            "to": "you",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Activation dropped from 36% to 30% over two weeks. What is your first move?",
+      "options": [
+        {
+          "text": "Call five owners who signed up recently and stalled, and ask them to walk you through their first days.",
+          "why": "Calls explain why, but first check whether the drop is real and where it sits. Otherwise you may be calling the wrong owners about noise."
+        },
+        {
+          "text": "Check the funnel by step and by segment to see where and for whom it dropped, then call owners from that group.",
+          "correct": true,
+          "why": "Data first narrows down the what and the who; calls then explain the why. Each source does the job it is good at."
+        },
+        {
+          "text": "Ask Lena to roll back last week's release.",
+          "why": "That is a guessed fix. The release may have nothing to do with it, and you would learn nothing about the cause."
+        }
+      ]
+    },
+    {
+      "question": "In three calls, owners complain that the phone app is slow to load. What do you do next?",
+      "options": [
+        {
+          "text": "Put \"app performance\" at the top of the roadmap: customers said it.",
+          "why": "Three calls show the problem exists, not how common or how costly it is. Size it before you reorder the roadmap."
+        },
+        {
+          "text": "Ignore it; three calls are anecdotes.",
+          "why": "Anecdotes are exactly where hypotheses come from. Dismissing them throws away the why."
+        },
+        {
+          "text": "Check load-time data and Support tickets to see how many cafés are affected, and how badly.",
+          "correct": true,
+          "why": "Go from story to number: size what the calls found, and triangulate with a second source before deciding."
+        }
+      ]
+    },
+    {
+      "question": "Your weekly metrics review has turned into a 60-minute tour of 25 charts, and nothing gets decided. What do you change?",
+      "options": [
+        {
+          "text": "Cut it to the same 4-6 numbers against targets, a short why for each move, one question for calls, and decisions with owners.",
+          "correct": true,
+          "why": "A review is for deciding and learning, not for viewing charts. A fixed short list makes changes visible week to week."
+        },
+        {
+          "text": "Add more charts so nothing is missed.",
+          "why": "More charts make it harder to see what moved. The meeting already fails because nothing stands out."
+        },
+        {
+          "text": "Cancel it and check dashboards on your own.",
+          "why": "You lose the shared view with Lena and Omar, and the habit of turning numbers into questions and decisions."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Numbers</b> tell you what happens and how many; <b>conversations</b> tell you why. Use each for its own job.",
+    "Go both ways: let data choose whom to call, then go back to data to <b>size</b> what the calls found.",
+    "<b>Triangulate</b>: trust a finding most when data, calls and Support tickets agree; dig where they disagree.",
+    "Report calls as counts (\"4 of 6 owners we called\"), not percentages, and share the quotes that disagree with you.",
+    "Hold a 30-minute <b>weekly metrics review</b>: the same few numbers against targets, a guess why, one question for calls, and decisions with owners."
+  ]
+}

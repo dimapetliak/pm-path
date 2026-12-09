@@ -1,0 +1,340 @@
+{
+  "id": "rice-and-ice",
+  "title": "RICE and ICE scoring",
+  "summary": "Score three real Shiftly candidates with RICE and ICE, and learn what a score is good for, and how it gets gamed.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "How Intercom's <b>RICE</b> score works: reach, impact, confidence, effort",
+    "How the quicker <b>ICE</b> score works, and when to use it",
+    "What a score is for: making assumptions visible, not making the decision",
+    "How scores get gamed, and how to keep them honest"
+  ],
+  "glossary": {
+    "RICE": "A scoring method from Intercom: reach times impact times confidence, divided by effort.",
+    "reach": "How many customers an item will touch in a set period, such as cafés per quarter.",
+    "impact": "How much an item moves the goal for each customer it reaches, on a small fixed scale.",
+    "confidence": "How sure you are about your reach and impact numbers, as a percentage.",
+    "person-month": "One person working for one month; RICE uses it to size effort.",
+    "ICE": "A quicker score: impact, confidence and ease, each rated 1 to 10 and multiplied.",
+    "false precision": "Showing a number with more exactness than the guesses behind it can support."
+  },
+  "metrics": [
+    { "id": "copy", "label": "Copy fix", "icon": "refresh" },
+    { "id": "payroll", "label": "Payroll link", "icon": "money" },
+    { "id": "ai", "label": "AI beta", "icon": "sparkle" }
+  ],
+  "steps": [
+    {
+      "title": "Three candidates, one team",
+      "chapter": "setup",
+      "body": [
+        "Three items made your shortlist: the copy-last-week fix, a live payroll link to the most common payroll provider, and the AI scheduling beta.",
+        "You also have Analytics (Shiftly's usage data and dashboards). None of the three has a score yet; the tiles above will hold each one's score."
+      ],
+      "metrics": {
+        "copy": "unscored",
+        "payroll": "unscored",
+        "ai": "unscored"
+      },
+      "scene": {
+        "caption": "Three candidate items, you, and the usage data you can check them against.",
+        "nodes": [
+          { "id": "copy", "x": 2.0, "y": 1.0, "label": "Copy fix", "icon": "refresh", "kind": "data", "shape": "tile" },
+          { "id": "payroll", "x": 2.0, "y": 3.6, "label": "Payroll link", "icon": "money", "kind": "data", "shape": "tile" },
+          { "id": "ai", "x": 2.0, "y": 6.2, "label": "AI beta", "icon": "sparkle", "kind": "data", "shape": "tile" },
+          { "id": "you", "x": 6.0, "y": 3.6, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "analytics", "x": 10.0, "y": 3.6, "label": "Analytics", "icon": "chart", "kind": "data" }
+        ],
+        "edges": [
+          { "from": "copy", "to": "you" },
+          { "from": "payroll", "to": "you" },
+          { "from": "ai", "to": "you" }
+        ]
+      }
+    },
+    {
+      "title": "Every champion is sure",
+      "chapter": "problem",
+      "body": [
+        "Each item has a champion. Support says the copy fix is obvious. Marco says payroll wins Bean & Co. Priya says AI is where the market is going.",
+        "All three are smart and all three are sure. Without a shared way to compare, the meeting ends with whoever argues longest."
+      ],
+      "changes": [
+        "~ All three items warn: each one pulled hard",
+        "~ Arrows into You: requests arriving fast"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Three items pull at you with equal force.",
+        "nodes": [
+          { "id": "copy", "status": "warn" },
+          { "id": "payroll", "status": "warn" },
+          { "id": "ai", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "copy>you", "packet": { "kind": "request", "speed": "fast" } },
+          { "id": "payroll>you", "packet": { "kind": "request", "speed": "fast" } },
+          { "id": "ai>you", "packet": { "kind": "request", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "A score puts the guesses on the table",
+      "chapter": "idea",
+      "body": [
+        "Intercom's product team published <span class=\"term\">RICE</span>: <b>reach × impact × confidence ÷ effort</b>. Value per unit of work, adjusted for how sure you are.",
+        "The point is not the number. The point is that each opinion turns into four guesses people can see and challenge: \"you say 600 cafés; where is that from?\""
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "A score is like a code review for an opinion. The reasoning gets written down, so others can spot the bug in it."
+      },
+      "changes": [
+        "~ Items back to normal; arrows calm",
+        "~ You active",
+        "+ Arrow Analytics → You: evidence for each guess"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Opinions become guesses you can check against the data.",
+        "nodes": [
+          { "id": "copy", "status": "normal" },
+          { "id": "payroll", "status": "normal" },
+          { "id": "ai", "status": "normal" },
+          { "id": "you", "status": "active" }
+        ],
+        "edges": [
+          { "id": "copy>you", "packet": false },
+          { "id": "payroll>you", "packet": false },
+          { "id": "ai>you", "packet": false },
+          { "from": "analytics", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Reach: how many cafés, this quarter",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Reach</span> counts customers touched in a fixed period. Analytics shows 600 cafés build their rota from scratch each week: the copy fix reaches them.",
+        "About 250 cafés use the payroll provider, plus Bean & Co's 30: 280. The AI beta is capped at 30 cafés this quarter, so its reach is 30, not 1,200."
+      ],
+      "changes": [
+        "~ Copy fix, Payroll link, AI beta: reach shown on each"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Each item gets one number: cafés touched this quarter.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "copy", "pill": "600 cafés" },
+          { "id": "payroll", "pill": "280 cafés" },
+          { "id": "ai", "pill": "30 cafés" }
+        ]
+      }
+    },
+    {
+      "title": "Impact and confidence: labeled guesses",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Impact</span> uses Intercom's fixed scale: 3 massive, 2 high, 1 medium, 0.5 low, 0.25 minimal. <span class=\"term\">Confidence</span> is 100%, 80% or 50%.",
+        "Copy fix: 1 and 80% (Omar watched 3 of 3 owners miss the button). Payroll: 2 and 80% (4 of 5 owners raised it). AI beta: 3 and 50%: big if it works, little evidence yet."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Write the evidence next to every confidence number. \"80% because 4 of 5 owners asked\" can be challenged; \"80% because I feel it\" cannot."
+      },
+      "changes": [
+        "~ Pills: impact × confidence on each item"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Two more guesses per item, each with its evidence.",
+        "nodes": [
+          { "id": "copy", "pill": "1 × 80%" },
+          { "id": "payroll", "pill": "2 × 80%" },
+          { "id": "ai", "pill": "3 × 50%" }
+        ]
+      }
+    },
+    {
+      "title": "Effort from Lena, then divide",
+      "chapter": "how",
+      "body": [
+        "Effort comes from Lena (the engineering lead), in <span class=\"term\" data-term=\"person-month\">person-months</span>: copy fix 1, payroll link 3, AI beta 6.",
+        "Now divide. Copy fix: 600 × 1 × 0.8 ÷ 1 = 480. Payroll: 280 × 2 × 0.8 ÷ 3 ≈ 149. AI beta: 30 × 3 × 0.5 ÷ 6 ≈ 8."
+      ],
+      "changes": [
+        "+ Lena: the engineering lead, sizes the effort",
+        "~ Copy fix unscored → 480",
+        "~ Payroll link unscored → 149",
+        "~ AI beta unscored → 8"
+      ],
+      "metrics": {
+        "copy": { "value": 480, "tone": "good" },
+        "payroll": 149,
+        "ai": { "value": 8, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Lena's estimates turn three guesses into three scores.",
+        "nodes": [
+          { "id": "lena", "x": 6.0, "y": 7.4, "label": "Lena", "icon": "code", "kind": "server", "status": "active" },
+          { "id": "copy", "pill": "1 p-month" },
+          { "id": "payroll", "pill": "3 p-months" },
+          { "id": "ai", "pill": "6 p-months" }
+        ],
+        "edges": [
+          { "from": "you", "to": "lena", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "ICE: the quicker cousin",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">ICE</span>, popularized by growth teams around Sean Ellis, rates impact, confidence and ease from 1 to 10 and multiplies them. No reach, no units.",
+        "It takes minutes, so it suits ranking many small experiments. Copy fix: 6 × 8 × 9 = 432. The price is vaguer numbers, so treat the gaps between scores with care."
+      ],
+      "changes": [
+        "~ Lena back to normal",
+        "~ Copy fix active, pill: its ICE score, 432",
+        "~ Payroll link and AI beta: pills cleared"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Same item, a faster and rougher score.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "copy", "status": "active", "pill": "ICE 432" },
+          { "id": "payroll", "pill": null },
+          { "id": "ai", "pill": null }
+        ],
+        "edges": [
+          { "id": "you>lena", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "The sheet you bring to planning",
+      "chapter": "example",
+      "body": [
+        "You share one sheet with Priya, Lena and Omar. Every number has its source, and the decision line says where you did not follow the score.",
+        "The AI beta scores lowest and still makes the plan: it is a learning bet against the rival's launch, kept small on purpose."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "q2-rice.md",
+        "code": "Item          Reach  Impact Conf  Effort  RICE\nCopy fix        600    1    80%     1     480\nPayroll link    280    2    80%     3     149\nAI beta          30    3    50%     6       8\n\nSources\n  Reach: Analytics, cafés per quarter\n  Conf: Omar's test 3/3; owner calls 4/5;\n        AI: no evidence yet\n  Effort: Lena, person-months, ±50%\n\nDecision: copy fix, then payroll link.\nAI beta goes in anyway, capped at 30 cafés:\na strategic bet to learn, not a score win.",
+        "caption": "The score informs the decision; the decision line says where judgment overrode it."
+      },
+      "changes": [
+        "~ All three items: RICE scores on their pills",
+        "~ Copy fix ok; Payroll link and AI beta active"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Three scored items, and one written decision.",
+        "nodes": [
+          { "id": "copy", "status": "ok", "pill": "RICE 480" },
+          { "id": "payroll", "status": "active", "pill": "RICE 149" },
+          { "id": "ai", "status": "active", "pill": "RICE 8" }
+        ]
+      }
+    },
+    {
+      "title": "How scores get gamed",
+      "chapter": "watch-out",
+      "body": [
+        "Scores are easy to bend. Bump your favorite's confidence to 100%, count reach as all 1,200 cafés, or trim its effort. The math stays clean and the answer is decided first.",
+        "And 149 versus 152 is <span class=\"term\">false precision</span>: the inputs are guesses. Treat close scores as a tie, and score together as a trio."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: tune the formula until the ranking feels right, then trust it. PM instinct: use the score to find where people disagree, check that guess, then decide and own the call."
+      },
+      "changes": [
+        "~ AI beta error: confidence pushed to 100%, reach to 1,200",
+        "~ AI beta 8 → 600 with the same evidence",
+        "~ Copy fix and Payroll link dimmed"
+      ],
+      "metrics": {
+        "ai": { "value": 600, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Same evidence, inflated guesses, a much better-looking score.",
+        "nodes": [
+          { "id": "copy", "status": "dim" },
+          { "id": "payroll", "status": "dim" },
+          { "id": "ai", "status": "error", "pill": { "text": "RICE 600?", "tone": "bad" } }
+        ],
+        "edges": [
+          { "id": "ai>you", "status": "error", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: scores start the argument",
+      "chapter": "recap",
+      "body": [
+        "RICE is reach × impact × confidence ÷ effort; ICE is a faster 1-10 version. Both turn opinions into guesses people can check.",
+        "Write the evidence beside each number, treat close scores as ties, and let strategy override the score out loud, in writing."
+      ],
+      "changes": [
+        "~ AI beta 600 → 8: honest inputs again",
+        "~ All three items back in focus"
+      ],
+      "metrics": {
+        "ai": { "value": 8, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Honest guesses, checked against data, feed one owned decision.",
+        "nodes": [
+          { "id": "copy", "status": "normal" },
+          { "id": "payroll", "status": "normal" },
+          { "id": "ai", "status": "normal", "pill": "RICE 8" }
+        ],
+        "edges": [
+          { "id": "ai>you", "status": "normal", "packet": false },
+          { "id": "analytics>you", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Marco rescores payroll link with reach 1,200 (\"every café pays staff\") and confidence 100%. Its RICE jumps above the copy fix. What do you do?",
+      "options": [
+        { "text": "Accept it. He knows customers well and the math checks out.", "why": "The math was never the problem; the inputs were. Reach is cafés this item touches this quarter, not every café that has staff." },
+        { "text": "Ask where each number comes from, and set reach to cafés that use that provider.", "correct": true, "why": "A score is only as honest as its inputs. Asking for evidence keeps the method useful and keeps the conversation about facts." },
+        { "text": "Drop RICE: if it can be gamed, it is useless.", "why": "Every method can be gamed. Sourced inputs and scoring together fix that; going back to whoever argues longest does not." }
+      ]
+    },
+    {
+      "question": "Two items score RICE 152 and 149. Your team wants the 152 one because \"the numbers say so\". What is the best response?",
+      "options": [
+        { "text": "Treat them as a tie and decide on something the score does not capture, like strategy or timing.", "correct": true, "why": "The inputs are rough guesses, so a 3-point gap is noise. Ties are where judgment and strategy should decide." },
+        { "text": "Go with 152: that is what scoring is for.", "why": "That is false precision. The score is not accurate enough to separate them." },
+        { "text": "Add more decimal places to break the tie.", "why": "More digits do not add accuracy; the guesses behind them stay the same." }
+      ]
+    },
+    {
+      "question": "You need to rank 25 small onboarding experiments by tomorrow. Which method fits best?",
+      "options": [
+        { "text": "Full RICE with reach pulled from Analytics for each one.", "why": "RICE is fine for a few big items, but sourcing reach for 25 small tests costs more than the ranking is worth." },
+        { "text": "Ask each stakeholder to vote for their favorite.", "why": "Votes measure popularity, not value or cost, and hide the reasoning." },
+        { "text": "ICE: impact, confidence and ease, 1 to 10 each, then check the top few.", "correct": true, "why": "ICE is quick and rough by design: good for sorting many small experiments, then looking harder at the top." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>RICE</b> (Intercom) = reach × impact × confidence ÷ effort. Reach is per period; impact uses a fixed 3/2/1/0.5/0.25 scale.",
+    "<b>ICE</b> = impact × confidence × ease, each 1-10. Fast and rough: good for ranking many small experiments.",
+    "A score's real job is to make the guesses visible, so people argue about evidence, not volume.",
+    "Scores get gamed through their inputs. Write a source beside every number and score together as a trio.",
+    "Close scores are a tie. When strategy overrides the score, say so in writing."
+  ]
+}

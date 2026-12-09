@@ -1,0 +1,336 @@
+{
+  "id": "the-pm-interview-loop",
+  "title": "The PM interview loop",
+  "summary": "Before you were Shiftly's PM, you had to get the job: what a typical PM interview loop contains, what each round tests, and how companies mix them.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "The rounds of a typical PM <b>loop</b>: recruiter screen, product sense, execution, strategy, behavioral, and sometimes a take-home or technical round",
+    "What each round is really testing",
+    "How larger companies, startups and internal moves mix the same rounds differently",
+    "Why a PM loop grades your reasoning, not a correct answer"
+  ],
+  "glossary": {
+    "candidate": "The person being interviewed for a role.",
+    "hiring manager": "The person you would report to if hired. They usually own the role and make or lead the final decision.",
+    "loop": "The full set of interviews for one role, often held in one day or one week.",
+    "recruiter screen": "A short first call with the recruiter about your background, motivation, timing and pay expectations.",
+    "product sense": "The interview round where you design or improve a product, starting from users and their problems.",
+    "execution round": "The interview round about metrics and delivery: diagnosing a drop, defining success, weighing trade-offs.",
+    "behavioral interview": "A round about what you did in real past situations, such as a conflict, a failure or a hard decision.",
+    "take-home": "A written exercise you do on your own time, such as a one-page plan, and often present afterwards.",
+    "debrief": "The meeting after a loop where the interviewers compare notes and recommend a decision."
+  },
+  "metrics": [
+    { "id": "rounds", "label": "Rounds mapped", "icon": "list", "unit": "of 6" }
+  ],
+  "steps": [
+    {
+      "title": "Six months before your PM job",
+      "chapter": "setup",
+      "body": [
+        "This module steps back in time. You are still a backend engineer at Shiftly. Priya (Head of Product) is hiring a PM for a new team, and you apply as an internal <span class=\"term\">candidate</span>: the person being interviewed.",
+        "Priya is the <span class=\"term\">hiring manager</span>: the person you would report to, who makes the final call."
+      ],
+      "metrics": { "rounds": 0 },
+      "scene": {
+        "caption": "You, still an engineer, send your application to Priya.",
+        "nodes": [
+          { "id": "you", "x": 1.5, "y": 3.8, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "priya", "x": 9.5, "y": 3.8, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" }
+        ],
+        "edges": [
+          { "from": "you", "to": "priya", "packet": { "kind": "request", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "You prepare for the wrong interview",
+      "chapter": "problem",
+      "body": [
+        "A week later the Recruiter (the person who runs hiring and schedules every round) sends the plan: a first call, then five interviews. The names mean little to you: product sense, execution, strategy.",
+        "So you do what worked last time: two weeks of algorithm puzzles. Not one round asks you to write code."
+      ],
+      "changes": [
+        "+ Recruiter: runs hiring and schedules every round",
+        "~ You: preparing for the wrong test",
+        "~ Priya dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The plan arrives, and you prepare for a coding interview it does not contain.",
+        "nodes": [
+          { "id": "you", "status": "warn" },
+          { "id": "priya", "status": "dim" },
+          { "id": "recruiter", "x": 1.5, "y": 0.4, "label": "Recruiter", "icon": "mail", "kind": "external", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>priya", "status": "dim", "packet": false },
+          { "from": "recruiter", "to": "you", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "A PM loop tests how you decide",
+      "chapter": "idea",
+      "body": [
+        "A <span class=\"term\">loop</span> is the full set of interviews for one role. Each round looks at you through a different lens. Together they answer one question: will this person make good product decisions, with other people, without full information?",
+        "There is no answer key to memorize. Interviewers score how you think out loud."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: find the correct answer, then explain it. PM instinct: state your assumptions, show your reasoning, and commit to a direction when no single answer is right. The interviewer grades the path."
+      },
+      "changes": [
+        "+ Loop: the full set of rounds for this role",
+        "~ You back to normal; Recruiter dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Every round of the loop is a different lens on the same question.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "recruiter", "status": "dim" },
+          { "id": "loop", "x": 5.5, "y": 3.8, "label": "Loop", "icon": "list", "kind": "data", "status": "active", "pill": "6 rounds" }
+        ],
+        "edges": [
+          { "id": "recruiter>you", "status": "dim", "packet": false },
+          { "from": "you", "to": "loop", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "The recruiter screen comes first",
+      "chapter": "how",
+      "body": [
+        "The <span class=\"term\">recruiter screen</span> is usually a short call. It checks the basics: your background, why this role, timing and pay expectations. Some companies add a short chat with the hiring manager here too.",
+        "Have a two-minute version of your story ready: who you are, what you built, and why product now."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Ask the recruiter which rounds the loop has and what each one covers. Recruiters usually share this, and it tells you exactly what to practice."
+      },
+      "changes": [
+        "~ Recruiter active: the first call",
+        "~ Loop back to normal",
+        "~ Rounds mapped 0 → 1 of 6"
+      ],
+      "metrics": { "rounds": 1 },
+      "scene": {
+        "extends": "previous",
+        "caption": "A short call with the recruiter opens the loop.",
+        "nodes": [
+          { "id": "recruiter", "status": "active" },
+          { "id": "loop", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "recruiter>you", "status": "normal", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Two case rounds: product and execution",
+      "chapter": "how",
+      "body": [
+        "Most loops have two case rounds, run by an Interviewer (here, a senior PM). <span class=\"term\">Product sense</span>: \"design a product for X\" or \"improve Y\". It tests whether you start from users and their problems.",
+        "The <span class=\"term\">execution round</span>: \"this metric dropped, why?\" or \"how would you measure success?\". It tests analysis and trade-offs. Lessons 2 and 3 cover both."
+      ],
+      "changes": [
+        "+ Interviewer: a senior PM who runs the case rounds",
+        "~ Recruiter dimmed",
+        "~ Rounds mapped 1 → 3 of 6"
+      ],
+      "metrics": { "rounds": 3 },
+      "scene": {
+        "extends": "previous",
+        "caption": "A PM interviewer runs the two case rounds inside the loop.",
+        "nodes": [
+          { "id": "recruiter", "status": "dim" },
+          { "id": "interviewer", "x": 5.5, "y": 7.3, "label": "Interviewer", "icon": "user", "kind": "person", "status": "active" }
+        ],
+        "edges": [
+          { "id": "recruiter>you", "status": "dim", "packet": false },
+          { "from": "interviewer", "to": "loop", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Strategy and behavioral rounds",
+      "chapter": "how",
+      "body": [
+        "A <b>strategy</b> round asks about markets: \"should we enter Y?\" or \"how big is this market?\". It tests whether you connect product choices to the business. Lesson 4 covers it.",
+        "The <span class=\"term\">behavioral interview</span> asks about your past: \"tell me about a time you disagreed with your manager\". Priya runs it. Lesson 5 covers it."
+      ],
+      "changes": [
+        "~ Priya back in focus: she runs the behavioral round",
+        "+ Arrow Priya → Loop",
+        "~ Interviewer back to normal",
+        "~ Rounds mapped 3 → 5 of 6"
+      ],
+      "metrics": { "rounds": 5 },
+      "scene": {
+        "extends": "previous",
+        "caption": "Priya joins the loop for the behavioral round.",
+        "nodes": [
+          { "id": "priya", "status": "active" },
+          { "id": "interviewer", "status": "normal" }
+        ],
+        "edges": [
+          { "from": "priya", "to": "loop", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Sometimes a take-home or technical round",
+      "chapter": "how",
+      "body": [
+        "Some loops add a <span class=\"term\">take-home</span>: a written exercise, like a one-page plan for a feature, that you present later. Others add a technical round: can you discuss a system and its trade-offs with engineers?",
+        "At Shiftly, Lena (an engineering lead) runs that round. It has no coding. For you, it is home ground."
+      ],
+      "changes": [
+        "+ Lena: engineering lead, runs the technical round",
+        "~ Priya back to normal",
+        "~ Rounds mapped 5 → 6 of 6"
+      ],
+      "metrics": { "rounds": { "value": 6, "tone": "good" } },
+      "scene": {
+        "extends": "previous",
+        "caption": "Lena runs the last round, a technical conversation with no code.",
+        "nodes": [
+          { "id": "priya", "status": "normal" },
+          { "id": "lena", "x": 9.5, "y": 7.3, "label": "Lena", "icon": "code", "kind": "server", "status": "active" }
+        ],
+        "edges": [
+          { "from": "lena", "to": "loop", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Same rounds, mixed differently",
+      "chapter": "example",
+      "body": [
+        "You also land a loop at a larger company. Its mix differs: more rounds, more interviewers, and a <span class=\"term\">debrief</span> where they compare notes. Startups often run fewer rounds and lean on a take-home and a founder chat.",
+        "Internal moves, like yours, also weigh your track record. Your prep sheet maps both loops."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "loop-prep.md",
+        "code": "Two loops, three weeks to prepare\n\nRound            Shiftly (internal)    Larger company\nRecruiter screen yes                   yes\nProduct sense    1, senior PM          2 rounds\nExecution        1, senior PM          1 round\nStrategy         1, senior PM          inside product sense\nBehavioral       1, Priya              2 rounds\nTechnical        1, Lena, no coding    none\nDecision         Priya, after debrief  debrief, then review\n\nEach week: 3 product cases aloud, 2 metric cases,\n1 estimation, rehearse 6 STAR stories.",
+        "caption": "Ask the recruiter for the round list, then practice in proportion to it."
+      },
+      "changes": [
+        "~ Arrows now carry notes back from each round",
+        "+ Arrow Loop → Priya: the debrief",
+        "~ Priya active: she decides; her round's arrow dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Notes from every round flow to the debrief, and Priya decides.",
+        "nodes": [
+          { "id": "priya", "status": "active" },
+          { "id": "lena", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "interviewer>loop", "packet": { "kind": "data" } },
+          { "id": "lena>loop", "packet": { "kind": "data" } },
+          { "id": "priya>loop", "packet": false, "status": "dim" },
+          { "from": "loop", "to": "priya", "id": "debrief", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "The trap: reciting a framework",
+      "chapter": "watch-out",
+      "body": [
+        "The classic mistake: memorize a framework and recite every step, whatever the question. Interviewers notice when you follow a script instead of the problem in front of you.",
+        "Use frameworks as a checklist in your head. Say the steps that matter here, and skip the rest out loud: \"I'll skip sizing, this market is well known.\""
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Another trap: going quiet while you think. In a PM loop, silence looks like no reasoning at all. Think out loud, even when you are unsure."
+      },
+      "changes": [
+        "~ You: reciting a script",
+        "~ Priya, Interviewer and Lena dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A recited script fits no particular question.",
+        "nodes": [
+          { "id": "you", "status": "warn" },
+          { "id": "priya", "status": "dim" },
+          { "id": "interviewer", "status": "dim" },
+          { "id": "lena", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "interviewer>loop", "status": "dim", "packet": false },
+          { "id": "lena>loop", "status": "dim", "packet": false },
+          { "id": "debrief", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Recap: six lenses, one question",
+      "chapter": "recap",
+      "body": [
+        "A PM loop is a recruiter screen plus rounds on product sense, execution, strategy and your past, sometimes with a take-home or technical round. Each tests one side of the same question: will you make good product decisions with others?",
+        "Ask for the round list, practice out loud, and reason in the open."
+      ],
+      "changes": [
+        "~ You ready",
+        "~ Recruiter, Priya, Interviewer and Lena back in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Every round feeds one decision about how you would work as a PM.",
+        "nodes": [
+          { "id": "you", "status": "ok" },
+          { "id": "recruiter", "status": "normal" },
+          { "id": "priya", "status": "normal" },
+          { "id": "interviewer", "status": "normal" },
+          { "id": "lena", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "recruiter>you", "packet": { "kind": "request", "speed": "slow" } },
+          { "id": "interviewer>loop", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "lena>loop", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "debrief", "status": "normal", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "You have three weeks before a PM loop and no idea what the rounds are. What is the best first move?",
+      "options": [
+        { "text": "Practice algorithm puzzles every evening, since you know that format works.", "why": "Most PM loops have no coding round. You would spend your best weeks on the one thing they rarely test." },
+        { "text": "Ask the recruiter for the list of rounds and what each covers, then practice in proportion.", "correct": true, "why": "Recruiters usually share the structure. Knowing the mix tells you where to spend practice time." },
+        { "text": "Memorize one framework per round so you never get stuck.", "why": "Frameworks help as a checklist, but recited scripts are quick to spot and do not fit every question." }
+      ]
+    },
+    {
+      "question": "In a product sense round you are asked to improve an app you have never used. You are not sure what the best answer is. What do you do?",
+      "options": [
+        { "text": "Stay quiet until you have a complete answer, then present it.", "why": "Silence hides your reasoning, which is what the interviewer is scoring." },
+        { "text": "Say you cannot answer fairly without using the app first.", "why": "Working with incomplete information is the job. Refusing tells the interviewer you need certainty before acting." },
+        { "text": "Ask a few clarifying questions, state your assumptions, and reason out loud toward a choice.", "correct": true, "why": "A PM loop grades the path: clear assumptions, visible reasoning and a committed direction." }
+      ]
+    },
+    {
+      "question": "Your friend says, \"Every PM loop is the same, so prepare exactly like I did at my company.\" What is true?",
+      "options": [
+        { "text": "Partly: the rounds are common, but companies mix and weight them differently, so check this loop's list.", "correct": true, "why": "The building blocks repeat, but larger companies, startups and internal moves combine them differently." },
+        { "text": "True: every company runs the same six rounds in the same order.", "why": "The rounds are common patterns, not a standard. Some loops skip strategy, add a take-home, or fold rounds together." },
+        { "text": "False: PM loops are so different that preparing is pointless.", "why": "The patterns repeat enough that structured practice pays off; you only need to adjust the mix." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A PM <b>loop</b> usually combines a recruiter screen, product sense, execution, strategy and behavioral rounds, sometimes with a take-home or technical round.",
+    "Each round is a lens on one question: will this person make good product decisions with others, without full information?",
+    "Companies mix rounds differently. <b>Ask the recruiter</b> for the round list and practice in proportion.",
+    "Interviewers grade your <b>reasoning out loud</b>: assumptions, structure and a committed choice, not a memorized answer.",
+    "Use frameworks as a checklist in your head, not a script you recite."
+  ]
+}

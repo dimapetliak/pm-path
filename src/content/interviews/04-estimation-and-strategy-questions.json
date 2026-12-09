@@ -1,0 +1,310 @@
+{
+  "id": "estimation-and-strategy-questions",
+  "title": "Estimation and strategy questions",
+  "summary": "How to size a market out loud with a chain of stated assumptions, and how to answer \"should company X enter market Y?\" with a structure that ends in a clear recommendation.",
+  "minutes": 11,
+  "level": "intermediate",
+  "youWillLearn": [
+    "How to answer an <b>estimation</b> question: equation first, round numbers, a sanity check",
+    "The difference between <b>top-down</b> and <b>bottom-up</b> sizing",
+    "A structure for \"should we enter market Y?\": goal, customers, company, competitors, economics",
+    "Why a strategy answer ends with a recommendation and a cheap test, not \"it depends\""
+  ],
+  "glossary": {
+    "market size": "How much money all potential customers in a market could pay each year for a kind of product.",
+    "estimation question": "An interview question that asks you to estimate a number you cannot look up, by breaking it into smaller guesses.",
+    "bottom-up": "Estimating by counting units, such as businesses, and multiplying by what each would pay.",
+    "top-down": "Estimating by starting from a big known total, such as population, and narrowing it with percentages.",
+    "3C model": "Kenichi Ohmae's way to look at a strategic choice through three lenses: customers, the company itself, and competitors.",
+    "sanity check": "A quick comparison with something you know, to catch an estimate that is off by a factor of ten."
+  },
+  "metrics": [
+    { "id": "salons", "label": "Salons", "icon": "users" },
+    { "id": "market", "label": "Market size", "icon": "money", "unit": "$M/yr" },
+    { "id": "call", "label": "Decision", "icon": "check" }
+  ],
+  "steps": [
+    {
+      "title": "The strategy round: salons",
+      "chapter": "setup",
+      "body": [
+        "Your last case round. Shiftly serves only cafés and restaurants. The Interviewer (a senior PM) asks: \"How big is the market for staff scheduling in hair salons? And should Shiftly enter it?\"",
+        "Two questions: an estimate, then a strategy call. No internet, no laptop: only you and a whiteboard."
+      ],
+      "metrics": { "salons": "?", "market": "?", "call": "–" },
+      "scene": {
+        "caption": "One two-part question from the interviewer.",
+        "nodes": [
+          { "id": "interviewer", "x": 1.5, "y": 0.6, "label": "Interviewer", "icon": "user", "kind": "person" },
+          { "id": "you", "x": 1.5, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "interviewer", "to": "you", "packet": { "kind": "request", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "A number with no path behind it",
+      "chapter": "problem",
+      "body": [
+        "You say: \"I'd look it up.\" The interviewer: \"Imagine you can't.\" You blurt out: \"Maybe a billion dollars?\"",
+        "They ask how you got there, and you cannot say. A number with no path is worth nothing in this round, even if it turns out close."
+      ],
+      "changes": [
+        "~ Market size ? → a $1,000M guess",
+        "~ You: guessing"
+      ],
+      "metrics": { "market": { "value": "1,000?", "tone": "bad" } },
+      "scene": {
+        "extends": "previous",
+        "caption": "A big round number appears with nothing underneath it.",
+        "nodes": [
+          { "id": "you", "status": "warn" }
+        ]
+      }
+    },
+    {
+      "title": "An estimate is a chain of guesses",
+      "chapter": "idea",
+      "body": [
+        "An <span class=\"term\">estimation question</span> grades the chain, not the number. Write the equation first, say each assumption, use round numbers, then check the result against something you know.",
+        "You put the chain in an Estimate on the board, where the interviewer can see every link and challenge any one of them."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "You already do this for capacity planning: users times requests per user. Same skill. The difference: the inputs are people and businesses, and you say every assumption out loud so the interviewer can follow."
+      },
+      "changes": [
+        "+ Estimate: your equation, written on the board",
+        "~ You back to normal",
+        "~ Market size: guess erased"
+      ],
+      "metrics": { "market": "?" },
+      "scene": {
+        "extends": "previous",
+        "caption": "The guess is replaced by an equation everyone can see.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "estimate", "x": 5.0, "y": 4.0, "label": "Estimate", "icon": "list", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "estimate", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "Pick a direction: bottom-up here",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Top-down</span> starts from a big total, like population, and narrows. <span class=\"term\">Bottom-up</span> counts units, here Salons (hair salons), and multiplies by what each pays. For a business product, bottom-up is usually more defensible.",
+        "You assume a country of 60 million people and one salon per 2,000 people: about 30,000 salons."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Say \"I'll assume\" before every input. The interviewer can correct an assumption, and you keep going. Nobody can correct a number you never explained."
+      },
+      "changes": [
+        "+ Salons: the hair salons you are counting",
+        "~ Estimate back to normal",
+        "~ Salons ? → 30,000 (assumed)"
+      ],
+      "metrics": { "salons": 30000 },
+      "scene": {
+        "extends": "previous",
+        "caption": "You count salons from a stated assumption about people per salon.",
+        "nodes": [
+          { "id": "estimate", "status": "normal" },
+          { "id": "salons", "x": 8.5, "y": 4.0, "label": "Salons", "icon": "users", "kind": "person", "shape": "crowd", "status": "active" }
+        ],
+        "edges": [
+          { "from": "estimate", "to": "salons", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Narrow to payers, then sanity check",
+      "chapter": "how",
+      "body": [
+        "Not every salon needs a rota. Assume 60% have three or more staff: 18,000. At Shiftly's $49 a month, that is about $10.6M a year of <span class=\"term\">market size</span>.",
+        "Then a <span class=\"term\">sanity check</span>: is one salon per 2,000 people believable? Think of one street you know and count."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "estimate.txt",
+        "code": "Salon scheduling market, one country (all assumed)\n\npeople            60,000,000\n/ people per salon     2,000   -> 30,000 salons\nx share with 3+ staff   60%    -> 18,000 salons\nx price per month       $49\nx 12 months                    -> about $10.6M a year\n\nSanity: one street I know has 3 salons per ~6,000\npeople, so 1 per 2,000 is plausible.",
+        "caption": "Each line is one assumption the interviewer can challenge."
+      },
+      "changes": [
+        "~ Salons 30,000 → 18,000 that need a rota",
+        "~ Market size ? → about $10.6M a year"
+      ],
+      "metrics": { "salons": 18000, "market": { "value": 10.6, "tone": "good" } },
+      "scene": {
+        "extends": "previous",
+        "caption": "The estimate narrows to salons that would actually pay.",
+        "nodes": [
+          { "id": "salons", "pill": "3+ staff" }
+        ]
+      }
+    },
+    {
+      "title": "Strategy starts with customers",
+      "chapter": "how",
+      "body": [
+        "Now \"should we enter?\". First ask the goal: growth, or rescuing churn? Then use Kenichi Ohmae's <span class=\"term\">3C model</span>: customers, company, competitors. Customers first.",
+        "Do salons share the café pain? Partly. You suspect many salons plan staff around client bookings, and some stylists rent a chair and set their own hours. Same word, different job."
+      ],
+      "changes": [
+        "~ Salons: same pain, different shape",
+        "~ Estimate dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The first lens: do these customers have the problem Shiftly solves?",
+        "nodes": [
+          { "id": "salons", "status": "warn" },
+          { "id": "estimate", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "you>estimate", "status": "dim", "packet": false },
+          { "id": "estimate>salons", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Then the company and its competitors",
+      "chapter": "how",
+      "body": [
+        "Company: what can Shiftly (the product) reuse? The rota editor and phone app, yes. Booking links and salon sales know-how, no.",
+        "Competitors: Competitor (here, the salon booking tools owners already use) may include staff schedules. Shiftly would be the second app on the owner's phone, not the first."
+      ],
+      "changes": [
+        "+ Shiftly: the product, and what it could reuse",
+        "+ Competitor: salon booking tools already in use",
+        "~ Salons back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Shiftly reaches toward salons that a rival already serves.",
+        "nodes": [
+          { "id": "salons", "status": "normal" },
+          { "id": "shiftly", "x": 5.0, "y": 7.3, "label": "Shiftly", "icon": "calendar", "kind": "server", "status": "active" },
+          { "id": "competitor", "x": 8.5, "y": 7.3, "label": "Competitor", "icon": "incognito", "kind": "threat", "status": "active" }
+        ],
+        "edges": [
+          { "from": "shiftly", "to": "salons", "style": "dashed", "packet": { "kind": "request", "speed": "slow" } },
+          { "from": "competitor", "to": "salons", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Recommend, then name a cheap test",
+      "chapter": "example",
+      "body": [
+        "Finish with a call, the reasons, and what would change it. Your answer: not a full launch now. Run a small test, and keep cafés first while churn is 4% a month.",
+        "You say it in under a minute, with the board behind you."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "recommendation.txt",
+        "code": "Should Shiftly enter hair salons?\n\nGoal: growth beyond cafés (assumed)\nMarket: ~18,000 salons, ~$10.6M a year (estimate)\nCustomers: some pain, but schedules follow bookings\nCompany: reuse rota + app; missing booking, sales\nCompetitors: booking tools already own the owner\n\nCall: not a full launch now. Cafés first.\nTest: 15 salon owner calls + a landing page, 4 weeks\nGo if: 10 of 15 schedule staff apart from bookings\n  and 50 sign-ups for a waitlist",
+        "caption": "A clear call, the reasons, and the evidence that would flip it."
+      },
+      "changes": [
+        "~ Decision – → test first",
+        "~ Shiftly and Competitor back to normal; You active"
+      ],
+      "metrics": { "call": { "value": "test first", "tone": "good" } },
+      "scene": {
+        "extends": "previous",
+        "caption": "The whole board turns into one recommendation.",
+        "nodes": [
+          { "id": "shiftly", "status": "normal" },
+          { "id": "competitor", "status": "normal" },
+          { "id": "you", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "False precision, or no answer",
+      "chapter": "watch-out",
+      "body": [
+        "Two classic traps. First, false precision: \"$10,584,000\" sounds exact but rests on a guess about salons per person. Round it, and say which assumption matters most.",
+        "Second, ending with \"there are pros and cons\". The interviewer asked for a decision. Give one, even a conditional one."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "If your estimate lands far from intuition, say so and revisit the weakest link. Spotting your own error out loud scores better than defending it."
+      },
+      "changes": [
+        "~ Estimate and its arrows back in focus",
+        "~ Estimate: precision it cannot support"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Too many digits on a chain of guesses.",
+        "nodes": [
+          { "id": "estimate", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "you>estimate", "status": "normal", "packet": { "kind": "job" } },
+          { "id": "estimate>salons", "status": "normal", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: show the chain, make the call",
+      "chapter": "recap",
+      "body": [
+        "Estimation: equation first, stated assumptions, round numbers, a sanity check. Strategy: ask the goal, look at customers, company and competitors, then recommend with a cheap test and a condition that would change your mind.",
+        "The interviewer is checking that you connect product choices to the business."
+      ],
+      "changes": [
+        "~ Estimate: rounded and checked",
+        "~ You: a clear recommendation"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "From a vague market to a number to a decision.",
+        "nodes": [
+          { "id": "estimate", "status": "ok" },
+          { "id": "you", "status": "ok" }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "\"How many dog walkers work in your city?\" What is the strongest opening?",
+      "options": [
+        { "text": "\"I'd guess about 5,000.\"", "why": "A number with no path. Even if it is close, the interviewer cannot see how you think." },
+        { "text": "\"I'd need real data to answer properly.\"", "why": "The question exists because real data is missing. Refusing skips the skill being tested." },
+        { "text": "\"I'll go from households with dogs: households, times share with a dog, times share who pay a walker, divided by dogs per walker.\"", "correct": true, "why": "You lay out the equation first, so every assumption is visible and correctable." }
+      ]
+    },
+    {
+      "question": "Your bottom-up estimate gives a market ten times bigger than your gut says. What do you do?",
+      "options": [
+        { "text": "Say so, find the weakest assumption, and adjust it out loud.", "correct": true, "why": "A sanity check that fails is useful. Catching your own error openly shows judgment." },
+        { "text": "Present the number confidently; the math is correct.", "why": "Correct arithmetic on a wrong assumption is still wrong. Defending it shows you skip checks." },
+        { "text": "Start again with a top-down method and hope it agrees.", "why": "A second method can help, but first find out which link in the first chain broke." }
+      ]
+    },
+    {
+      "question": "\"Should a food delivery app start selling groceries?\" You have covered customers, company and competitors. How do you finish?",
+      "options": [
+        { "text": "\"There are good arguments on both sides.\"", "why": "The interviewer asked for a decision. A summary of both sides is not one." },
+        { "text": "\"Yes, launch in all cities, because the market is large.\"", "why": "A big market alone is not a reason. You skipped the risks and the cheapest way to learn more first." },
+        { "text": "\"I'd test it in one city first, and go wider if repeat orders reach a level we set in advance.\"", "correct": true, "why": "A clear call, a cheap test, and a condition that would change your mind." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "In an <b>estimation question</b>, write the equation first, say every assumption, round the numbers, and run a <b>sanity check</b>.",
+    "<b>Bottom-up</b> (count units, times price) is usually more defensible for a business product than <b>top-down</b>.",
+    "For \"should we enter Y?\", ask the goal, then look through Kenichi Ohmae's <b>3C model</b>: customers, company, competitors.",
+    "End a strategy answer with a <b>recommendation</b>, a cheap test, and the evidence that would change your mind.",
+    "Avoid false precision: round the result and name the assumption it depends on most."
+  ]
+}

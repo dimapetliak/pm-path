@@ -1,0 +1,319 @@
+{
+  "id": "managing-up",
+  "title": "Managing up",
+  "summary": "Working well with Priya, your manager: agreeing on expectations, bringing problems with options, escalating cleanly and never letting her be surprised.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "What <b>managing up</b> is: making the partnership with your manager work, on purpose",
+    "Agreeing how you and your manager work together, in writing",
+    "Bringing a <b>problem with options</b> and a recommendation",
+    "<b>Escalating</b> early and cleanly, and the rule of <b>no surprises</b>"
+  ],
+  "glossary": {
+    "managing up": "Taking charge of how you and your manager work together, so you both get what you need to succeed.",
+    "working agreement": "A short note you and your manager agree on: what she wants to know and when, what you decide alone, and how to reach each other.",
+    "escalation": "Raising a problem to someone with more authority because it needs a decision or help you cannot give yourself.",
+    "no surprises": "The rule that your manager should never hear important news about your work from someone else first."
+  },
+  "metrics": [
+    { "id": "surprises", "label": "Surprises", "icon": "alert" },
+    { "id": "options", "label": "Options on table", "icon": "list" }
+  ],
+  "steps": [
+    {
+      "title": "Your weekly 1:1 with Priya",
+      "chapter": "setup",
+      "body": [
+        "You (Shiftly's PM) meet Priya (Head of Product, your manager) for thirty minutes every Tuesday. Priya reports to Sam (the CEO). Lena (your engineering lead) is building payroll export.",
+        "So far the 1:1s are friendly and short. You share what went well."
+      ],
+      "metrics": {
+        "surprises": { "value": 0, "tone": "good" },
+        "options": 0
+      },
+      "scene": {
+        "caption": "You report to Priya, and Priya reports to Sam.",
+        "nodes": [
+          { "id": "lena", "x": 2.2, "y": 4.0, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "priya", "x": 6.0, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" },
+          { "id": "sam", "x": 9.8, "y": 0.6, "label": "Sam", "icon": "user", "kind": "neutral" }
+        ],
+        "edges": [
+          { "from": "lena", "to": "you", "packet": { "kind": "data", "speed": "slow" } },
+          { "from": "you", "to": "priya", "packet": { "kind": "data", "speed": "slow" } },
+          { "from": "priya", "to": "sam", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Priya hears it from the CEO first",
+      "chapter": "problem",
+      "body": [
+        "Bean & Co needs a fourth payroll tool supported. That adds two weeks. You plan to fix it quietly before Tuesday. But Marco (the sales lead) mentions it to Sam.",
+        "In the leadership meeting Sam asks Priya about the slip. She knows nothing about it. She looks unprepared in front of her own boss."
+      ],
+      "changes": [
+        "+ Marco: the sales lead, tells Sam first",
+        "~ Priya caught off guard",
+        "~ Surprises 0 → 1"
+      ],
+      "metrics": {
+        "surprises": { "value": 1, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The news goes around you, and Priya is the last to know.",
+        "nodes": [
+          { "id": "marco", "x": 9.8, "y": 4.0, "label": "Marco", "icon": "handshake", "kind": "external", "status": "active" },
+          { "id": "priya", "status": "error" }
+        ],
+        "edges": [
+          { "id": "you>priya", "status": "dim", "packet": false },
+          { "id": "priya>sam", "packet": { "kind": "error", "direction": "backward" } },
+          { "from": "marco", "to": "sam", "packet": { "kind": "data", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Managing up is a partnership",
+      "chapter": "idea",
+      "body": [
+        "<span class=\"term\">Managing up</span>, named by John Gabarro and John Kotter in a 1980 Harvard Business Review article, means taking charge of how you and your manager work together. You need her support; she needs your information.",
+        "Its first rule is <span class=\"term\">no surprises</span>: Priya should hear important news about your work from you first."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: fix the incident, then write it up. PM instinct: page your manager while it is still burning. She may know something you do not, and she will be asked about it."
+      },
+      "changes": [
+        "~ Arrow You → Priya: news goes to her first",
+        "~ Marco dimmed; Priya back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Your news should reach Priya before it reaches anyone above her.",
+        "nodes": [
+          { "id": "marco", "status": "dim" },
+          { "id": "priya", "status": "normal" },
+          { "id": "you", "status": "active" }
+        ],
+        "edges": [
+          { "id": "marco>sam", "status": "dim", "packet": false },
+          { "id": "you>priya", "status": "active", "packet": { "kind": "data", "speed": "fast" } },
+          { "id": "priya>sam", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Agree how you work together",
+      "chapter": "how",
+      "body": [
+        "Ask Priya directly: what do you want to hear about, and how fast? What can I decide alone? Do you prefer a message or a 1:1 item? Write her answers down as a short <span class=\"term\">working agreement</span>.",
+        "Priya says: dates, money or customers at risk, tell her the same day. Scope inside your team is your call."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Revisit the agreement after three months. As she trusts you more, the \"tell me first\" list usually gets shorter."
+      },
+      "changes": [
+        "~ You and Priya active: setting expectations",
+        "~ Arrow You ↔ Priya: questions and answers"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One honest conversation sets the rules for the next hundred.",
+        "nodes": [
+          { "id": "priya", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>priya", "status": "normal", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Bring the problem with options",
+      "chapter": "how",
+      "body": [
+        "Do not arrive with \"we have a problem\". Arrive with the problem, two or three options with their cost, and your recommendation.",
+        "For the fourth payroll tool: slip two weeks; launch on March 17 with three tools and add the fourth in April; or ask Bean & Co to use a generic file for one month. You recommend the second."
+      ],
+      "changes": [
+        "~ Lena active: she costed each option",
+        "~ Options on table 0 → 3"
+      ],
+      "metrics": {
+        "options": { "value": 3, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Options built with Lena go up to Priya, with one recommendation.",
+        "nodes": [
+          { "id": "lena", "status": "active" },
+          { "id": "priya", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "lena>you", "packet": { "kind": "data" } },
+          { "id": "you>priya", "packet": { "kind": "request", "direction": "both", "returns": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Escalate early, together, with facts",
+      "chapter": "how",
+      "body": [
+        "Some calls are above you. Pushing Bean & Co's date affects a deal, so it is Priya's and Sam's call with Marco. That is an <span class=\"term\">escalation</span>, and it is healthy when done well.",
+        "Raise it early, while options exist. Tell Marco you are raising it. State facts, not blame. Ask for one decision, by a date."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Like a severity level on an incident. Escalating is not failing; it routes the problem to whoever can fix it. Waiting too long is the failure."
+      },
+      "changes": [
+        "~ Marco back to normal: he knows it is going up",
+        "~ Lena dimmed",
+        "~ Arrow Priya → Sam: one decision, asked early"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A clear escalation travels up with Marco in the loop.",
+        "nodes": [
+          { "id": "marco", "status": "normal" },
+          { "id": "lena", "status": "dim" },
+          { "id": "you", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "lena>you", "status": "dim", "packet": false },
+          { "id": "marco>sam", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "priya>sam", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "The message you send Priya",
+      "chapter": "example",
+      "body": [
+        "Here is the message you should have sent on the day Bean & Co asked. It follows the working agreement: same day, because a customer date is at risk.",
+        "Priya can forward the top half to Sam without changing a word."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "to-priya.txt",
+        "code": "Heads-up, needs a decision by Thu:\n\nBean & Co now needs a 4th payroll tool. Adds\n~2 weeks. Marco knows; Bean & Co does not yet.\n\nOptions (Lena costed them)\nA. Slip everything to Mar 31.\nB. Launch Mar 17 with 3 tools; 4th in April.\nC. Bean & Co uses a generic file for a month.\n\nI recommend B: 1,200 cafés are not delayed\nfor one prospect, and Marco can still sell it.\n\nNeed from you: OK on B, or a call with Sam\nand Marco if you see it differently.",
+        "caption": "Problem, options, a recommendation and a clear ask, in one screen."
+      },
+      "changes": [
+        "~ Priya ok: informed first, decision ready",
+        "~ Surprises 1 → 0"
+      ],
+      "metrics": {
+        "surprises": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Priya walks into the leadership meeting with the answer already in hand.",
+        "nodes": [
+          { "id": "priya", "status": "ok" }
+        ]
+      }
+    },
+    {
+      "title": "Do not hand her your decisions",
+      "chapter": "watch-out",
+      "body": [
+        "The opposite trap: after one surprise, you bring Priya everything. Button colors, sprint scope, which café joins the beta. William Oncken and Donald Wass called this handing your manager \"the monkey\".",
+        "Now she is your bottleneck, and you look unready to own a product. Bring what the agreement says. Decide the rest and mention it."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "No surprises is not \"ask permission for everything\". Inform widely; escalate only what is above your authority."
+      },
+      "changes": [
+        "~ Priya overloaded with small decisions",
+        "~ Arrow You → Priya: a stream of small asks",
+        "~ Options on table 3 → 9"
+      ],
+      "metrics": {
+        "options": { "value": 9, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Every small call goes up, and Priya becomes the queue.",
+        "nodes": [
+          { "id": "priya", "status": "error" },
+          { "id": "marco", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "marco>sam", "status": "dim", "packet": false },
+          { "id": "priya>sam", "packet": false },
+          { "id": "you>priya", "status": "warn", "packet": { "kind": "job", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: no surprises, options, early",
+      "chapter": "recap",
+      "body": [
+        "Priya heard about the slip from Sam, and looked unprepared. Managing up fixes that: agree what she needs to know and when, bring problems with options and a recommendation, and escalate early with facts.",
+        "Keep the decisions that are yours. She should never be surprised, and never be your bottleneck."
+      ],
+      "changes": [
+        "~ Priya back to normal; Lena and Marco in focus",
+        "~ Options on table 9 → 3"
+      ],
+      "metrics": {
+        "options": { "value": 3, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Information flows up early; decisions stay where they belong.",
+        "nodes": [
+          { "id": "priya", "status": "normal" },
+          { "id": "lena", "status": "normal" },
+          { "id": "marco", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "lena>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "you>priya", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "priya>sam", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "marco>sam", "status": "normal", "packet": false }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Thursday afternoon you learn the AI beta leaked a café's rota to another café. Lena thinks she can fix it by Monday. Priya is at an offsite. What do you do?",
+      "options": [
+        { "text": "Message Priya now with what happened, what Lena is doing and what you need from her.", "correct": true, "why": "Customer data at risk is exactly what a manager must hear first. She may need to tell Sam or legal, and she cannot do that blind." },
+        { "text": "Wait for Lena's fix, then tell Priya on Tuesday with the good news.", "why": "If Sam or a café raises it first, Priya is surprised on the worst kind of news. That is the trust you lose fastest." },
+        { "text": "Tell Sam directly, since it is serious.", "why": "Going around your manager surprises her too. Tell Priya first; she decides who else needs to know." }
+      ]
+    },
+    {
+      "question": "Lena says the export file format needs a rework that costs a week. Which message to Priya is best?",
+      "options": [
+        { "text": "\"Bad news, we have a problem with the export format. Can we talk?\"", "why": "It hands Priya the problem with no facts or options. She has to do your thinking for you." },
+        { "text": "Nothing: format choices are inside your team's scope.", "why": "The format is yours, but a week's slip on a date Marco has promised is on Priya's tell-me list." },
+        { "text": "\"Format rework costs a week. Options: slip, or cut the CSV preview. I recommend cutting the preview. OK?\"", "correct": true, "why": "Problem, options, cost and a recommendation. Priya can say yes in one line." }
+      ]
+    },
+    {
+      "question": "After a surprise last month, you now run every decision past Priya, including which five cafés join a beta. What is going wrong?",
+      "options": [
+        { "text": "Nothing; more communication is always better.", "why": "Not when it turns your manager into a queue for decisions you own. It slows the team and signals you are not ready." },
+        { "text": "You are handing up decisions that are yours. Decide them and inform her.", "correct": true, "why": "No surprises means informing, not asking permission. Escalate only what is above your authority." },
+        { "text": "You should send these decisions to Sam instead.", "why": "That goes around Priya and still hands up decisions you should be making." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Managing up</b> is making the partnership with your manager work, on purpose. She needs your information; you need her support.",
+    "Write a short <b>working agreement</b>: what she wants to hear, how fast, and what you decide alone.",
+    "Bring <b>problems with options</b>: the facts, two or three choices with their cost, and your recommendation.",
+    "<b>No surprises</b>: your manager hears important news from you first, the same day.",
+    "Escalate early, with facts and no blame, and tell the other side you are doing it. Decide what is yours."
+  ]
+}

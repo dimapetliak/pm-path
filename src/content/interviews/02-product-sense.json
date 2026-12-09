@@ -1,0 +1,311 @@
+{
+  "id": "product-sense",
+  "title": "Product sense: design and improve",
+  "summary": "How to answer \"design a product for X\" or \"improve product Y\": clarify, pick a user segment, find and rank pains, generate solutions, weigh trade-offs and name a metric, with a worked example.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "The shape of a strong product sense answer, from clarifying questions to a success metric",
+    "Why you pick <b>one user segment</b> and <b>one pain</b> instead of solving for everyone",
+    "How to generate several solutions and choose between them out loud",
+    "How the same structure handles \"improve product Y\""
+  ],
+  "glossary": {
+    "product sense": "The interview round where you design or improve a product, starting from users and their problems.",
+    "user segment": "A group of users who share a situation and a need, such as parents of young children or people who live alone.",
+    "pain point": "A specific problem or frustration a user has today, in their own words.",
+    "guardrail metric": "A number you watch to make sure a change does not quietly hurt something else, such as cost, waste or complaints.",
+    "CIRCLES": "Lewis Lin's checklist for product design questions: comprehend, identify the customer, report needs, cut through by prioritizing, list solutions, evaluate trade-offs, summarize."
+  },
+  "metrics": [
+    { "id": "steps", "label": "Answer steps", "icon": "check", "unit": "of 7" }
+  ],
+  "steps": [
+    {
+      "title": "Your product sense round begins",
+      "chapter": "setup",
+      "body": [
+        "It is loop day. The Interviewer (a senior PM who runs this round) gives you the prompt: \"Design a product that helps people cook at home more often.\" You have 45 minutes and a whiteboard.",
+        "This is the <span class=\"term\">product sense</span> round. The prompt is deliberately vague."
+      ],
+      "metrics": { "steps": 0 },
+      "scene": {
+        "caption": "One vague prompt from the interviewer, and you at the whiteboard.",
+        "nodes": [
+          { "id": "interviewer", "x": 1.5, "y": 0.6, "label": "Interviewer", "icon": "user", "kind": "person" },
+          { "id": "you", "x": 1.5, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "interviewer", "to": "you", "packet": { "kind": "request", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Ten seconds in, you are building an app",
+      "chapter": "problem",
+      "body": [
+        "In your practice run with a friend last week, you went straight to Ideas: \"A recipe app with AI meal plans.\" You drew screens for ten minutes.",
+        "Then your friend asked: \"Who is this for, and what stops them cooking today?\" You had no answer. Every screen rested on a guess."
+      ],
+      "changes": [
+        "+ Ideas: the solutions you propose",
+        "~ You: solution first, user unknown"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "You jump from the prompt straight to a solution, skipping the people.",
+        "nodes": [
+          { "id": "you", "status": "warn" },
+          { "id": "ideas", "x": 8.5, "y": 7.3, "label": "Ideas", "icon": "layers", "kind": "client", "status": "error", "pill": "AI recipes" }
+        ],
+        "edges": [
+          { "from": "you", "to": "ideas", "packet": { "kind": "job", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Users and pains before solutions",
+      "chapter": "idea",
+      "body": [
+        "A strong answer walks a path: clarify the goal, pick a user segment, list their pains, prioritize one, generate solutions, weigh trade-offs, define a metric. Lewis Lin's <span class=\"term\">CIRCLES</span> method is a well-known version.",
+        "You will pass through ideas, but only after you know who they serve."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: the prompt is a spec, so start designing the system. PM instinct: the prompt is a fog. Your first job is to choose whom you serve and which problem matters, then design."
+      },
+      "changes": [
+        "− Ideas: you set the app aside for now",
+        "~ You back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The solution leaves the board until the users are clear.",
+        "remove": ["ideas"],
+        "nodes": [
+          { "id": "you", "status": "normal" }
+        ]
+      }
+    },
+    {
+      "title": "Clarify the goal, then state assumptions",
+      "chapter": "how",
+      "body": [
+        "Ask two or three questions: Are we a startup or part of an existing company? Is the goal more meals cooked, or revenue? Any platform limits?",
+        "The interviewer says: \"Your call.\" So you say your assumptions aloud: \"A new startup. Success means people cook more meals at home each week. Any platform.\""
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "For \"improve product Y\", the first question changes: what is Y's goal, and who uses it today? Then pick a segment of its current users and follow the same path."
+      },
+      "changes": [
+        "~ Arrow You ↔ Interviewer: questions and answers",
+        "~ Answer steps 0 → 1 of 7"
+      ],
+      "metrics": { "steps": 1 },
+      "scene": {
+        "extends": "previous",
+        "caption": "A few questions turn a vague prompt into a stated goal.",
+        "nodes": [
+          { "id": "interviewer", "status": "active" }
+        ],
+        "edges": [
+          { "id": "interviewer>you", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Pick one user segment, and say why",
+      "chapter": "how",
+      "body": [
+        "List a few <span class=\"term\" data-term=\"user segment\">user segments</span>: busy parents, students on a budget, young professionals living alone. Pick one and give a reason.",
+        "You pick Solo Cooks (young professionals who live alone): they want to cook, often order delivery instead, and few products are built for one person's kitchen."
+      ],
+      "changes": [
+        "+ Solo Cooks: the one user segment you chose",
+        "~ Interviewer back to normal; the Q&A is done",
+        "~ Answer steps 1 → 2 of 7"
+      ],
+      "metrics": { "steps": 2 },
+      "scene": {
+        "extends": "previous",
+        "caption": "From everyone who could cook, you choose one group to serve.",
+        "nodes": [
+          { "id": "interviewer", "status": "normal" },
+          { "id": "users", "x": 5.0, "y": 4.0, "label": "Solo Cooks", "icon": "users", "kind": "person", "shape": "crowd", "status": "active" }
+        ],
+        "edges": [
+          { "id": "interviewer>you", "packet": false },
+          { "from": "you", "to": "users", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "List their pains, then rank them",
+      "chapter": "how",
+      "body": [
+        "Name <span class=\"term\" data-term=\"pain point\">pain points</span> in the user's words: \"I don't know what to cook at 7 p.m.\", \"Food goes bad when I shop for one\", \"Cooking takes too long after work.\"",
+        "Rank by how often each hits and how badly today's options handle it. You pick the first: \"what do I cook with what I have?\""
+      ],
+      "changes": [
+        "+ Pains: the problems you listed and ranked",
+        "~ Solo Cooks back to normal",
+        "~ Answer steps 2 → 4 of 7"
+      ],
+      "metrics": { "steps": 4 },
+      "scene": {
+        "extends": "previous",
+        "caption": "Several pains come out of the segment; one is chosen.",
+        "nodes": [
+          { "id": "users", "status": "normal" },
+          { "id": "pains", "x": 8.5, "y": 4.0, "label": "Pains", "icon": "list", "kind": "data", "status": "active", "pill": "1 of 3" }
+        ],
+        "edges": [
+          { "from": "users", "to": "pains", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Several solutions, then a trade-off",
+      "chapter": "how",
+      "body": [
+        "Now Ideas return, aimed at one pain. A: snap your fridge, get three 20-minute recipes. B: a weekly plan with a grocery list for one. C: a recipe chat bot.",
+        "Trade-offs out loud: A hits the 7 p.m. moment and is small to test. B needs a planning habit. You choose A, with B later."
+      ],
+      "changes": [
+        "+ Ideas: three solutions for one pain",
+        "~ Pains back to normal",
+        "~ Answer steps 4 → 6 of 7"
+      ],
+      "metrics": { "steps": 6 },
+      "scene": {
+        "extends": "previous",
+        "caption": "This time the ideas grow out of one ranked pain.",
+        "nodes": [
+          { "id": "pains", "status": "normal" },
+          { "id": "ideas", "x": 8.5, "y": 7.3, "label": "Ideas", "icon": "layers", "kind": "client", "status": "active", "pill": "pick A" }
+        ],
+        "edges": [
+          { "from": "pains", "to": "ideas", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "Close with a metric and a summary",
+      "chapter": "example",
+      "body": [
+        "Name how you would know it works: home-cooked meals per active user per week. Add a <span class=\"term\">guardrail metric</span>, a number that must not get worse, such as recipes started but abandoned.",
+        "Then summarize in three sentences. Your whiteboard ends up like this."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "whiteboard.txt",
+        "code": "Goal: people cook more meals at home (assumed startup)\n\nSegment: solo young professionals (want to cook,\n  default to delivery, few products for one person)\nPains: 1. what to cook with what I have at 7 p.m.  <- pick\n       2. food spoils when shopping for one\n       3. cooking feels slow after work\nIdeas: A. fridge photo -> 3 recipes under 20 min  <- pick\n       B. weekly plan + grocery list for one (later)\n       C. recipe chat bot (unclear edge over A)\nTrade-off: A is small to test; B needs a habit change\nMetric: home-cooked meals / active user / week\nGuardrail: recipes started but abandoned\nFirst test: 20 users, 2 weeks, count meals cooked",
+        "caption": "Every line traces back to the segment and the pain you chose."
+      },
+      "changes": [
+        "+ Metric: how you will know the idea works",
+        "~ Ideas back to normal",
+        "~ Answer steps 6 → 7 of 7"
+      ],
+      "metrics": { "steps": { "value": 7, "tone": "good" } },
+      "scene": {
+        "extends": "previous",
+        "caption": "The answer ends with a number to watch.",
+        "nodes": [
+          { "id": "ideas", "status": "normal" },
+          { "id": "metric", "x": 5.0, "y": 7.3, "label": "Metric", "icon": "chart", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "from": "ideas", "to": "metric", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Staying broad to stay safe",
+      "chapter": "watch-out",
+      "body": [
+        "Choosing feels risky, so many candidates stay broad: \"for everyone who cooks\", with ten features and no pick. It sounds thorough and shows no judgment.",
+        "Interviewers want to see you choose, explain why, and name what you gave up. A wrong-but-reasoned choice scores better than no choice."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "The opposite trap is a pretty solution with no metric. If you cannot say how you would know it worked, the interviewer cannot tell if you would."
+      },
+      "changes": [
+        "~ Solo Cooks and Pains: warning, left unchosen",
+        "~ Metric back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "No chosen segment or pain means nothing downstream holds together.",
+        "nodes": [
+          { "id": "users", "status": "warn" },
+          { "id": "pains", "status": "warn" },
+          { "id": "metric", "status": "normal" }
+        ]
+      }
+    },
+    {
+      "title": "Recap: one user, one pain, one bet",
+      "chapter": "recap",
+      "body": [
+        "Clarify the goal and state assumptions. Pick one segment and one ranked pain. Generate several solutions, choose one with its trade-offs, and name a metric plus a guardrail.",
+        "The interviewer is watching how you narrow a fog into a bet, not whether you found the perfect app."
+      ],
+      "changes": [
+        "~ Solo Cooks and Pains: chosen again",
+        "~ You: the full path, ready"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "From prompt to segment to pain to idea to metric, in one line.",
+        "nodes": [
+          { "id": "users", "status": "ok" },
+          { "id": "pains", "status": "ok" },
+          { "id": "you", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "you>users", "packet": { "kind": "request", "speed": "slow" } },
+          { "id": "users>pains", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "pains>ideas", "packet": { "kind": "job", "speed": "slow" } },
+          { "id": "ideas>metric", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "The prompt is \"Design a product for people who travel for work.\" Your first idea is a smart packing app. What do you say first?",
+      "options": [
+        { "text": "Describe the packing app's main screens so the interviewer sees your idea early.", "why": "You would be building on a guess about who the user is and what hurts. That is the solution-first trap." },
+        { "text": "Ask a couple of clarifying questions about the goal, then propose a few traveler segments to choose from.", "correct": true, "why": "Clarifying and segmenting first means every later idea is anchored to a real user and problem." },
+        { "text": "List every feature a business traveler could want, so you cover all cases.", "why": "Breadth without a choice shows no judgment. Interviewers want to see you narrow down." }
+      ]
+    },
+    {
+      "question": "You have listed three segments for a cooking product and feel unsure which is best. What is the strongest move?",
+      "options": [
+        { "text": "Keep all three, to avoid picking the wrong one.", "why": "Serving everyone means designing for no one. The interviewer cannot see your judgment if you never choose." },
+        { "text": "Ask the interviewer which segment they prefer.", "why": "A clarifying question is fine, but handing over the core decision skips the part they are scoring." },
+        { "text": "Pick one, give a short reason, and name what you are leaving out.", "correct": true, "why": "A reasoned choice with its trade-off is exactly the judgment the round tests, even if another choice was possible." }
+      ]
+    },
+    {
+      "question": "You are asked to improve a music streaming app. What changes compared with \"design a product for X\"?",
+      "options": [
+        { "text": "Nothing: start with your favorite feature idea for the app.", "why": "Improving still starts with goals and users, not a favorite feature." },
+        { "text": "You start by asking what the app's goal is and who uses it, then pick a segment of its current users.", "correct": true, "why": "The path is the same, but it begins from the existing product's goal and its real users." },
+        { "text": "You skip users, since the app already has them, and go straight to metrics.", "why": "Existing users still differ in needs. You still pick a segment and a pain before proposing changes." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A product sense answer walks one path: <b>clarify</b>, segment, pains, prioritize, solutions, trade-offs, <b>metric</b>.",
+    "Pick <b>one user segment</b> and <b>one pain</b>, and say why. Choosing is the skill being tested.",
+    "Generate two or three solutions before choosing one, and say what you gave up.",
+    "End with a success metric and a <b>guardrail metric</b>, then a short summary.",
+    "For \"improve product Y\", start from Y's goal and its current users, then follow the same path."
+  ]
+}

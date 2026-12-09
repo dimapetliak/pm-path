@@ -1,0 +1,676 @@
+{
+  "id": "retention-and-cohorts",
+  "title": "Retention and cohorts",
+  "summary": "A single churn number hides who leaves and when. You group cafés into cohorts, read retention curves and a cohort table, and tell logo churn from revenue churn.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "Why one blended churn number hides what is happening",
+    "How to read a <b>retention curve</b>, and what a flattening curve means",
+    "How to read a <b>cohort table</b> across rows and down columns",
+    "The difference between <b>logo churn</b> and <b>revenue churn</b>"
+  ],
+  "glossary": {
+    "churn": "The share of paying customers who cancel in a period, usually a month.",
+    "cohort": "A group of customers who started in the same period, such as all cafés that first paid in January, followed together over time.",
+    "retention curve": "A line showing what share of one cohort is still active or paying after each month since it started.",
+    "cohort table": "A grid with one row per cohort and one column per month since start, showing the share still active in each cell.",
+    "logo churn": "The share of customer accounts that cancel in a period, counting each account once, whatever it pays.",
+    "revenue churn": "The share of recurring revenue lost to cancellations and downgrades in a period. Net revenue churn also subtracts revenue gained from existing customers."
+  },
+  "metrics": [
+    {
+      "id": "churn",
+      "label": "Logo churn",
+      "icon": "alert",
+      "unit": "%/mo"
+    },
+    {
+      "id": "ret6",
+      "label": "6-mo retention",
+      "icon": "refresh",
+      "unit": "%"
+    },
+    {
+      "id": "rev",
+      "label": "Revenue churn",
+      "icon": "money",
+      "unit": "%/mo"
+    }
+  ],
+  "steps": [
+    {
+      "title": "1,200 cafés, and 4% leave each month",
+      "chapter": "setup",
+      "body": [
+        "About 1,200 Cafés (Shiftly's paying customers) use Shiftly, the scheduling app. Each month about 4% of them cancel: Shiftly's <span class=\"term\">churn</span>.",
+        "Analytics (Shiftly's usage dashboards) shows you, the PM, that one number every month. In last lesson's metric tree, this is the Lost branch."
+      ],
+      "metrics": {
+        "churn": 4
+      },
+      "scene": {
+        "caption": "Cafés use Shiftly; Analytics reports one churn number to you.",
+        "nodes": [
+          {
+            "id": "cafes",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Cafés",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd"
+          },
+          {
+            "id": "shiftly",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "Shiftly",
+            "icon": "calendar",
+            "kind": "server"
+          },
+          {
+            "id": "analytics",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Analytics",
+            "icon": "chart",
+            "kind": "data"
+          },
+          {
+            "id": "you",
+            "x": 9.8,
+            "y": 0.6,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          }
+        ],
+        "edges": [
+          {
+            "from": "cafes",
+            "to": "shiftly",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "from": "shiftly",
+            "to": "analytics",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "analytics",
+            "to": "you",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "One average cannot answer Priya",
+      "chapter": "problem",
+      "body": [
+        "Priya (Head of Product, your manager) asks: \"Swaps launched in April. Are cafés staying longer since then?\" Churn still reads 4%.",
+        "That number mixes cafés that joined three years ago with cafés that joined last month. Old, loyal cafés rarely leave, so they bury any change among new ones. The average cannot answer her."
+      ],
+      "changes": [
+        "+ Priya: Head of Product, your manager, asks a question",
+        "~ Logo churn 4%: flagged, it cannot answer her"
+      ],
+      "metrics": {
+        "churn": {
+          "value": 4,
+          "tone": "warn"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Priya's question meets a number that blends everyone together.",
+        "nodes": [
+          {
+            "id": "priya",
+            "x": 6.0,
+            "y": 0.6,
+            "label": "Priya",
+            "icon": "graduation-cap",
+            "kind": "neutral",
+            "status": "active"
+          },
+          {
+            "id": "you",
+            "status": "warn"
+          },
+          {
+            "id": "cafes",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "from": "priya",
+            "to": "you",
+            "packet": {
+              "kind": "request"
+            }
+          },
+          {
+            "id": "cafes>shiftly",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "Group cafés by the month they started",
+      "chapter": "idea",
+      "body": [
+        "A <span class=\"term\">cohort</span> is a group of customers who started in the same period. The January cohort is the 50 cafés that first paid in January.",
+        "You follow each cohort on its own, month by month since it started. Now old and new cafés no longer blur together. We zoom into three cohorts."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: one churn rate on a dashboard, like an error rate. PM instinct: split customers by when they started, because a café in month two and a café in year three behave differently."
+      },
+      "changes": [
+        "− Cafés, Shiftly, Analytics, You and Priya: we zoom in",
+        "+ Jan cohort, Mar cohort and May cohort: about 50 cafés each"
+      ],
+      "scene": {
+        "caption": "Three cohorts, each followed from its own start month.",
+        "nodes": [
+          {
+            "id": "jan",
+            "x": 2.2,
+            "y": 1.2,
+            "label": "Jan cohort",
+            "icon": "calendar",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "50 cafés"
+          },
+          {
+            "id": "mar",
+            "x": 2.2,
+            "y": 3.5,
+            "label": "Mar cohort",
+            "icon": "calendar",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "52 cafés"
+          },
+          {
+            "id": "may",
+            "x": 2.2,
+            "y": 5.8,
+            "label": "May cohort",
+            "icon": "calendar",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "49 cafés"
+          }
+        ]
+      }
+    },
+    {
+      "title": "A retention curve: who is still here",
+      "chapter": "how",
+      "body": [
+        "Take the January cohort. Plot the share still paying after 1, 2, 3 months. That line is a <span class=\"term\">retention curve</span>.",
+        "It starts at 100% and drops: 90% after month 1, 82% after month 2, 76% after month 3, then 72%, 70% and 69% at month 6. Most of the loss comes early."
+      ],
+      "changes": [
+        "+ Curve: the January cohort's retention curve",
+        "~ Mar and May cohorts dimmed",
+        "~ 6-mo retention – → 69%"
+      ],
+      "metrics": {
+        "ret6": 69
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "January's 50 cafés, followed for six months.",
+        "nodes": [
+          {
+            "id": "jan",
+            "status": "active"
+          },
+          {
+            "id": "mar",
+            "status": "dim"
+          },
+          {
+            "id": "may",
+            "status": "dim"
+          },
+          {
+            "id": "curve",
+            "x": 6.4,
+            "y": 1.2,
+            "label": "Curve",
+            "icon": "chart",
+            "kind": "data",
+            "pill": "69% at M6"
+          }
+        ],
+        "edges": [
+          {
+            "from": "jan",
+            "to": "curve",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A flattening curve is the good news",
+      "chapter": "how",
+      "body": [
+        "Look at the shape, not only the end. After month 4 the January curve goes almost flat: the cafés still here have found lasting value, and few leave.",
+        "A curve that keeps sliding toward zero means nobody finds that lasting value. Steep early drops point at onboarding; the height of the flat part is what your team works to raise."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "This also explains the blended 4%. New cafés leave at about 10% in their first month; cafés past month 5 leave at 1-2%. Average them and you get a number that fits neither group."
+      },
+      "changes": [
+        "~ Curve: flattens near 69% after month 4",
+        "~ 6-mo retention: marked good"
+      ],
+      "metrics": {
+        "ret6": {
+          "value": 69,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Steep at first, then flat: a core of cafés stays.",
+        "nodes": [
+          {
+            "id": "curve",
+            "status": "ok",
+            "pill": {
+              "text": "flattens",
+              "tone": "good"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A cohort table puts curves side by side",
+      "chapter": "how",
+      "body": [
+        "A <span class=\"term\">cohort table</span> stacks cohorts as rows and months since start as columns. Read across a row for one curve. Read down a column to compare cohorts at the <b>same age</b>.",
+        "At month 3: January 76%, March 77%, May 84%. Cohorts since April keep more cafés. Swaps launched then; that is a clue, not proof."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "cohorts-2026.txt",
+        "code": "% of cafés still paying, by months since they started\n\nStart  Cafés   M1    M2    M3    M4    M5    M6\nJan      50   90%   82%   76%   72%   70%   69%\nFeb      48   88%   81%   75%   71%   69%   68%\nMar      52   90%   83%   77%   73%   71%\nApr      51   92%   86%   81%   79%       (swaps launched)\nMay      49   94%   88%   84%\nJun      53   94%   89%\n\nAcross a row: one cohort's retention curve.\nDown a column: newer cohorts vs older ones at the same age.\nEach cohort is ~50 cafés: one café is about 2 points.",
+        "caption": "Each row is a cohort; each column is an age. Compare down a column."
+      },
+      "changes": [
+        "~ All three cohorts back in focus",
+        "~ Each cohort shows its month-3 retention",
+        "~ Curve dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Same age, different cohorts: May keeps more cafés.",
+        "nodes": [
+          {
+            "id": "jan",
+            "status": "normal",
+            "pill": "76% at M3"
+          },
+          {
+            "id": "mar",
+            "status": "normal",
+            "pill": "77% at M3"
+          },
+          {
+            "id": "may",
+            "status": "active",
+            "pill": {
+              "text": "84% at M3",
+              "tone": "good"
+            }
+          },
+          {
+            "id": "curve",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "id": "jan>curve",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "Losing cafés vs losing dollars",
+      "chapter": "how",
+      "body": [
+        "Most owners run one café; some run a group and pay $49 for each café. In November, 40 of about 1,000 accounts cancelled: 4% <span class=\"term\">logo churn</span>. All 40 were single cafés.",
+        "That cost $1,960 of $58,800 MRR: 3.3% <span class=\"term\">revenue churn</span>. If groups add cafés, the gain offsets losses, and net revenue churn falls further."
+      ],
+      "changes": [
+        "− Jan cohort, Mar cohort, May cohort and Curve",
+        "+ Singles, Groups and MRR: accounts by size, and revenue",
+        "~ Revenue churn – → 3.3%"
+      ],
+      "metrics": {
+        "rev": {
+          "value": 3.3,
+          "tone": "warn"
+        }
+      },
+      "scene": {
+        "caption": "Single cafés leave; groups stay. The two churn numbers differ.",
+        "nodes": [
+          {
+            "id": "singles",
+            "x": 2.2,
+            "y": 1.6,
+            "label": "Singles",
+            "icon": "user",
+            "kind": "person",
+            "shape": "crowd",
+            "status": "error",
+            "pill": {
+              "text": "40 left",
+              "tone": "bad"
+            }
+          },
+          {
+            "id": "groups",
+            "x": 2.2,
+            "y": 6.0,
+            "label": "Groups",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd",
+            "status": "ok",
+            "pill": {
+              "text": "0 left",
+              "tone": "good"
+            }
+          },
+          {
+            "id": "mrr",
+            "x": 6.2,
+            "y": 3.8,
+            "label": "MRR",
+            "icon": "money",
+            "kind": "data",
+            "shape": "token"
+          }
+        ],
+        "edges": [
+          {
+            "from": "singles",
+            "to": "mrr",
+            "status": "error",
+            "packet": {
+              "kind": "error"
+            }
+          },
+          {
+            "from": "groups",
+            "to": "mrr",
+            "packet": {
+              "kind": "secret"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "The cohort query behind the table",
+      "chapter": "example",
+      "body": [
+        "You ask Lena (the engineering lead on your team) to check your query before it feeds the dashboard. A cohort is each account's first paid month; month_n is the age.",
+        "Divide each row's counts by its month 0 count to get the percentages. Writing it yourself teaches you what the table really counts."
+      ],
+      "code": {
+        "language": "sql",
+        "filename": "cohort_retention.sql",
+        "code": "-- Cafés still paying, by start-month cohort (Postgres)\nWITH paid AS (\n  SELECT DISTINCT account_id,\n         date_trunc('month', paid_at) AS m\n  FROM payments\n), months AS (\n  SELECT account_id, m,\n         MIN(m) OVER (PARTITION BY account_id) AS cohort\n  FROM paid\n)\nSELECT cohort,\n       (EXTRACT(YEAR FROM age(m, cohort)) * 12\n        + EXTRACT(MONTH FROM age(m, cohort)))::int AS month_n,\n       COUNT(*) AS still_paying\nFROM months\nGROUP BY 1, 2\nORDER BY 1, 2;",
+        "caption": "Counts accounts paying in each month since their first paid month."
+      },
+      "changes": [
+        "− Singles, Groups and MRR: back to the data",
+        "+ Query: your cohort SQL",
+        "+ Lena and Analytics: review it, then show it"
+      ],
+      "scene": {
+        "caption": "Your query, checked by Lena, feeds the cohort table in Analytics.",
+        "nodes": [
+          {
+            "id": "query",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Query",
+            "icon": "code",
+            "kind": "data",
+            "shape": "stack",
+            "status": "active"
+          },
+          {
+            "id": "lena",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server"
+          },
+          {
+            "id": "analytics",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Analytics",
+            "icon": "chart",
+            "kind": "data"
+          }
+        ],
+        "edges": [
+          {
+            "from": "query",
+            "to": "lena",
+            "packet": {
+              "kind": "request",
+              "direction": "both"
+            }
+          },
+          {
+            "from": "lena",
+            "to": "analytics",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A young cohort always looks great",
+      "chapter": "watch-out",
+      "body": [
+        "Marco (the sales lead) spots the June cohort at 89% and tells a prospect retention is now 89%. But June is two months old. January was 82% at that age too.",
+        "Compare cohorts only at the same age. And with about 50 cafés per cohort, one café moves the number by 2 points, so small gaps are noise."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "A cohort's latest number is its youngest. Quoting it next to a six-month figure from another cohort makes any change look like a big win."
+      },
+      "changes": [
+        "− Query, Lena and Analytics",
+        "+ Jan cohort and Jun cohort: two ages side by side",
+        "+ Marco: the sales lead, quoting the young one"
+      ],
+      "scene": {
+        "caption": "June looks better only because it is younger.",
+        "nodes": [
+          {
+            "id": "jan",
+            "x": 2.2,
+            "y": 1.6,
+            "label": "Jan cohort",
+            "icon": "calendar",
+            "kind": "data",
+            "shape": "tile",
+            "pill": "69% at M6"
+          },
+          {
+            "id": "jun",
+            "x": 2.2,
+            "y": 5.8,
+            "label": "Jun cohort",
+            "icon": "calendar",
+            "kind": "data",
+            "shape": "tile",
+            "pill": {
+              "text": "89% at M2",
+              "tone": "warn"
+            },
+            "status": "warn"
+          },
+          {
+            "id": "marco",
+            "x": 6.2,
+            "y": 5.8,
+            "label": "Marco",
+            "icon": "handshake",
+            "kind": "external",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "from": "jun",
+            "to": "marco",
+            "status": "warn",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: follow each cohort over time",
+      "chapter": "recap",
+      "body": [
+        "A blended churn rate hides who leaves and when. Group customers into cohorts by start month, and follow each one with a retention curve.",
+        "A curve that flattens means a core stays. Compare cohorts at the same age in a cohort table, and track revenue churn next to logo churn."
+      ],
+      "changes": [
+        "~ Jun cohort compared at the same age: 89% vs 82%",
+        "~ Marco dimmed: the claim is corrected"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Same age, fair comparison.",
+        "nodes": [
+          {
+            "id": "jun",
+            "status": "normal",
+            "pill": "89% at M2"
+          },
+          {
+            "id": "jan",
+            "pill": "82% at M2"
+          },
+          {
+            "id": "marco",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "id": "jun>marco",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Two cohorts: January's curve falls to 40% by month 6 and keeps falling. April's curve falls to 65% by month 4, then stays flat. What does this tell you?",
+      "options": [
+        {
+          "text": "April's cafés have found something they keep using; January's had not. Look at what changed for cafés who started in April.",
+          "correct": true,
+          "why": "A flat tail means a core of customers gets lasting value. A curve still sliding at month 6 means that core is missing. Comparing what differed for the two cohorts is the next step."
+        },
+        {
+          "text": "Nothing yet: both cohorts lost cafés, so retention is bad in both.",
+          "why": "The shape matters more than the fact of losses. Every curve drops; a curve that flattens is a very different business from one that keeps falling."
+        },
+        {
+          "text": "January is worse only because it is older; wait for April to catch up.",
+          "why": "They are compared at the same ages here (month 4 and 6), and April is already flat. Age explains young cohorts looking good, not a flat curve."
+        }
+      ]
+    },
+    {
+      "question": "This month 30 accounts cancelled: 29 single cafés and one 12-café group. Logo churn is 3%. What about revenue churn?",
+      "options": [
+        {
+          "text": "Also 3%: churn is churn.",
+          "why": "Logo churn counts accounts; revenue churn counts dollars. One large account leaving moves revenue much more than one small one."
+        },
+        {
+          "text": "Lower than 3%, because most leavers were small.",
+          "why": "Most leavers were small, but the one group paid for 12 cafés. Count the cafés: 29 + 12 = 41 cafés' worth of revenue lost."
+        },
+        {
+          "text": "Higher than logo churn: 41 cafés' worth of MRR is gone from 30 accounts. Find out why the group left.",
+          "correct": true,
+          "why": "The group pays 12 times what a single café pays, so revenue churn runs above logo churn. One large loss deserves its own conversation."
+        }
+      ]
+    },
+    {
+      "question": "In the weekly review, Lena says: \"The newest cohort retains 95%. Our best ever.\" The cohort started paying five weeks ago. What do you say?",
+      "options": [
+        {
+          "text": "\"Great, let's share it with Priya today.\"",
+          "why": "A five-week-old cohort has had one month to leave. Older cohorts also looked like this at the same age."
+        },
+        {
+          "text": "\"Let's compare it with older cohorts at month 1. If it still leads by more than a few points, it is worth watching.\"",
+          "correct": true,
+          "why": "Compare cohorts at the same age, and remember that with about 50 cafés one café moves the number by 2 points. Small gaps are noise."
+        },
+        {
+          "text": "\"Cohort numbers are unreliable; let's go back to monthly churn.\"",
+          "why": "The blended churn number hides exactly the change you want to see. The fix is to compare cohorts fairly, not to stop using them."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "One blended <b>churn</b> number mixes new and old customers and hides change. Split customers into <b>cohorts</b> by start month.",
+    "A <b>retention curve</b> that flattens means a core of customers gets lasting value. One that keeps falling means they do not yet.",
+    "In a <b>cohort table</b>, read across a row for one curve and down a column to compare cohorts at the <b>same age</b>.",
+    "<b>Logo churn</b> counts accounts; <b>revenue churn</b> counts dollars. Track both: one big account can matter more than many small ones.",
+    "Young cohorts always look good, and small cohorts are noisy. Compare like with like."
+  ]
+}

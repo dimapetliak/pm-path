@@ -1,0 +1,339 @@
+{
+  "id": "writing-a-prd",
+  "title": "Writing a lean PRD",
+  "summary": "Payroll export gets the green light. You write the one-page PRD that gives Lena, Omar and Marco the same picture of the problem, and leave the how to them.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "What a <b>PRD</b> is for: one shared picture of the problem, not a full design",
+    "The parts of a lean one-pager: problem, users, goals and <b>non-goals</b>, success metrics, scope, open questions",
+    "What to leave to design and engineering",
+    "Amazon's <b>working backwards</b> press release as an alternative"
+  ],
+  "glossary": {
+    "PRD": "Product requirements document: a short write-up of the problem, who has it, what success looks like and what is in scope.",
+    "one-pager": "A PRD kept to about one page, so people actually read it and keep it up to date.",
+    "non-goal": "Something you state on purpose that this project will not do, so nobody plans for it or promises it.",
+    "success metric": "The number that tells you, after launch, whether the feature solved the problem.",
+    "open question": "Something the team does not know yet, written down with an owner and a date to answer it.",
+    "working backwards": "Amazon's habit of writing the launch press release and FAQ before building, to test whether the idea is worth it."
+  },
+  "metrics": [
+    { "id": "ideas", "label": "Ideas of done", "icon": "eye" },
+    { "id": "open", "label": "Open questions", "icon": "search" }
+  ],
+  "steps": [
+    {
+      "title": "Payroll export gets the green light",
+      "chapter": "setup",
+      "body": [
+        "In your first week you said yes to payroll export: owners want their staff's hours in their payroll software. Marco (the sales lead) needs it for Bean & Co, a 30-café chain he wants to sign.",
+        "Lena (your engineering lead) and Omar (your product designer) start shaping it next sprint. Everyone nods. Everyone thinks they agree."
+      ],
+      "metrics": {
+        "ideas": 1,
+        "open": 0
+      },
+      "scene": {
+        "caption": "You, your team, and Marco with the deal that depends on payroll export.",
+        "nodes": [
+          { "id": "you", "x": 1.8, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "lena", "x": 9.4, "y": 2.0, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "omar", "x": 9.4, "y": 6.0, "label": "Omar", "icon": "pencil", "kind": "client" },
+          { "id": "marco", "x": 5.6, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external" }
+        ]
+      }
+    },
+    {
+      "title": "One ticket, three different features",
+      "chapter": "problem",
+      "body": [
+        "You file one ticket: \"Add payroll export\". A week later Lena has priced live links to five payroll providers. Omar has drawn a new pay-report screen. Marco has told Bean & Co they get totals per café.",
+        "Same two words, three different features. Nobody wrote down which problem you are solving, so each person filled the gap."
+      ],
+      "changes": [
+        "+ Arrows You → Lena and Omar: a one-line ticket",
+        "~ Lena, Omar and Marco: each building a different idea",
+        "~ Ideas of done 1 → 3"
+      ],
+      "metrics": {
+        "ideas": { "value": 3, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "One vague ticket goes out; three different plans come back.",
+        "nodes": [
+          { "id": "lena", "status": "warn" },
+          { "id": "omar", "status": "warn" },
+          { "id": "marco", "status": "warn" }
+        ],
+        "edges": [
+          { "from": "you", "to": "lena", "packet": { "kind": "job" } },
+          { "from": "you", "to": "omar", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "A PRD: one page everyone builds from",
+      "chapter": "idea",
+      "body": [
+        "A <span class=\"term\">PRD</span> (product requirements document) puts the why and the what in writing, so the whole team pictures the same thing. Keep it lean: a <span class=\"term\">one-pager</span> people actually read.",
+        "It is not a design or a build plan. It says what problem we solve, for whom, and how we will know it worked."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: a spec is done when every case is decided. PM instinct: a PRD is done when the team agrees on the problem and on what success looks like. The rest they decide as they build."
+      },
+      "changes": [
+        "+ PRD: one page with the why and the what",
+        "~ Arrows now run You → PRD → Lena and Omar",
+        "~ Lena, Omar and Marco back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The ticket is replaced by one page that everyone reads.",
+        "remove": ["you>lena", "you>omar"],
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "omar", "status": "normal" },
+          { "id": "marco", "status": "normal" },
+          { "id": "prd", "x": 5.6, "y": 4.0, "label": "PRD", "icon": "file", "kind": "data", "shape": "stack", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "prd", "packet": { "kind": "response", "speed": "slow" } },
+          { "from": "prd", "to": "lena", "route": "x-first", "packet": { "kind": "response", "speed": "slow" } },
+          { "from": "prd", "to": "omar", "route": "y-first", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Start with the problem and who has it",
+      "chapter": "how",
+      "body": [
+        "The first section is the <b>problem</b>, in the customer's words. Owners retype staff hours from Shiftly into their payroll software. Rosa says it costs her an hour every two weeks, and typos mean wrong pay.",
+        "Then the <b>users</b>: single-café owners, and chain head offices like Bean & Co. The evidence comes from the Cafés, not your guess."
+      ],
+      "changes": [
+        "+ Cafés: all 1,200 paying customers, the source of the problem",
+        "+ Arrow Cafés → You: interviews and tickets",
+        "~ Lena, Omar and their arrows dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The problem section is filled from what cafés say and do.",
+        "nodes": [
+          { "id": "lena", "status": "dim" },
+          { "id": "omar", "status": "dim" },
+          { "id": "cafes", "x": 1.8, "y": 7.4, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd", "status": "active" }
+        ],
+        "edges": [
+          { "id": "prd>lena", "status": "dim", "packet": false },
+          { "id": "prd>omar", "status": "dim", "packet": false },
+          { "from": "cafes", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Goals, non-goals and how you will know",
+      "chapter": "how",
+      "body": [
+        "<b>Goals</b> say what must be true after launch. <span class=\"term\" data-term=\"non-goal\">Non-goals</span> say what you will not do this time: no live links to payroll providers, no pay calculations. They stop Lena pricing work nobody needs, and stop Marco promising it.",
+        "Then one <span class=\"term\">success metric</span> with a target: the outcome, not the launch."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Non-goals are the section people skip and the one that saves the most arguments. If someone could reasonably assume it is included, and it is not, write it down."
+      },
+      "changes": [
+        "~ Cafés dimmed; Marco active",
+        "+ Arrow PRD → Marco: what he can and cannot promise"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Non-goals reach Marco before his next call with Bean & Co.",
+        "nodes": [
+          { "id": "cafes", "status": "dim" },
+          { "id": "marco", "status": "active" }
+        ],
+        "edges": [
+          { "id": "cafes>you", "status": "dim", "packet": false },
+          { "from": "prd", "to": "marco", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Scope and open questions, in the open",
+      "chapter": "how",
+      "body": [
+        "<b>Scope</b> lists what is in the first version, in plain words: a file of hours per pay period that owners download. Then the <span class=\"term\" data-term=\"open question\">open questions</span>, each with an owner and a date.",
+        "Which file formats do payroll tools accept? Must legal review wage data? Writing down what you do not know is honesty, not weakness."
+      ],
+      "changes": [
+        "~ Marco dimmed; PRD carries four open questions",
+        "~ Open questions 0 → 4"
+      ],
+      "metrics": {
+        "open": { "value": 4, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The PRD now says what it does not know yet.",
+        "nodes": [
+          { "id": "marco", "status": "dim" },
+          { "id": "prd", "pill": { "text": "4 open", "tone": "warn" } }
+        ],
+        "edges": [
+          { "id": "prd>marco", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "The payroll export one-pager",
+      "chapter": "example",
+      "body": [
+        "Here is the PRD, short enough to read in five minutes. You walk Lena and Omar through it in a 30-minute review and they push back on scope. That is the point.",
+        "After the review there is one idea of done again. The open questions stay listed until someone answers them."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "prd-payroll-export.md",
+        "code": "PRD: Payroll export (v1)    Owner: you    Status: draft 2\n\nProblem  Owners retype hours into payroll by hand,\n         ~1 hour per pay period; typos mean wrong pay.\nUsers    Café owners; chain head offices (Bean & Co).\nGoal     Hours reach payroll without retyping.\nNon-goals Live provider links. Pay or tax calculation.\nMetric   30% of active cafés export at least once\n         per pay period within 8 weeks (today: 0%).\nScope    Download approved hours for a pay period,\n         one row per person, with café name for chains.\nOpen     1. Formats the top 3 payroll tools accept (Lena, Fri)\n         2. Legal review of wage data (you, next Wed)\n         3. Where owners look for it (Omar, Fri)\n         4. Per-café totals: needed for Bean & Co? (Marco)",
+        "caption": "Problem, users, goals, non-goals, metric, scope, questions. No screens, no tables."
+      },
+      "changes": [
+        "~ Lena and Omar back in focus: they review the PRD",
+        "~ Ideas of done 3 → 1"
+      ],
+      "metrics": {
+        "ideas": { "value": 1, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Lena and Omar read the same page and push back where it matters.",
+        "nodes": [
+          { "id": "lena", "status": "ok" },
+          { "id": "omar", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "prd>lena", "status": "normal", "packet": { "kind": "request", "direction": "both" } },
+          { "id": "prd>omar", "status": "normal", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Another way: write the press release first",
+      "chapter": "how",
+      "body": [
+        "Amazon often starts the other way round. Its <span class=\"term\">working backwards</span> method, described by Colin Bryar and Bill Carr, asks you to write the launch press release and an FAQ before anyone builds.",
+        "If you cannot write a release a café owner would care about, the idea is not ready. It is a strong test of value before a PRD."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "press-release-draft.md",
+        "code": "Shiftly ends payroll retyping for cafés\n\nOwners now send a whole pay period of hours to their\npayroll software in one download. Rosa, who owns a\n14-person café: \"Payday used to cost me an evening.\nNow it is a click, and nobody's hours are wrong.\"",
+        "caption": "Written from the customer's side. No technology in it."
+      },
+      "changes": [
+        "~ Lena and Omar back to normal",
+        "~ PRD active: tested against a press release"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The same page, checked from the customer's side.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "omar", "status": "normal" },
+          { "id": "prd", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "The trap: writing the how into the PRD",
+      "chapter": "watch-out",
+      "body": [
+        "As an ex-engineer you will want to add the table schema, the CSV column order and where the button goes. Then Lena and Omar become typists for your design, and they stop finding better options.",
+        "Leave screens to Omar and the build to Lena. If you have a strong idea, put it in as a question, not a requirement."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "A PRD that decides the how also hides your guesses as facts. When a guess is wrong, nobody questions it, because it looks like a requirement."
+      },
+      "changes": [
+        "~ PRD warn: full of database and screen details",
+        "~ Lena and Omar dimmed: nothing left to decide"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A PRD that decides everything leaves the team nothing to own.",
+        "nodes": [
+          { "id": "prd", "status": "warn" },
+          { "id": "lena", "status": "dim" },
+          { "id": "omar", "status": "dim" }
+        ]
+      }
+    },
+    {
+      "title": "Recap: one page, one picture",
+      "chapter": "recap",
+      "body": [
+        "A vague ticket let three people build three features in their heads. A lean PRD fixed that: the problem and users, goals and non-goals, one success metric, scope, and open questions with owners.",
+        "It leaves the screens and the build to the team. Amazon's press release is a good first test of whether the idea matters."
+      ],
+      "changes": [
+        "~ PRD back to normal; Lena and Omar back in focus",
+        "~ Marco and Cafés back in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Evidence goes into one page; the same page goes out to everyone.",
+        "nodes": [
+          { "id": "prd", "status": "normal" },
+          { "id": "lena", "status": "normal" },
+          { "id": "omar", "status": "normal" },
+          { "id": "marco", "status": "normal" },
+          { "id": "cafes", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "cafes>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "prd>marco", "status": "normal", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "prd>lena", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "prd>omar", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Lena reads your payroll PRD and asks: \"Are we building live links to payroll providers?\" The PRD does not say. What is the best fix?",
+      "options": [
+        { "text": "Tell her in Slack and move on.", "why": "Marco and Omar have the same question. If the answer lives in a chat thread, the gap stays open for everyone else." },
+        { "text": "Add it to the PRD as a non-goal for v1, with the reason.", "correct": true, "why": "A non-goal written in the PRD answers Lena, stops Marco promising it, and records why, for everyone who reads the page later." },
+        { "text": "Add a full design for live links, so the PRD is complete.", "why": "That adds work nobody agreed to and puts the how in the PRD. The question was about scope, not design." }
+      ]
+    },
+    {
+      "question": "You are drafting the success metric for payroll export. Which one belongs in the PRD?",
+      "options": [
+        { "text": "Payroll export ships by the end of the sprint.", "why": "That is a delivery date: output. It tells you nothing about whether owners stopped retyping hours." },
+        { "text": "Clicks on the Export button.", "why": "Clicks rise with curiosity even if the file is useless. It is a vanity number, not the outcome." },
+        { "text": "Share of active cafés that export at least once per pay period, from 0% to 30% within 8 weeks.", "correct": true, "why": "It measures the change in behavior you want, with a baseline, a target and a date." }
+      ]
+    },
+    {
+      "question": "Omar has not started yet. You already know where the Export button should go and what the file columns should be. What do you put in the PRD?",
+      "options": [
+        { "text": "Exact button position and column order, so nobody wastes time.", "why": "That turns Omar and Lena into typists and hides your guesses as requirements. They own the experience and the build." },
+        { "text": "Nothing; you keep your ideas to yourself.", "why": "Your ideas can help. Hiding them is as unhelpful as imposing them." },
+        { "text": "The need (owners must find it where they approve hours) and your idea as a question for Omar.", "correct": true, "why": "You give the constraint that matters and offer your idea without deciding the design for the person who owns it." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A <b>PRD</b> exists so the whole team pictures the same problem and the same idea of done.",
+    "Keep it to a <b>one-pager</b>: problem, users, goals and non-goals, one success metric, scope, open questions with owners.",
+    "<b>Non-goals</b> prevent the most arguments: write down what someone could reasonably assume is included but is not.",
+    "Leave screens to the designer and the build to engineering. Offer your ideas as questions, not requirements.",
+    "Amazon's <b>working backwards</b> press release tests whether an idea matters to customers before anyone writes a PRD."
+  ]
+}

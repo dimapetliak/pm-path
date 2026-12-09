@@ -1,0 +1,338 @@
+{
+  "id": "running-decisions-and-meetings",
+  "title": "Running decisions and meetings",
+  "summary": "Two meetings about the AI beta ended with no decision. Learn to run one that ends with a call: a pre-read, a named decider, real options, a written record, and a fair way through a clash.",
+  "minutes": 12,
+  "level": "intermediate",
+  "youWillLearn": [
+    "The four parts of a decision meeting: <b>pre-read</b>, <b>decider</b>, <b>options</b> and a <b>written record</b>",
+    "Laying out options with honest <b>trade-offs</b>, including doing nothing",
+    "Handling a clash between two strong stakeholders by separating <b>positions</b> from <b>interests</b>",
+    "Why waiting for everyone to agree is its own decision"
+  ],
+  "glossary": {
+    "decision meeting": "A meeting held to make one named decision, as opposed to sharing updates or exploring ideas.",
+    "pre-read": "A short document sent before a meeting, holding the question, the options and the facts, so the meeting starts informed.",
+    "decider": "The one person who makes the final call on a decision, after hearing everyone's input.",
+    "trade-off": "What you give up to get something else. Every real option has one.",
+    "positions and interests": "From Roger Fisher and William Ury: a position is what someone says they want; an interest is the need behind it.",
+    "decision log": "A shared page listing each decision, who made it, when, why, and when it will be reviewed."
+  },
+  "metrics": [
+    { "id": "meetings", "label": "Meetings held", "icon": "calendar" },
+    { "id": "decision", "label": "AI beta decision", "icon": "check" }
+  ],
+  "steps": [
+    {
+      "title": "The AI beta needs a decision",
+      "chapter": "setup",
+      "body": [
+        "The AI beta (a \"Suggest a rota\" button behind a feature flag) runs at 50 cafés, and its review date has passed. Expand it, keep it, or end it?",
+        "You (Shiftly's PM) run the decision. Marco (the sales lead) and Lena (your engineering lead) hold strong, opposite views. Priya (Head of Product, your manager) will have to sign off."
+      ],
+      "metrics": {
+        "meetings": 0,
+        "decision": "open"
+      },
+      "scene": {
+        "caption": "You sit between two strong views, with Priya above.",
+        "nodes": [
+          { "id": "marco", "x": 2.2, "y": 4.0, "label": "Marco", "icon": "handshake", "kind": "external" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "lena", "x": 9.8, "y": 4.0, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "priya", "x": 6.0, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" }
+        ],
+        "edges": [
+          { "from": "marco", "to": "you", "packet": { "kind": "request", "speed": "slow" } },
+          { "from": "lena", "to": "you", "packet": { "kind": "request", "speed": "slow" } },
+          { "from": "you", "to": "priya", "style": "dashed" }
+        ]
+      }
+    },
+    {
+      "title": "Two meetings, zero decisions",
+      "chapter": "problem",
+      "body": [
+        "Meeting one: nobody has the latest numbers, so everyone argues from memory. Meeting two: Marco says prospects keep asking for AI, Lena says it wakes her team at night. Voices rise. Priya says \"let's take it offline.\"",
+        "Two hours, six people, and the beta is still in limbo."
+      ],
+      "changes": [
+        "~ Marco and Lena clash",
+        "~ Meetings held 0 → 2"
+      ],
+      "metrics": {
+        "meetings": { "value": 2, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Two opposite pushes, and nothing moves up to a decision.",
+        "nodes": [
+          { "id": "marco", "status": "error" },
+          { "id": "lena", "status": "error" }
+        ],
+        "edges": [
+          { "id": "marco>you", "status": "error", "packet": { "kind": "error", "speed": "fast" } },
+          { "id": "lena>you", "status": "error", "packet": { "kind": "error", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "A decision meeting exists to decide",
+      "chapter": "idea",
+      "body": [
+        "A <span class=\"term\">decision meeting</span> has one job: end with a decision. It needs four things. A pre-read, so people arrive informed. A named decider. Real options with trade-offs. A written record afterwards.",
+        "Miss one and you get what you got: a debate that has to happen again."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: get everyone in a room and talk it out until the best answer wins. PM instinct: design the meeting like a function. Clear inputs, one owner, one defined output."
+      },
+      "changes": [
+        "~ You active: you design the meeting",
+        "~ Marco and Lena dimmed for now"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The meeting is something you design, not something that happens to you.",
+        "nodes": [
+          { "id": "you", "status": "active" },
+          { "id": "marco", "status": "dim" },
+          { "id": "lena", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "marco>you", "status": "dim", "packet": false },
+          { "id": "lena>you", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Send a pre-read two days ahead",
+      "chapter": "how",
+      "body": [
+        "Two days before, send a two-page <span class=\"term\">pre-read</span>: the question, the facts from the beta, the options and your recommendation. Open the meeting with ten silent minutes to read it, as Amazon does with its memos.",
+        "Now everyone argues from the same numbers, not from memory."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Put the exact question at the top: \"Expand, keep or end the AI beta, decided by Priya on Thursday.\" A vague question gets a vague meeting."
+      },
+      "changes": [
+        "+ Pre-read: the question, facts and options",
+        "~ You back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One document goes to everyone before the meeting.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "preread", "x": 6.0, "y": 7.4, "label": "Pre-read", "icon": "file", "kind": "data", "shape": "stack", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "preread", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Name the decider before you start",
+      "chapter": "how",
+      "body": [
+        "Say at the start who decides. Here it is Priya, the <span class=\"term\">decider</span>: the beta touches sales and engineering, both of which she answers for. That is the Approver in DACI, from the stakeholder mapping lesson.",
+        "Marco and Lena give input. Everyone gets heard; one person decides."
+      ],
+      "changes": [
+        "~ Priya active, pill: decider",
+        "~ Pre-read back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Everyone can see who makes the call.",
+        "nodes": [
+          { "id": "priya", "status": "active", "pill": { "text": "decider", "tone": "good" } },
+          { "id": "preread", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>priya", "style": "solid", "packet": { "kind": "request", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Real options, each with a cost",
+      "chapter": "how",
+      "body": [
+        "Lay out three options, each with its <span class=\"term\">trade-off</span>. <b>Expand</b> to all cafés: Marco gets a sales story, Lena's team gets about four night alerts a week. <b>Keep</b> 50 cafés and fix quality: safe, but nothing new for prospects. <b>End</b> it: frees the team, and loses the answer to the Competitor.",
+        "Always include doing nothing. It is an option too."
+      ],
+      "changes": [
+        "~ Pre-read active: three options, side by side",
+        "~ Priya back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The options sit in the pre-read, costs included.",
+        "nodes": [
+          { "id": "preread", "status": "active", "pill": "3 options" },
+          { "id": "priya", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>priya", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Find the interests under the clash",
+      "chapter": "how",
+      "body": [
+        "Roger Fisher and William Ury, in <em>Getting to Yes</em>, split <span class=\"term\">positions and interests</span>. Marco's position: expand. His interest: something to show prospects. Lena's position: end it. Her interest: sleep through the night.",
+        "Meet each one before Thursday. In the room, ask each to state the other's interest. The option that serves both often appears."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Like two services fighting over a lock. Ask what each one actually needs from the resource, and often both fit."
+      },
+      "changes": [
+        "~ Marco and Lena active: interests, not positions",
+        "~ Pre-read back to normal",
+        "~ Arrows now carry interests"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Under two opposite positions sit two needs that can both be met.",
+        "nodes": [
+          { "id": "marco", "status": "active" },
+          { "id": "lena", "status": "active" },
+          { "id": "preread", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "marco>you", "status": "normal", "packet": { "kind": "data", "direction": "both", "speed": "slow" } },
+          { "id": "lena>you", "status": "normal", "packet": { "kind": "data", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "The decision, written down",
+      "chapter": "example",
+      "body": [
+        "Thursday, 40 minutes. A fourth option appears: keep the beta at 50, fix the top error, then add 25 cafés Marco picks. Priya decides. Within a day you post it in the <span class=\"term\">decision log</span>.",
+        "It names who decided, why, who disagreed, and when it will be checked."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "decision-log-ai-beta.txt",
+        "code": "Decision: AI beta, next 6 weeks   Date: Thu Apr 9\nDecider: Priya   Driver: you\nInput: Marco, Lena   Informed: Sam, Support\n\nChosen: keep 50 cafés; fix the top error; then\n  add 25 cafés from Marco's prospect list.\nNot chosen: expand to all (night alerts),\n  end it (no answer to the Competitor).\nWhy: gives sales a story without paging Lena's\n  team every night.\nDisagreed: Marco wanted 100 cafés. Committed.\nReview: May 21. Change course if night alerts\n  stay above 1 a week.",
+        "caption": "The decision, the options not chosen, the dissent and a review date."
+      },
+      "changes": [
+        "− Pre-read: replaced by the record",
+        "+ Decision: the written record, posted in a day",
+        "~ Marco and Lena ok; Meetings held 2 → 3",
+        "~ AI beta decision open → made"
+      ],
+      "metrics": {
+        "meetings": { "value": 3, "tone": "neutral" },
+        "decision": { "value": "made", "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "remove": ["preread"],
+        "caption": "One meeting, one decision, one written record.",
+        "nodes": [
+          { "id": "marco", "status": "ok" },
+          { "id": "lena", "status": "ok" },
+          { "id": "decision", "x": 6.0, "y": 7.4, "label": "Decision", "icon": "check", "kind": "data", "shape": "stack", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "marco>you", "packet": false },
+          { "id": "lena>you", "packet": false },
+          { "from": "you", "to": "decision", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Waiting for everyone to agree",
+      "chapter": "watch-out",
+      "body": [
+        "The trap: the decider wants peace, so the decision waits until Marco and Lena agree. They may never. Meanwhile the beta drifts, as in meeting two.",
+        "Consensus is nice to have, not required. Decide, record who disagreed, and ask for commitment. The decisions lesson in Foundations calls this disagree and commit."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "\"Let's take it offline\" with no owner and no date is a decision to do nothing. Leave every decision meeting with a call, or a date and a name for the next step."
+      },
+      "changes": [
+        "~ Priya warns: waiting for agreement",
+        "~ Decision fades: nothing gets recorded"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "If the decider waits for consensus, no record ever gets written.",
+        "nodes": [
+          { "id": "priya", "status": "warn" },
+          { "id": "decision", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "you>decision", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Recap: design the meeting to decide",
+      "chapter": "recap",
+      "body": [
+        "Two meetings failed because nobody knew the facts, the decider or the options. The third worked: a pre-read, Priya named as decider, options with trade-offs, Marco's and Lena's interests on the table, and a record posted within a day.",
+        "A good decision meeting is short because the work happens before it."
+      ],
+      "changes": [
+        "~ Priya back to normal",
+        "~ Decision back: recorded and shared"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Input flows in, the decider decides, and the record goes out.",
+        "nodes": [
+          { "id": "priya", "status": "normal" },
+          { "id": "decision", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "you>decision", "status": "normal", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "marco>you", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "lena>you", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "you>priya", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "You call a meeting to decide whether payroll export becomes a paid add-on. What should go out before it?",
+      "options": [
+        { "text": "A calendar invite titled \"Payroll pricing chat\".", "why": "A vague title gets a vague meeting. People arrive unprepared and debate from memory." },
+        { "text": "A pre-read with the exact question, the facts, two or three options with trade-offs, your recommendation, and who decides.", "correct": true, "why": "That is everything people need to arrive ready. The meeting can then spend its time deciding." },
+        { "text": "Nothing: you will present it all live, so the discussion stays fresh.", "why": "Live presentations eat the meeting, and people react to slides they have seen for the first time." }
+      ]
+    },
+    {
+      "question": "Marco insists on shipping a feature to all cafés now; Lena insists on waiting. Both are getting louder. What do you do?",
+      "options": [
+        { "text": "Let them argue it out; the stronger argument will win.", "why": "The louder person often wins, not the better argument, and the loser feels steamrolled." },
+        { "text": "Ask each what they need underneath, and look for an option that serves both before the decider calls it.", "correct": true, "why": "Separating positions from interests often reveals a third option, and both feel heard either way." },
+        { "text": "Split the difference: ship to half the cafés.", "why": "Halving a position is not the same as meeting the needs behind it. It can leave both worse off." }
+      ]
+    },
+    {
+      "question": "After a good decision meeting, everyone leaves agreeing. A week later Marco tells a prospect something different from what was decided. What was missing?",
+      "options": [
+        { "text": "A written record posted the same day: the decision, why, who decided, and when it will be reviewed.", "correct": true, "why": "Memories of a meeting drift within days. A written record is the shared source of truth everyone can point to." },
+        { "text": "A longer meeting, so everyone understood.", "why": "Length does not fix memory. People leave with different versions of even a short, clear meeting." },
+        { "text": "Priya should have asked Marco to agree out loud.", "why": "Saying yes in the room is not the same as a record. Without one, the drift still happens." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A <b>decision meeting</b> needs four things: a pre-read, a named decider, options with trade-offs, and a written record.",
+    "Send the <b>pre-read</b> two days ahead with the exact question at the top, and give the room time to read it.",
+    "Name <b>one decider</b> before discussion starts. Everyone is heard; one person decides.",
+    "In a clash, separate <b>positions</b> from <b>interests</b>, as in <em>Getting to Yes</em>. A third option often serves both.",
+    "Post the decision in a <b>decision log</b> within a day: what, why, who disagreed, and when it will be reviewed."
+  ]
+}

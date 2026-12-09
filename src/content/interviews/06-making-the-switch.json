@@ -1,0 +1,320 @@
+{
+  "id": "making-the-switch",
+  "title": "Making the switch",
+  "summary": "The paths from engineer to PM, how to build real PM evidence while still in your engineering job, and a portfolio plus a 90-day plan that gets you to the interview.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "Four common paths in: <b>internal transfer</b>, APM programs, technical PM roles and startups",
+    "How to build PM evidence while still an engineer: own a feature end to end, talk to customers, write specs",
+    "What goes into a small PM <b>portfolio</b>",
+    "How to lay out a 90-day plan for the switch"
+  ],
+  "glossary": {
+    "internal transfer": "Moving into a new role inside the company you already work for, often with a lighter interview loop.",
+    "APM program": "An associate product manager program: an entry-level PM track at some larger companies, often aimed at early-career candidates.",
+    "technical PM": "A PM role where the product or its users are technical, such as an API, a platform or developer tools.",
+    "portfolio": "A few short write-ups of product work you did, each showing the problem, your evidence, your decision and the result.",
+    "spec": "A short document that explains the problem, who has it, what we will build, and how we will know it worked."
+  },
+  "metrics": [
+    { "id": "evidence", "label": "PM evidence", "icon": "check", "unit": "pieces" },
+    { "id": "day", "label": "Plan day", "icon": "calendar", "unit": "of 90" }
+  ],
+  "steps": [
+    {
+      "title": "A year before the role opened",
+      "chapter": "setup",
+      "body": [
+        "Rewind once more, to a year before Priya opened the PM role. You are a backend engineer at Shiftly, and Lena is your engineering lead.",
+        "You have started to care more about which problems Shiftly solves than about how. You want to become a PM."
+      ],
+      "metrics": { "evidence": 0, "day": 0 },
+      "scene": {
+        "caption": "You, still an engineer, and your engineering lead.",
+        "nodes": [
+          { "id": "you", "x": 1.5, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "lena", "x": 1.5, "y": 7.3, "label": "Lena", "icon": "code", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "lena", "to": "you", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Wanting it is not evidence",
+      "chapter": "problem",
+      "body": [
+        "In a coffee chat with Priya (Head of Product), you say: \"I'd love to be a PM one day.\" She is friendly, and asks: \"What have you done that a PM does?\"",
+        "You have read two books and many blog posts, but done none of the work. Interest without evidence is hard for a hiring manager to act on."
+      ],
+      "changes": [
+        "+ Priya: Head of Product, a future hiring manager",
+        "~ PM evidence: 0, and now you know it",
+        "~ Lena dimmed"
+      ],
+      "metrics": { "evidence": { "value": 0, "tone": "bad" } },
+      "scene": {
+        "extends": "previous",
+        "caption": "Your interest reaches Priya, with nothing to back it up.",
+        "nodes": [
+          { "id": "lena", "status": "dim" },
+          { "id": "priya", "x": 5.0, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral", "status": "active" }
+        ],
+        "edges": [
+          { "id": "lena>you", "status": "dim", "packet": false },
+          { "from": "you", "to": "priya", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "The shortest door: an internal transfer",
+      "chapter": "idea",
+      "body": [
+        "For most engineers the shortest path is an <span class=\"term\">internal transfer</span>. Your company already trusts you, you know the product and the code, and the loop is often lighter.",
+        "The price: people must see you do PM work before a role opens. So the plan is to build evidence where Priya and Lena can see it."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Tell your manager early that you want to move. A good lead will help you find PM work; a surprise transfer request damages trust you will need."
+      },
+      "changes": [
+        "~ Lena back to normal: she can help you",
+        "~ Arrow Lena → You back on"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Inside Shiftly, the people who must see your evidence already know you.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "priya", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "lena>you", "status": "normal", "packet": { "kind": "response", "direction": "backward" } }
+        ]
+      }
+    },
+    {
+      "title": "Three other doors in",
+      "chapter": "how",
+      "body": [
+        "Other Paths exist. An <span class=\"term\">APM program</span> is an entry-level PM track at some larger companies, often aimed at early-career people. A <span class=\"term\">technical PM</span> role (APIs, platforms, developer tools) values your background directly.",
+        "At a startup, engineers often do PM work already; the title can follow the work. Each door still asks for evidence."
+      ],
+      "changes": [
+        "+ Other Paths: APM programs, technical PM, startups"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Doors outside Shiftly ask for the same thing: proof of PM work.",
+        "nodes": [
+          { "id": "paths", "x": 8.5, "y": 4.0, "label": "Other Paths", "icon": "globe", "kind": "external", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "paths", "style": "dashed", "packet": { "kind": "request", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Own one feature, end to end",
+      "chapter": "how",
+      "body": [
+        "You choose the internal door. With Lena's support you volunteer to own one small feature from problem to result: autosave for rotas.",
+        "Not only the code: why it matters, who has the pain, what success looks like, and the numbers after launch. That is your first piece of evidence."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: \"own the feature\" means own the code and the deploy. PM instinct: own the outcome, from the problem before the ticket to the number a month after launch."
+      },
+      "changes": [
+        "− Other Paths: you choose the internal door",
+        "~ You active: owning a feature end to end",
+        "~ PM evidence 0 → 1"
+      ],
+      "metrics": { "evidence": { "value": 1, "tone": "neutral" } },
+      "scene": {
+        "extends": "previous",
+        "remove": ["paths"],
+        "caption": "One feature, owned from the problem to the result.",
+        "nodes": [
+          { "id": "you", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "Talk to customers, write the spec",
+      "chapter": "how",
+      "body": [
+        "You join three customer calls a month, including Rosa (owner of a 14-person café). You write the autosave <span class=\"term\">spec</span>: the problem, who has it, what you will build, how you will know it worked.",
+        "Priya reviews it and leaves twelve comments. That feedback is the point: she now sees you do the work."
+      ],
+      "changes": [
+        "+ Rosa: a café owner you interview",
+        "+ Spec: your one-page plan for autosave",
+        "~ PM evidence 1 → 3"
+      ],
+      "metrics": { "evidence": 3 },
+      "scene": {
+        "extends": "previous",
+        "caption": "Customer calls feed a spec that Priya reviews.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "rosa", "x": 5.0, "y": 4.0, "label": "Rosa", "icon": "user", "kind": "person", "status": "active" },
+          { "id": "spec", "x": 5.0, "y": 7.3, "label": "Spec", "icon": "file", "kind": "data", "shape": "stack", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "rosa", "packet": { "kind": "request", "direction": "both", "returns": "data" } },
+          { "from": "you", "to": "spec", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "A portfolio: three short write-ups",
+      "chapter": "how",
+      "body": [
+        "Collect your work in a small <span class=\"term\">portfolio</span>: two or three one-page write-ups, each with the problem, your evidence, the decision, the result and what you would change.",
+        "Inside Shiftly it backs your case with Priya. Outside, it gives interviewers something concrete to ask about."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "No shipped results yet? A written teardown of a product you use (who it serves, what you would change, how you would measure it) is a fair first entry."
+      },
+      "changes": [
+        "+ Portfolio: your write-ups of real product work",
+        "~ Rosa and Spec back to normal",
+        "~ PM evidence 3 → 4"
+      ],
+      "metrics": { "evidence": 4 },
+      "scene": {
+        "extends": "previous",
+        "caption": "Customer calls and specs become write-ups you can show.",
+        "nodes": [
+          { "id": "rosa", "status": "normal" },
+          { "id": "spec", "status": "normal" },
+          { "id": "portfolio", "x": 8.5, "y": 4.0, "label": "Portfolio", "icon": "folder", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "from": "rosa", "to": "portfolio", "packet": { "kind": "data" } },
+          { "from": "spec", "to": "portfolio", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Your 90-day plan for the switch",
+      "chapter": "example",
+      "body": [
+        "You write the plan down and share it with Lena and Priya. This is the plan to <b>get</b> the job, not your first 90 days in it (Foundations covers those).",
+        "Each month ends with something they can see."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "switch-plan.md",
+        "code": "90 days to a PM case (agreed with Lena, shared with Priya)\n\nDays 1-30   Learn\n  - Tell Lena; ask Priya to mentor me monthly\n  - Join 3 customer calls; read 50 Support tickets\n  - Shadow one discovery cycle with the PM team\nDays 31-60  Do\n  - Own autosave end to end: spec, scope, launch\n  - Define its success metric before we build\nDays 61-90  Show\n  - Report autosave results to the product team\n  - Write 2 portfolio pages; rehearse 6 STAR stories\n  - Ask Priya: what is still missing for a PM role?\n\nKeep: my engineering work on track the whole time",
+        "caption": "Learn, do, show: each month ends with visible evidence."
+      },
+      "changes": [
+        "+ Arrow Portfolio → Priya: your case, shown",
+        "~ Portfolio back to normal; Priya active",
+        "~ Plan day 0 → 90",
+        "~ PM evidence 4 → 5"
+      ],
+      "metrics": { "day": { "value": 90, "tone": "good" }, "evidence": { "value": 5, "tone": "good" } },
+      "scene": {
+        "extends": "previous",
+        "caption": "Ninety days of evidence lands on Priya's desk.",
+        "nodes": [
+          { "id": "portfolio", "status": "normal" },
+          { "id": "priya", "status": "active" }
+        ],
+        "edges": [
+          { "from": "portfolio", "to": "priya", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Do not drop your day job",
+      "chapter": "watch-out",
+      "body": [
+        "The trap: chasing PM work so hard that your engineering slips. Missed reviews and late tickets are what Lena remembers, and an internal move runs on her trust.",
+        "A second trap: taking any job titled PM. Some are pure project tracking, with no say in the why or the what. Ask what decisions the role owns."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Your reputation as an engineer is the currency of an internal transfer. Spend it on PM work only while you keep earning it."
+      },
+      "changes": [
+        "~ Lena: your engineering work is slipping",
+        "~ Priya back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Your lead sees the engineering work slipping.",
+        "nodes": [
+          { "id": "lena", "status": "error" },
+          { "id": "priya", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "lena>you", "status": "error", "packet": { "kind": "error", "direction": "backward" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: evidence opens the door",
+      "chapter": "recap",
+      "body": [
+        "Pick a path, then build evidence where people can see it: own a feature end to end, talk to customers, write specs, and collect it in a portfolio. Keep your engineering work solid.",
+        "Six months later Priya opens the role, and your loop goes well. Your first week as Shiftly's PM starts in Foundations."
+      ],
+      "changes": [
+        "~ Lena back on your side",
+        "~ You: an offer from Priya"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Evidence flows to Priya, and an offer comes back.",
+        "nodes": [
+          { "id": "lena", "status": "ok" },
+          { "id": "you", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "lena>you", "status": "normal", "packet": { "kind": "response", "direction": "backward", "speed": "slow" } },
+          { "id": "you>priya", "packet": { "kind": "response", "direction": "backward", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "You want to move into product at your company. No PM role is open. What is the best first move?",
+      "options": [
+        { "text": "Wait until a role opens, then apply with a strong cover letter.", "why": "By then the hiring manager needs evidence you never built. Interest alone is hard to act on." },
+        { "text": "Tell your lead, ask the Head of Product what evidence they would want, and start owning a small feature end to end.", "correct": true, "why": "It builds trust, sets a target, and creates visible PM evidence before a role exists." },
+        { "text": "Quietly start doing PM work on the side so it is a surprise when you apply.", "why": "Surprises damage the trust an internal transfer depends on, and nobody can help you along the way." }
+      ]
+    },
+    {
+      "question": "You \"owned\" a feature: you wrote all the code and it shipped on time. What is missing for it to count as PM evidence?",
+      "options": [
+        { "text": "Nothing: shipping on time is what PMs are judged on.", "why": "Shipping is output. PM evidence shows the problem, the decision and the result." },
+        { "text": "A more complex technical design.", "why": "Technical depth is engineering evidence. It does not show product judgment." },
+        { "text": "The why, who has the pain, a success metric chosen before building, and what the numbers did after launch.", "correct": true, "why": "Owning end to end means owning the outcome, not only the delivery." }
+      ]
+    },
+    {
+      "question": "An external company offers you a \"PM\" title. In the interview you learn the role mostly tracks other teams' deadlines. What do you ask?",
+      "options": [
+        { "text": "Which decisions about the why and the what this role owns, and who decides them today.", "correct": true, "why": "It tells you whether the title comes with product ownership or is project tracking under another name." },
+        { "text": "Nothing; any PM title is a step forward.", "why": "A title without product decisions gives you little real PM experience to build on." },
+        { "text": "Whether you can keep coding part-time.", "why": "A fair question, but it does not tell you if the role teaches you to be a PM." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "For most engineers the shortest path is an <b>internal transfer</b>; APM programs, technical PM roles and startups are other doors.",
+    "Every door asks for <b>evidence</b>: own a feature end to end, talk to customers, write specs.",
+    "Keep a small <b>portfolio</b>: problem, evidence, decision, result and what you would change.",
+    "Write a 90-day switch plan of <b>learn, do, show</b>, and share it with your lead and the hiring manager.",
+    "Keep your engineering work solid; your reputation is what an internal move runs on."
+  ]
+}

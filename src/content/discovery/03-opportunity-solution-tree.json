@@ -1,0 +1,673 @@
+{
+  "id": "opportunity-solution-tree",
+  "title": "The opportunity solution tree",
+  "summary": "Fourteen ideas and no way to choose. Teresa Torres' opportunity solution tree links an outcome to customer needs, solutions and tests, and a weekly habit keeps it fresh.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "The four layers of Teresa Torres' <b>opportunity solution tree</b>: outcome, opportunities, solutions, assumption tests",
+    "Why opportunities come from interviews, phrased in the customer's words",
+    "How to pick a <b>target opportunity</b> and compare several solutions for it",
+    "What <b>continuous discovery</b> looks like as a weekly habit"
+  ],
+  "glossary": {
+    "opportunity solution tree": "Teresa Torres' diagram linking one outcome to customer needs (opportunities), each need to several solutions, and each solution to small tests.",
+    "product outcome": "A change in customer behavior that the team can move directly, like owners spending less time on the rota.",
+    "opportunity": "A customer need, pain or desire heard in research and written in the customer's words, with no feature in it.",
+    "target opportunity": "The one opportunity the team chooses to work on now, after comparing it with the others.",
+    "assumption test": "A small, fast experiment that checks one belief a solution depends on.",
+    "continuous discovery": "Teresa Torres' habit: the team that builds the product talks to customers at least weekly, in small steps, toward an outcome."
+  },
+  "metrics": [
+    {
+      "id": "ideas",
+      "label": "Backlog ideas",
+      "icon": "list"
+    },
+    {
+      "id": "linked",
+      "label": "Ideas on tree",
+      "icon": "link"
+    },
+    {
+      "id": "rota",
+      "label": "Owner rota time",
+      "icon": "clock",
+      "unit": "h/wk"
+    }
+  ],
+  "steps": [
+    {
+      "title": "A new goal and a full backlog",
+      "chapter": "setup",
+      "body": [
+        "Priya (Head of Product, your manager) gives your trio a goal: cut churn from 4% to 3% a month. The trio is You (the PM), Lena (engineering lead) and Omar (designer).",
+        "The Backlog, the list of ideas and requests, already holds 14 ideas. Owners spend about 3 hours a week on the rota."
+      ],
+      "metrics": {
+        "ideas": 14,
+        "linked": 0,
+        "rota": 3
+      },
+      "scene": {
+        "caption": "A goal from Priya above, a long Backlog beside you, your team below.",
+        "nodes": [
+          {
+            "id": "priya",
+            "x": 6.0,
+            "y": 0.5,
+            "label": "Priya",
+            "icon": "graduation-cap",
+            "kind": "neutral"
+          },
+          {
+            "id": "you",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          },
+          {
+            "id": "backlog",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Backlog",
+            "icon": "list",
+            "kind": "data"
+          },
+          {
+            "id": "lena",
+            "x": 4.2,
+            "y": 7.4,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server"
+          },
+          {
+            "id": "omar",
+            "x": 7.8,
+            "y": 7.4,
+            "label": "Omar",
+            "icon": "pencil",
+            "kind": "client"
+          }
+        ],
+        "edges": [
+          {
+            "from": "priya",
+            "to": "you",
+            "packet": {
+              "kind": "request"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Three favorites, one week of debate",
+      "chapter": "problem",
+      "body": [
+        "Each of you has a favorite. Lena wants the AI beta everywhere. Omar wants a new rota editor. You want rota templates.",
+        "A week of meetings later, nobody can say how any idea moves churn. The loudest argument is winning, and none of the 14 ideas is tied to the goal."
+      ],
+      "changes": [
+        "~ Priya dimmed; Backlog in trouble",
+        "+ Arrow You → Backlog: three favorites pile on",
+        "~ Ideas on tree stays at 0"
+      ],
+      "metrics": {
+        "linked": {
+          "value": 0,
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Ideas pile into the Backlog with no line back to the goal.",
+        "nodes": [
+          {
+            "id": "priya",
+            "status": "dim"
+          },
+          {
+            "id": "backlog",
+            "status": "error"
+          }
+        ],
+        "edges": [
+          {
+            "id": "priya>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "you",
+            "to": "backlog",
+            "packet": {
+              "kind": "job",
+              "speed": "fast"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A tree from outcome to solution",
+      "chapter": "idea",
+      "body": [
+        "Teresa Torres, in <em>Continuous Discovery Habits</em>, draws an <span class=\"term\">opportunity solution tree</span>. At the root sits a <span class=\"term\">product outcome</span> your team can move: owner rota time from 3 to 2 hours a week, which should help churn.",
+        "Below it, opportunities: customer needs. Below each need, solutions. Every idea must hang off a need, or it waits."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "It works like a dependency graph. Every leaf traces back to the root. An idea with no path to the outcome is dead code: it may be clever, but nothing calls it."
+      },
+      "changes": [
+        "− Priya, You, Backlog, Lena, Omar: we draw the tree",
+        "+ Outcome: owner rota time, 3 → 2 hours",
+        "+ Opportunity and Solution: a need, and one fix"
+      ],
+      "scene": {
+        "caption": "The outcome at the top, a need under it, a solution under the need.",
+        "nodes": [
+          {
+            "id": "outcome",
+            "x": 6.0,
+            "y": 0.6,
+            "label": "Outcome",
+            "icon": "chart",
+            "kind": "data",
+            "status": "active"
+          },
+          {
+            "id": "opp1",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "Opportunity",
+            "icon": "user",
+            "kind": "person"
+          },
+          {
+            "id": "sol1",
+            "x": 6.0,
+            "y": 7.4,
+            "label": "Solution",
+            "icon": "box",
+            "kind": "server"
+          }
+        ],
+        "edges": [
+          {
+            "from": "outcome",
+            "to": "opp1"
+          },
+          {
+            "from": "opp1",
+            "to": "sol1"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Opportunities come from interviews",
+      "chapter": "how",
+      "body": [
+        "You do not brainstorm <span class=\"term\" data-term=\"opportunity\">opportunities</span>; you hear them. Your 12 interviews give three, in owners' words: \"I chase staff for availability, then retype it.\" \"Last-minute gaps wreck my Saturday.\" \"I worry swaps cause overtime.\"",
+        "\"I need an availability form\" is not an opportunity. It is a solution wearing a customer's voice."
+      ],
+      "changes": [
+        "~ Opportunity becomes Chasing staff",
+        "+ Late gaps and Overtime: two more needs",
+        "− Solution: back later, once we pick a need"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Three needs from real interviews hang under the outcome.",
+        "remove": [
+          "sol1"
+        ],
+        "nodes": [
+          {
+            "id": "outcome",
+            "status": "normal"
+          },
+          {
+            "id": "opp1",
+            "x": 2.2,
+            "label": "Chasing staff",
+            "status": "active"
+          },
+          {
+            "id": "opp2",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "Late gaps",
+            "icon": "user",
+            "kind": "person",
+            "status": "active"
+          },
+          {
+            "id": "opp3",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Overtime",
+            "icon": "user",
+            "kind": "person",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "from": "outcome",
+            "to": "opp2"
+          },
+          {
+            "from": "outcome",
+            "to": "opp3"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Pick one target opportunity",
+      "chapter": "how",
+      "body": [
+        "Compare the needs: how many cafés feel it, how often, how much it hurts, and whether it fits Shiftly's strategy. Chasing staff came up in 9 of 12 interviews, every week, and in all three cancelled cafés.",
+        "It becomes your <span class=\"term\">target opportunity</span>. The other two stay on the tree for later."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Compare opportunities with each other, not one at a time. \"Is this important?\" is always yes. \"Is this more important than that?\" forces a real choice."
+      },
+      "changes": [
+        "~ Chasing staff: the target",
+        "~ Late gaps and Overtime dimmed: later"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One need is chosen; the others wait on the tree.",
+        "nodes": [
+          {
+            "id": "opp1",
+            "status": "ok"
+          },
+          {
+            "id": "opp2",
+            "status": "dim"
+          },
+          {
+            "id": "opp3",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "id": "outcome>opp2",
+            "status": "dim"
+          },
+          {
+            "id": "outcome>opp3",
+            "status": "dim"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Three solutions, then the tests",
+      "chapter": "how",
+      "body": [
+        "Under the target, the trio sketches three solutions: staff set availability in the phone app; a Friday reminder text to staff; a draft rota filled from availability. Lena notes the third reuses data Shiftly already stores.",
+        "Under each solution go <span class=\"term\" data-term=\"assumption test\">assumption tests</span>, the next lesson."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: take the first good solution and design it properly. PM instinct: compare at least three for the same need. Options expose trade-offs; a single idea only gets defended."
+      },
+      "changes": [
+        "− Late gaps and Overtime: we zoom into the target",
+        "+ In-app, Reminder, Auto-draft: three solutions",
+        "~ Ideas on tree 0 → 3"
+      ],
+      "metrics": {
+        "linked": {
+          "value": 3,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "One need, three competing solutions under it.",
+        "remove": [
+          "opp2",
+          "opp3"
+        ],
+        "nodes": [
+          {
+            "id": "opp1",
+            "status": "active"
+          },
+          {
+            "id": "s1",
+            "x": 2.2,
+            "y": 7.4,
+            "label": "In-app",
+            "icon": "phone",
+            "kind": "server"
+          },
+          {
+            "id": "s2",
+            "x": 5.8,
+            "y": 7.4,
+            "label": "Reminder",
+            "icon": "bell",
+            "kind": "server"
+          },
+          {
+            "id": "s3",
+            "x": 9.4,
+            "y": 7.4,
+            "label": "Auto-draft",
+            "icon": "sparkle",
+            "kind": "server"
+          }
+        ],
+        "edges": [
+          {
+            "from": "opp1",
+            "to": "s1"
+          },
+          {
+            "from": "opp1",
+            "to": "s2"
+          },
+          {
+            "from": "opp1",
+            "to": "s3"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Keep the tree alive every week",
+      "chapter": "how",
+      "body": [
+        "A tree drawn once goes stale. Torres' <span class=\"term\">continuous discovery</span> means the trio talks to at least one café every week, together, and updates the tree after each call.",
+        "Recruiting runs on autopilot: a line in the app invites owners to a 20-minute call. New needs join the tree; weak ones fall off."
+      ],
+      "changes": [
+        "− Outcome, Chasing staff, In-app, Reminder, Auto-draft",
+        "+ Cafés, You, Lena and Omar: the weekly loop",
+        "+ Tree: the opportunity solution tree, kept current"
+      ],
+      "scene": {
+        "caption": "A steady flow from cafés, through the trio, into the tree.",
+        "nodes": [
+          {
+            "id": "cafes",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Cafés",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd"
+          },
+          {
+            "id": "you",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person",
+            "status": "active"
+          },
+          {
+            "id": "tree",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Tree",
+            "icon": "layers",
+            "kind": "data"
+          },
+          {
+            "id": "lena",
+            "x": 4.2,
+            "y": 7.4,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server"
+          },
+          {
+            "id": "omar",
+            "x": 7.8,
+            "y": 7.4,
+            "label": "Omar",
+            "icon": "pencil",
+            "kind": "client"
+          }
+        ],
+        "edges": [
+          {
+            "from": "cafes",
+            "to": "you",
+            "label": "weekly call",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "you",
+            "to": "tree",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Your tree, version three",
+      "chapter": "example",
+      "body": [
+        "After three weeks of calls, the tree fits on one screen. Every line traces to the outcome, and the evidence count sits beside each need.",
+        "Of the 14 Backlog ideas, three hang on the tree. The other eleven wait until a need calls for them."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "ost-v3.md",
+        "code": "Outcome: owner rota time 3 -> 2 h/week by Q3\n\n[*] \"I chase staff for availability, then\n    retype it\" (9 of 12 calls, 3 of 3 leavers)\n    - Staff set availability in the phone app\n        test: will staff fill it in? (next)\n    - Friday reminder text to staff\n    - Draft rota filled from availability\n[ ] \"Last-minute gaps wreck my Saturday\" (6/12)\n[ ] \"I worry swaps cause overtime\" (3/12)\n\n[*] = target opportunity. Updated after each\nweekly call. Ideas not on the tree: 11.",
+        "caption": "Needs in the owners' words, evidence beside each, one target."
+      },
+      "changes": [
+        "~ Tree: version three, after weekly calls",
+        "~ Cafés, Lena and Omar dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The tree is the team's shared picture of what to work on.",
+        "nodes": [
+          {
+            "id": "tree",
+            "status": "ok"
+          },
+          {
+            "id": "cafes",
+            "status": "dim"
+          },
+          {
+            "id": "lena",
+            "status": "dim"
+          },
+          {
+            "id": "omar",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "id": "cafes>you",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "Solutions dressed as opportunities",
+      "chapter": "watch-out",
+      "body": [
+        "Marco (the sales lead) adds a need: \"Owners need AI scheduling.\" That is a solution in disguise. Hang it as a need and its branch has exactly one answer: the one already chosen.",
+        "Ask what the owner is trying to do. Write that as the opportunity, and the AI idea becomes one solution among several."
+      ],
+      "changes": [
+        "+ Marco: the sales lead, adds \"AI scheduling\"",
+        "~ Tree: a solution lands where a need belongs"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A solution slips into the tree at the level of needs.",
+        "nodes": [
+          {
+            "id": "tree",
+            "status": "error"
+          },
+          {
+            "id": "marco",
+            "x": 9.8,
+            "y": 0.5,
+            "label": "Marco",
+            "icon": "handshake",
+            "kind": "external",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "from": "marco",
+            "to": "tree",
+            "packet": {
+              "kind": "error"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: every idea hangs off a need",
+      "chapter": "recap",
+      "body": [
+        "Start from a product outcome. Hang opportunities heard in interviews under it, in customers' words. Pick one target, compare at least three solutions, and test their assumptions.",
+        "Talk to a café every week and redraw the tree. Ideas with no path to the outcome wait in the Backlog."
+      ],
+      "changes": [
+        "~ Marco dimmed; Tree fixed",
+        "~ Cafés, Lena, Omar back in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Customers feed the trio every week, and the trio keeps the tree honest.",
+        "nodes": [
+          {
+            "id": "marco",
+            "status": "dim"
+          },
+          {
+            "id": "tree",
+            "status": "ok"
+          },
+          {
+            "id": "cafes",
+            "status": "normal"
+          },
+          {
+            "id": "lena",
+            "status": "normal"
+          },
+          {
+            "id": "omar",
+            "status": "normal"
+          }
+        ],
+        "edges": [
+          {
+            "id": "marco>tree",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "cafes>you",
+            "status": "normal",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Interview notes say: \"I need a button that copies last month's rota.\" How do you put this on the tree?",
+      "options": [
+        {
+          "text": "As an opportunity: \"Copy last month button\".",
+          "why": "That is a solution in the customer's voice. As a need, it leaves room for only one answer."
+        },
+        {
+          "text": "Ask what the button would let them do, and write the need, for example \"Most weeks look the same and I rebuild them anyway\".",
+          "correct": true,
+          "why": "The need is the opportunity. The button becomes one solution, and others can compete with it."
+        },
+        {
+          "text": "Leave it off; customers should not suggest features.",
+          "why": "The suggestion is a useful clue. Dig under it rather than throwing it away."
+        }
+      ]
+    },
+    {
+      "question": "Priya's goal is churn from 4% to 3%. What should sit at the root of your trio's tree?",
+      "options": [
+        {
+          "text": "A product outcome the trio can move, like owner rota time, that you believe drives churn.",
+          "correct": true,
+          "why": "A product outcome responds to your work quickly and links to the business goal."
+        },
+        {
+          "text": "Churn itself, since that is what Priya asked for.",
+          "why": "Churn lags by months and has many causes, so your trio cannot steer by it week to week."
+        },
+        {
+          "text": "The feature you think will fix churn.",
+          "why": "A feature at the root makes the tree a justification, not a search."
+        }
+      ]
+    },
+    {
+      "question": "Your tree has been the same for six weeks, and the trio stopped calling cafés after the first round. What is the risk?",
+      "options": [
+        {
+          "text": "None; the research is done and the tree is complete.",
+          "why": "Customers, the market and your own product keep changing. A tree is a living picture, not a finished document."
+        },
+        {
+          "text": "The tree looks too simple to share with Priya.",
+          "why": "Simplicity is not the problem. Stale evidence is."
+        },
+        {
+          "text": "You keep deciding on old evidence and miss new needs; weekly calls keep the tree current.",
+          "correct": true,
+          "why": "Continuous discovery means small, weekly contact with customers so the tree stays true."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "The <b>opportunity solution tree</b>: one outcome, then customer needs, then solutions, then assumption tests.",
+    "<b>Opportunities</b> come from interviews, in the customer's words, with no feature in them.",
+    "Pick one <b>target opportunity</b> by comparing needs, then compare at least three solutions for it.",
+    "<b>Continuous discovery</b>: the trio talks to customers every week and updates the tree.",
+    "An idea with no path to the outcome waits, however good it sounds."
+  ]
+}

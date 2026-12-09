@@ -1,0 +1,312 @@
+{
+  "id": "written-updates",
+  "title": "Written updates people read",
+  "summary": "Your weekly update buried a slipped date and sales promised the wrong one. Learn to put the bottom line first, and when to write status versus a narrative.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "<b>Bottom line up front</b>: the sentence a busy reader needs first",
+    "A weekly update in four parts: status, changes, risks, asks",
+    "The difference between a <b>status</b> update and a <b>narrative</b>, and Amazon's six-page memo",
+    "Why a \"green\" update that hides bad news costs more than the bad news"
+  ],
+  "glossary": {
+    "BLUF": "Bottom line up front: start with the conclusion or the request, then give the details for those who want them.",
+    "weekly update": "A short written note a PM sends on a fixed day, saying where the work stands, what changed, what is at risk and what help is needed.",
+    "RAG status": "A one-word health label for a project: green (on track), amber (at risk) or red (off track).",
+    "narrative": "A piece of writing in full sentences that argues for a decision: the problem, the options, the trade-offs and a recommendation.",
+    "six-pager": "Amazon's narrative memo of up to six pages, read in silence at the start of a meeting before anyone discusses it.",
+    "watermelon status": "A project reported as green on the outside while it is red on the inside."
+  },
+  "metrics": [
+    { "id": "read", "label": "Time to point", "icon": "clock", "unit": "min" },
+    { "id": "pings", "label": "Status pings", "icon": "bell" }
+  ],
+  "steps": [
+    {
+      "title": "Every Friday, one update",
+      "chapter": "setup",
+      "body": [
+        "Payroll export is in build. Every Friday, You (Shiftly's PM) write an Update: one note on how it is going. It goes to Priya (Head of Product, your manager), Sam (the CEO) and Marco (the sales lead, who is selling it to Bean & Co).",
+        "Each reader has about a minute for it."
+      ],
+      "metrics": {
+        "read": 1,
+        "pings": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "caption": "One update goes out to three busy readers each Friday.",
+        "nodes": [
+          { "id": "you", "x": 2.2, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "update", "x": 6.0, "y": 4.0, "label": "Update", "icon": "file", "kind": "data", "shape": "stack" },
+          { "id": "priya", "x": 6.0, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" },
+          { "id": "sam", "x": 9.8, "y": 4.0, "label": "Sam", "icon": "user", "kind": "neutral" },
+          { "id": "marco", "x": 6.0, "y": 7.4, "label": "Marco", "icon": "handshake", "kind": "external" }
+        ],
+        "edges": [
+          { "from": "you", "to": "update", "packet": { "kind": "data" } },
+          { "from": "update", "to": "priya", "packet": { "kind": "data", "speed": "slow" } },
+          { "from": "update", "to": "sam", "packet": { "kind": "data", "speed": "slow" } },
+          { "from": "update", "to": "marco", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "The slipped date was in paragraph five",
+      "chapter": "problem",
+      "body": [
+        "Your update reads like a diary: Monday's work, Tuesday's bug, a long note on testing. In paragraph five: Platform's API is late, so launch moves from March 3 to March 17.",
+        "Marco skims the top and tells Bean & Co March 3. Sam and Priya each message you: \"So where are we?\""
+      ],
+      "changes": [
+        "~ Update: the key fact is buried",
+        "~ Marco promises the old date",
+        "~ Time to point 1 → 6 min",
+        "~ Status pings 0 → 3"
+      ],
+      "metrics": {
+        "read": { "value": 6, "tone": "bad" },
+        "pings": { "value": 3, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The news never reached the readers who needed it.",
+        "nodes": [
+          { "id": "update", "status": "warn" },
+          { "id": "marco", "status": "error" }
+        ],
+        "edges": [
+          { "id": "update>priya", "packet": { "kind": "error", "direction": "backward" } },
+          { "id": "update>sam", "packet": { "kind": "error", "direction": "backward" } },
+          { "id": "update>marco", "status": "error", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Bottom line up front",
+      "chapter": "idea",
+      "body": [
+        "Put the conclusion first. <span class=\"term\">BLUF</span>, bottom line up front, is a habit from US military writing: the first sentence says what the reader must know or do. Details follow for whoever wants them.",
+        "Your first line should have been: \"Launch moves to March 17. Marco, please update Bean & Co.\""
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: tell it in order, like a log, so the reader can follow the reasoning. PM instinct: write it like an error message. The cause and the action first, the stack trace below."
+      },
+      "changes": [
+        "~ Update: the date change is now the first line",
+        "~ Marco back to normal",
+        "~ Time to point 6 → 1 min"
+      ],
+      "metrics": {
+        "read": { "value": 1, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "With the point first, every reader gets it in the first line.",
+        "nodes": [
+          { "id": "update", "status": "active" },
+          { "id": "marco", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "update>priya", "packet": { "kind": "data" } },
+          { "id": "update>sam", "packet": { "kind": "data" } },
+          { "id": "update>marco", "status": "normal", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Four parts of a weekly update",
+      "chapter": "how",
+      "body": [
+        "A good <span class=\"term\">weekly update</span> has the same four parts every week, so readers know where to look. <b>Status</b>: one word, with a <span class=\"term\">RAG status</span> (green, amber or red). <b>What changed</b> since last week. <b>Risks</b> ahead. <b>Asks</b>: decisions or help you need.",
+        "Same day, same shape, every week. The \"so where are we?\" messages stop."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Keep it under 200 words. If an item needs more, link a separate doc. A long update trains people to skip all of them."
+      },
+      "changes": [
+        "~ Update pill: amber",
+        "~ Status pings 3 → 0"
+      ],
+      "metrics": {
+        "pings": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A fixed shape tells each reader where their part is.",
+        "nodes": [
+          { "id": "update", "status": "normal", "pill": { "text": "amber", "tone": "warn" } }
+        ]
+      }
+    },
+    {
+      "title": "Name the person next to each ask",
+      "chapter": "how",
+      "body": [
+        "Readers skim for their own name. So every ask names one person and a date: \"Marco: tell Bean & Co the new date by Tuesday.\" \"Sam: approve add-on pricing by the 10th.\"",
+        "An ask with no name is a wish. Nobody acts on it, and next Friday it is still there."
+      ],
+      "changes": [
+        "~ Marco and Sam active: each has a named ask",
+        "~ Priya dimmed: nothing needed from her"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Two readers have something to do, and they can see it.",
+        "nodes": [
+          { "id": "marco", "status": "active" },
+          { "id": "sam", "status": "active" },
+          { "id": "priya", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "update>priya", "status": "dim", "packet": false },
+          { "id": "update>sam", "packet": { "kind": "request" } },
+          { "id": "update>marco", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Status says where; narrative says why",
+      "chapter": "how",
+      "body": [
+        "A status update reports where things stand. A <span class=\"term\">narrative</span> argues for a decision in full sentences: the problem, the options, the trade-offs, a recommendation. Change direction with a narrative, never with a status line.",
+        "Amazon is the famous case. Jeff Bezos replaced slide decks in senior meetings with a <span class=\"term\">six-pager</span>, read in silence at the start."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Status is the build badge: green or red, at a glance. A narrative is the design doc: you read it before you change the architecture."
+      },
+      "changes": [
+        "+ Memo: a narrative arguing a decision",
+        "~ Marco and Sam back to normal",
+        "~ Priya back in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The update reports; the memo makes a case.",
+        "nodes": [
+          { "id": "marco", "status": "normal" },
+          { "id": "sam", "status": "normal" },
+          { "id": "priya", "status": "normal" },
+          { "id": "memo", "x": 2.2, "y": 0.6, "label": "Memo", "icon": "file", "kind": "data", "shape": "stack", "status": "active" }
+        ],
+        "edges": [
+          { "id": "update>priya", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "update>sam", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "update>marco", "packet": { "kind": "data", "speed": "slow" } },
+          { "from": "you", "to": "memo", "style": "dashed" }
+        ]
+      }
+    },
+    {
+      "title": "This Friday's update, rewritten",
+      "chapter": "example",
+      "body": [
+        "Here is the update you should have sent. The bottom line and the asks fit in the first three lines. The rest is there for anyone who wants the detail.",
+        "Sam reads the top in twenty seconds. Marco sees his name and the new date."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "payroll-export-week-6.txt",
+        "code": "Payroll export, week 6: AMBER\n\nBottom line: launch moves March 3 → March 17.\nMarco: tell Bean & Co the new date by Tue.\nSam: approve add-on pricing by Mar 10.\n\nWhat changed\n- Platform's break-times field ships Mar 8,\n  not Feb 24 (their review queue).\n- File format tested with 3 payroll tools.\nRisks\n- Bean & Co may need a 4th tool. Asking Wed.\nNext week\n- Beta with 5 cafés, including Rosa's.",
+        "caption": "Status word, bottom line and named asks before any detail."
+      },
+      "changes": [
+        "~ Memo dimmed",
+        "~ Update active: the rewritten version"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One short update, read in full by every reader.",
+        "nodes": [
+          { "id": "memo", "status": "dim" },
+          { "id": "update", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>memo", "status": "dim" }
+        ]
+      }
+    },
+    {
+      "title": "The watermelon update",
+      "chapter": "watch-out",
+      "body": [
+        "The classic mistake: reporting green because amber feels like failure. That is a <span class=\"term\">watermelon status</span>: green outside, red inside. Each week the hidden slip grows, and the reveal lands all at once.",
+        "Report amber early, with a plan. Bad news that arrives early is a problem. Bad news that arrives late is a trust problem."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "If you are unsure whether to say amber, say amber. Nobody was ever hurt by hearing about a risk that did not happen."
+      },
+      "changes": [
+        "~ Update pill amber → green, but it is hiding a slip",
+        "~ Update shows trouble underneath"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A green label on a slipping project hides the problem until it is too late.",
+        "nodes": [
+          { "id": "update", "status": "error", "pill": { "text": "green?", "tone": "bad" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: the point first, every Friday",
+      "chapter": "recap",
+      "body": [
+        "A slipped date buried in paragraph five became a wrong promise to Bean & Co. Put the bottom line first. Use the same four parts every week, name a person on every ask, and say amber early.",
+        "Status reports where you are. When you need a decision, write a narrative."
+      ],
+      "changes": [
+        "~ Update back to amber: honest and on top",
+        "~ Memo back in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A short, honest update and a memo for big decisions.",
+        "nodes": [
+          { "id": "update", "status": "ok", "pill": { "text": "amber", "tone": "warn" } },
+          { "id": "memo", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>memo", "status": "normal" }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "The payroll beta found a bug that delays launch by a week. Your update has ten items. Where does the delay go?",
+      "options": [
+        { "text": "In the risks section, near the end, with full details.", "why": "That is where Marco stops reading. The one fact that changes what people do belongs on top." },
+        { "text": "In the first line, with what you need from whom.", "correct": true, "why": "Bottom line up front. A date change changes what Marco tells customers, so it leads the update." },
+        { "text": "Leave it out until you know the exact new date.", "why": "Holding back bad news makes it worse. Say it moved, give your best estimate, and say when you will know more." }
+      ]
+    },
+    {
+      "question": "You want Priya and Sam to approve moving the AI beta from 50 cafés to all cafés. How do you bring it to them?",
+      "options": [
+        { "text": "Add a line in Friday's update: \"Plan: roll out AI beta to all cafés.\"", "why": "A change of direction needs a case, not a status line. Readers will miss it or feel bypassed." },
+        { "text": "Write a short narrative: the problem, the options, the trade-offs and your recommendation, and send it before a decision meeting.", "correct": true, "why": "Narratives are for decisions. In full sentences your reasoning, and its gaps, are visible to the people deciding." },
+        { "text": "Build a 25-slide deck with charts for every metric.", "why": "Slides can hide weak reasoning between bullet points. That is why Amazon moved to written narratives." }
+      ]
+    },
+    {
+      "question": "Your project is a week behind, but you think the team can catch up. Your update template has a status field. What do you write?",
+      "options": [
+        { "text": "Green. You will probably catch up, and amber worries people.", "why": "That is a watermelon status. If you do not catch up, the slip lands late and costs you trust." },
+        { "text": "Red, to be safe.", "why": "Red means off track with no plan. Overstating alarm is also inaccurate and people learn to ignore it." },
+        { "text": "Amber, with what slipped, your plan to catch up and when you will know.", "correct": true, "why": "Amber is honest: a real risk with a plan. Readers can prepare, and nobody is surprised later." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Bottom line up front</b>: the first line says what the reader must know or do.",
+    "A weekly update has four parts every time: <b>status</b>, <b>what changed</b>, <b>risks</b> and <b>asks</b> with a named person and a date.",
+    "Status updates report where you are. Decisions need a <b>narrative</b> in full sentences, like Amazon's six-pager.",
+    "Say <b>amber</b> early. A watermelon status turns a schedule problem into a trust problem."
+  ]
+}

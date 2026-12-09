@@ -1,0 +1,316 @@
+{
+  "id": "scoping-and-slicing",
+  "title": "Scoping and slicing",
+  "summary": "The full payroll vision takes 14 weeks and Bean & Co's trial starts in six. You learn to set an appetite, slice the work into thin end-to-end pieces, and cut scope without cutting quality.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "What an <b>MVP</b> is for, and why it should still be lovable",
+    "How to slice work <b>vertically</b> so every piece is usable",
+    "Why a <b>walking skeleton</b> comes first",
+    "How Shape Up's <b>appetite</b> turns \"how long will it take?\" around",
+    "Why you cut scope, never quality"
+  ],
+  "glossary": {
+    "MVP": "Minimum viable product: the smallest version that lets you learn whether the idea works with real users.",
+    "MLP": "Minimum lovable product: the smallest version people actually enjoy using, not a broken half of a big one.",
+    "vertical slice": "A thin piece of a feature that goes through every layer, from screen to database, so a user can use it on its own.",
+    "walking skeleton": "Alistair Cockburn's term for the thinnest working version that runs end to end, which later slices add to.",
+    "appetite": "In Shape Up, the amount of time a problem is worth to you, decided before the work is designed.",
+    "scope": "What is in a piece of work and what is not."
+  },
+  "metrics": [
+    { "id": "estimate", "label": "Estimate", "icon": "clock", "unit": "weeks" },
+    { "id": "first", "label": "First usable", "icon": "check", "unit": "week" }
+  ],
+  "steps": [
+    {
+      "title": "Bean & Co's trial is six weeks away",
+      "chapter": "setup",
+      "body": [
+        "The payroll stories are written. Marco (the sales lead) has a date: Bean & Co, the 30-café chain, starts a trial in six weeks, and wants payroll export in it.",
+        "The work sits in the Backlog (the list of work waiting for the team). Lena (engineering lead) and Omar (designer) are about to plan it."
+      ],
+      "metrics": {
+        "estimate": "?",
+        "first": "?"
+      },
+      "scene": {
+        "caption": "A deadline from Marco, a Backlog of payroll work, and your team.",
+        "nodes": [
+          { "id": "marco", "x": 1.8, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external" },
+          { "id": "you", "x": 1.8, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "backlog", "x": 5.6, "y": 4.0, "label": "Backlog", "icon": "list", "kind": "data" },
+          { "id": "lena", "x": 9.4, "y": 4.0, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "omar", "x": 9.4, "y": 0.6, "label": "Omar", "icon": "pencil", "kind": "client" }
+        ],
+        "edges": [
+          { "from": "marco", "to": "you", "packet": { "kind": "secret", "speed": "slow" } },
+          { "from": "you", "to": "backlog", "packet": { "kind": "job", "speed": "slow" } },
+          { "from": "backlog", "to": "lena", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "The full vision takes 14 weeks",
+      "chapter": "problem",
+      "body": [
+        "Lena sizes everything anyone has asked for: live links to three payroll providers, chain exports, per-café totals, pay calculation. About 14 weeks.",
+        "Worse, the plan goes layer by layer: data model, then API, then screens. No café can use anything until week 12. The trial would start with nothing."
+      ],
+      "changes": [
+        "~ Backlog error: too much to fit",
+        "~ Estimate ? → 14 weeks",
+        "~ First usable ? → week 12"
+      ],
+      "metrics": {
+        "estimate": { "value": 14, "tone": "bad" },
+        "first": { "value": 12, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Everything at once, and nothing usable until the end.",
+        "nodes": [
+          { "id": "backlog", "status": "error", "pill": { "text": "14 weeks", "tone": "bad" } }
+        ]
+      }
+    },
+    {
+      "title": "MVP: small, but still worth loving",
+      "chapter": "idea",
+      "body": [
+        "Eric Ries, in <em>The Lean Startup</em>, calls the smallest version that lets you learn an <span class=\"term\">MVP</span> (minimum viable product). Many teams now say <span class=\"term\">MLP</span>, minimum lovable product, as a reminder.",
+        "Henrik Kniberg draws it as a skateboard, then a bike, then a car: each one gets you somewhere. A single car wheel gets you nowhere."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Not a quarter of a cake, but a cupcake: the same recipe, every layer, small enough to bake today."
+      },
+      "changes": [
+        "~ Backlog back to normal: the question changes",
+        "~ You active: what is the smallest useful version?"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The question moves from \"how much\" to \"what is the smallest useful thing\".",
+        "nodes": [
+          { "id": "backlog", "status": "normal", "pill": null },
+          { "id": "you", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "Slice vertically, not in layers",
+      "chapter": "how",
+      "body": [
+        "A layer (the whole data model) helps nobody alone. A <span class=\"term\">vertical slice</span> cuts through every layer for one small case: one café downloads one pay period. It is thin, but a real owner can use it.",
+        "Lena and Omar slice the work into four pieces. Each one works on its own and adds to the last."
+      ],
+      "changes": [
+        "~ You back to normal; Lena and Omar active",
+        "~ Backlog: three layers become four slices",
+        "~ First usable week 12 → week 3"
+      ],
+      "metrics": {
+        "first": { "value": 3, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Lena and Omar re-cut the Backlog into four usable slices.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "lena", "status": "active" },
+          { "id": "omar", "status": "active" },
+          { "id": "backlog", "pill": "4 slices" }
+        ]
+      }
+    },
+    {
+      "title": "The walking skeleton comes first",
+      "chapter": "how",
+      "body": [
+        "Alistair Cockburn calls the very first slice a <span class=\"term\">walking skeleton</span>: the thinnest version that runs end to end. One café, approved hours, a plain file download.",
+        "It is ugly but real. Rosa (owner of Rosa's Café, 14 staff) tries it in week one, and you learn what is wrong while change is still cheap."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: build the foundations properly first, then the features. PM instinct: get one thin path working end to end, put it in front of a user, and let that shape the foundations."
+      },
+      "changes": [
+        "+ Rosa: owner of Rosa's Café, the first user to try it",
+        "+ Arrow Lena → Rosa: the skeleton in week one",
+        "~ Omar back to normal; First usable week 3 → week 1"
+      ],
+      "metrics": {
+        "first": { "value": 1, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A thin, working path reaches a real owner in week one.",
+        "nodes": [
+          { "id": "omar", "status": "normal" },
+          { "id": "rosa", "x": 9.4, "y": 7.4, "label": "Rosa", "icon": "user", "kind": "person", "status": "active" }
+        ],
+        "edges": [
+          { "from": "lena", "to": "rosa", "packet": { "kind": "response", "direction": "both", "returns": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Set the appetite before the estimate",
+      "chapter": "how",
+      "body": [
+        "In <em>Shape Up</em>, Ryan Singer of Basecamp flips the usual question. Not \"how long will it take?\" but \"how much time is this worth?\" That is the <span class=\"term\">appetite</span>.",
+        "You set it at six weeks, to match the trial. Time is now fixed; <span class=\"term\">scope</span> is what moves. The slices that fit go in; the rest waits."
+      ],
+      "changes": [
+        "~ Lena and Rosa back to normal; Marco active",
+        "~ Estimate 14 → 6 weeks: scope fits the appetite"
+      ],
+      "metrics": {
+        "estimate": { "value": 6, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Marco's date becomes the appetite; the Backlog bends to fit it.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "rosa", "status": "normal" },
+          { "id": "marco", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "Cut scope, never quality",
+      "chapter": "how",
+      "body": [
+        "Something has to give, and it must be <b>scope</b>. Live provider links and pay calculation go. Correct hours, tests and the legal review of wage data stay.",
+        "A smaller feature that is right builds trust. A full feature that sometimes pays Theo wrong destroys it, and the bug fixing eats the time you saved."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "\"Skip the tests, we will add them later\" is a quality cut disguised as a scope cut. Later rarely comes, and payroll bugs cost owners real money."
+      },
+      "changes": [
+        "~ Marco back to normal; Backlog active",
+        "~ Backlog: live links and pay calculation cut; quality kept"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The Backlog loses features, not checks.",
+        "nodes": [
+          { "id": "marco", "status": "normal" },
+          { "id": "backlog", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "The six-week payroll plan",
+      "chapter": "example",
+      "body": [
+        "Here is the plan you agree with Lena, Omar and Marco. Each slice is usable on its own, the cuts are written down, and so is what will not be cut.",
+        "Marco can now tell Bean & Co exactly what the trial includes, and what comes later."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "payroll-v1-slices.md",
+        "code": "Appetite: 6 weeks (Bean & Co trial starts week 7)\n\nWk 1    Skeleton: one café, approved hours, plain file\n        -> Rosa tries it\nWk 2-3  Any pay period; flag unapproved shifts;\n        overnight shifts count where they start\nWk 3-4  Chain export: all cafés in one file\n        -> Bean & Co head office tries it\nWk 5-6  Formats for the two most used payroll tools\n\nCut (not now): live provider links, pay calculation,\n               per-café totals report\nNever cut:     correct hours, tests, legal review",
+        "caption": "Four slices, two named users, and a written list of cuts."
+      },
+      "changes": [
+        "~ Backlog ok: four slices in six weeks",
+        "~ Arrows to Marco and Lena carry the agreed plan"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One plan, agreed by sales, design and engineering.",
+        "nodes": [
+          { "id": "backlog", "status": "ok", "pill": { "text": "6 weeks", "tone": "good" } }
+        ],
+        "edges": [
+          { "id": "marco>you", "packet": { "kind": "response", "direction": "backward" } },
+          { "id": "backlog>lena", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "The trap: an MVP nobody wants twice",
+      "chapter": "watch-out",
+      "body": [
+        "\"MVP\" gets used as an excuse to ship something broken and call it learning. Owners who get wrong hours do not come back for version two; they learn that Shiftly payroll is not trustworthy.",
+        "Small is fine. Sloppy is not. If Rosa would not use the slice twice, it is not done."
+      ],
+      "changes": [
+        "~ Rosa warn: a sloppy slice loses her trust",
+        "~ Backlog back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A broken first version spends the trust the next one needs.",
+        "nodes": [
+          { "id": "rosa", "status": "warn" },
+          { "id": "backlog", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "lena>rosa", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: fix the time, shape the scope",
+      "chapter": "recap",
+      "body": [
+        "The full vision took 14 weeks and gave nothing until week 12. You set a six-week appetite, sliced the work vertically, and put a walking skeleton in Rosa's hands in week one.",
+        "Each slice is small but lovable. You cut features, never correctness, tests or legal review."
+      ],
+      "changes": [
+        "~ Rosa ok: each slice works for her",
+        "~ Arrow Lena → Rosa: working slices again"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Thin, working slices reach owners early and often.",
+        "nodes": [
+          { "id": "rosa", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "lena>rosa", "packet": { "kind": "response", "direction": "both", "returns": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Lena proposes building the full payroll data model in weeks 1-3, the API in weeks 4-5, and the screens in week 6. What do you suggest?",
+      "options": [
+        { "text": "Agree: solid foundations first is good engineering.", "why": "Nobody can use anything until week 6, so you learn nothing from owners until it is too late to change." },
+        { "text": "Ask for a walking skeleton: one café, one period, end to end, in week one.", "correct": true, "why": "A thin end-to-end slice reaches a real owner early, and what Rosa finds shapes the rest of the build." },
+        { "text": "Ask her to do all three layers in parallel to finish sooner.", "why": "That still ships nothing usable until everything joins up at the end. The problem is the slicing, not the speed." }
+      ]
+    },
+    {
+      "question": "Week four: the chain export is behind. An engineer suggests skipping tests on it to save three days. What do you do?",
+      "options": [
+        { "text": "Accept: it is an MVP, and you can add tests later.", "why": "That is a quality cut. Payroll bugs cost owners real money, and later rarely comes." },
+        { "text": "Keep the tests and cut scope instead, like the second payroll format.", "correct": true, "why": "Time is fixed and quality is not negotiable, so scope is what moves. Name the cut and tell Marco." },
+        { "text": "Ask the team to work the weekend to keep everything.", "why": "Overtime hides the real trade-off and burns the team out. It is a decision about scope dressed up as effort." }
+      ]
+    },
+    {
+      "question": "Priya asks how long payroll export will take. Using Shape Up's idea of appetite, what is the best answer?",
+      "options": [
+        { "text": "\"Lena says 14 weeks for everything, so 14 weeks.\"", "why": "That lets the full wish list set the time. The appetite should come from what the problem is worth." },
+        { "text": "\"We will know when we are done.\"", "why": "That gives Priya and Marco nothing to plan with, and nothing stops the scope from growing." },
+        { "text": "\"It is worth six weeks to us, because of the trial. Here is what fits in six weeks, and what does not.\"", "correct": true, "why": "You fix the time from the value, then shape scope to fit, and you are open about what is left out." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "An <b>MVP</b> is the smallest thing that lets you learn; make it <b>lovable</b>, not broken.",
+    "Slice <b>vertically</b>: every piece goes end to end and helps a real user on its own.",
+    "Start with a <b>walking skeleton</b> (Alistair Cockburn): one thin working path in a user's hands early.",
+    "Shape Up's <b>appetite</b> asks what the problem is worth, then shapes scope to fit that time.",
+    "When time is tight, <b>cut scope, never quality</b>: correctness, tests and legal review stay."
+  ]
+}

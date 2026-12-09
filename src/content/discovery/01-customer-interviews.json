@@ -1,0 +1,347 @@
+{
+  "id": "customer-interviews",
+  "title": "Customer interviews that tell the truth",
+  "summary": "Your first owner interview ends in praise and zero facts. Learn Rob Fitzpatrick's Mom Test: who to recruit, what to ask, how to dodge pitching, and how to take notes you can use.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "Why compliments and promises about the future are not evidence",
+    "The three rules of Rob Fitzpatrick's <b>Mom Test</b>",
+    "How to recruit a mix of owners, not only your fans",
+    "How to take notes and write an <b>interview snapshot</b> the same day"
+  ],
+  "glossary": {
+    "rota": "The weekly plan of which staff member works which shift.",
+    "customer interview": "A short conversation where you learn how a customer works today, in their own words, without selling anything.",
+    "Mom Test": "Rob Fitzpatrick's rules for customer interviews: ask about specific past events, not opinions, so even someone who loves you cannot mislead you.",
+    "past behavior": "What a person actually did in a real, recent situation, as opposed to what they say they would do.",
+    "fluff": "Fitzpatrick's word for vague answers: generic claims (\"I usually\"), promises (\"I would\") and hypotheticals. They sound like data but are not.",
+    "interview snapshot": "Teresa Torres' one-page summary of a single interview, written right after it: who, the key story, quotes, needs and insights.",
+    "leading question": "A question that hints at the answer you hope for, so the person tends to give it back to you."
+  },
+  "metrics": [
+    { "id": "calls", "label": "Interviews", "icon": "chat" },
+    { "id": "facts", "label": "Facts heard", "icon": "check" },
+    { "id": "praise", "label": "Compliments", "icon": "alert" }
+  ],
+  "steps": [
+    {
+      "title": "A week of owner calls ahead",
+      "chapter": "setup",
+      "body": [
+        "Priya, your manager, asks you (Shiftly's new PM) to learn why owners spend about 3 hours a week on the <span class=\"term\">rota</span>, the shift plan. Shiftly serves 1,200 Cafés, its paying customers.",
+        "Your first <span class=\"term\">customer interview</span> is with Rosa, who owns Rosa's Café and its 14 staff. You also have an idea you like: ready-made rota templates."
+      ],
+      "metrics": {
+        "calls": 0,
+        "facts": 0,
+        "praise": 0
+      },
+      "scene": {
+        "caption": "You, Rosa, and the 1,200 cafés she stands for.",
+        "nodes": [
+          { "id": "rosa", "x": 2.2, "y": 4.0, "label": "Rosa", "icon": "user", "kind": "person" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "cafes", "x": 9.8, "y": 4.0, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd" }
+        ]
+      }
+    },
+    {
+      "title": "Lovely call, nothing learned",
+      "chapter": "problem",
+      "body": [
+        "You open with your idea, show a templates mockup and ask: \"Would you use this?\" Rosa beams. \"I love it. I'd use it every week.\"",
+        "You hang up happy. Then you read your notes: praise, a promise about the future, and not one fact about how she built last week's rota."
+      ],
+      "changes": [
+        "~ Rosa active; Cafés dimmed",
+        "+ Arrow You ↔ Rosa: your pitch out, praise back",
+        "~ Interviews 0 → 1; Compliments 0 → 6",
+        "~ Facts heard stays at 0"
+      ],
+      "metrics": {
+        "calls": 1,
+        "facts": { "value": 0, "tone": "bad" },
+        "praise": { "value": 6, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Your pitch goes out; only compliments come back.",
+        "nodes": [
+          { "id": "rosa", "status": "active" },
+          { "id": "cafes", "status": "dim" }
+        ],
+        "edges": [
+          { "from": "you", "to": "rosa", "label": "pitch", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "The Mom Test: make lying impossible",
+      "chapter": "idea",
+      "body": [
+        "Rob Fitzpatrick's book <span class=\"term\" data-term=\"Mom Test\">The Mom Test</span> is named for a test: even your mom, who wants to be kind, should not be able to mislead you. You met its core in Problem before solution.",
+        "Three rules. Talk about their life, not your idea. Ask about specific past events, not opinions about the future. Talk less, listen more."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: treat the call as requirements gathering and list the features asked for. PM instinct: collect stories of what happened last week. Features are their guesses; stories are your data."
+      },
+      "changes": [
+        "− Pitch arrow: your idea stays out of the call",
+        "+ Arrow Rosa → You: her stories, not your idea",
+        "~ You active"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The information flows one way: from Rosa's life to you.",
+        "remove": ["you>rosa"],
+        "nodes": [
+          { "id": "you", "status": "active" }
+        ],
+        "edges": [
+          { "from": "rosa", "to": "you", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Recruit a mix, not only your fans",
+      "chapter": "how",
+      "body": [
+        "Who you talk to shapes what you hear. Your first list was Marco's friendliest accounts. Instead, ask Analytics (Shiftly's usage dashboards) for a mix: cafés that joined this month, heavy users, and cafés that cancelled recently.",
+        "You email twelve owners, offer a $30 gift card for 30 minutes, and book six calls."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Make recruiting continuous. A \"Can we call you?\" line in Support replies and in the cancel flow gives you a steady list, so booking never blocks learning."
+      },
+      "changes": [
+        "+ Analytics: Shiftly's usage data and dashboards",
+        "~ Cafés active: a mixed list, not only fans",
+        "~ Rosa and her arrow dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Analytics suggests a mix of cafés; you invite them.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "rosa", "status": "dim" },
+          { "id": "cafes", "status": "active" },
+          { "id": "analytics", "x": 6.0, "y": 0.5, "label": "Analytics", "icon": "chart", "kind": "data" }
+        ],
+        "edges": [
+          { "id": "rosa>you", "status": "dim", "packet": false },
+          { "from": "analytics", "to": "you", "packet": { "kind": "data" } },
+          { "from": "you", "to": "cafes", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Ask about last Sunday, not usually",
+      "chapter": "how",
+      "body": [
+        "Second call with Rosa. \"Walk me through the last time you built the rota.\" She starts: \"Usually I...\". That is <span class=\"term\">fluff</span>, so you steer back: \"And last Sunday?\"",
+        "Now <span class=\"term\">past behavior</span> comes out: nine staff texted availability, two replied late, she rebuilt Saturday twice. When her voice tightens, ask why it matters. Strong feeling marks a real problem."
+      ],
+      "changes": [
+        "~ Rosa back in focus; Cafés and Analytics dimmed",
+        "~ Interviews 1 → 2",
+        "~ Facts heard 0 → 7"
+      ],
+      "metrics": {
+        "calls": 2,
+        "facts": { "value": 7, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A specific Sunday produces facts, not opinions.",
+        "nodes": [
+          { "id": "rosa", "status": "active" },
+          { "id": "cafes", "status": "dim" },
+          { "id": "analytics", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "analytics>you", "status": "dim", "packet": false },
+          { "id": "you>cafes", "status": "dim", "packet": false },
+          { "id": "rosa>you", "status": "normal", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Answer requests and praise with a question",
+      "chapter": "how",
+      "body": [
+        "Rosa asks: \"Can you add a button that fills the rota?\" Do not promise it, and do not pitch yours. Ask: \"What would that let you do?\" The answer is the need under the request.",
+        "Treat compliments the same way. Thank her, then return to last Sunday. Show ideas in a later session, once the problem is clear."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "A compliment feels like progress and changes nothing. If your notes say \"loved it\", ask yourself what you learned about her week. Usually the answer is nothing."
+      },
+      "changes": [
+        "+ Arrow You ↔ Rosa: her request in, your question back",
+        "~ Facts heard 7 → 10"
+      ],
+      "metrics": {
+        "facts": { "value": 10, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Her request meets a question, not a promise.",
+        "nodes": [],
+        "edges": [
+          { "from": "you", "to": "rosa", "label": "why?", "packet": { "kind": "request", "direction": "both", "returns": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "One asks, one writes",
+      "chapter": "how",
+      "body": [
+        "Bring Omar (the product designer on your team) to take notes while you ask. He writes Rosa's exact words in quotes and tags each line: fact, feeling or idea. Record only with her permission.",
+        "Within 15 minutes of hanging up, you two write an <span class=\"term\">interview snapshot</span>: Teresa Torres' one-page summary of a single interview. Memory blurs fast."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Notes are log lines. A good log keeps the exact message and a level; a paraphrase is a log line someone retyped from memory, and you cannot debug with it."
+      },
+      "changes": [
+        "+ Omar: product designer, takes the notes",
+        "+ Arrow You → Omar: the call, captured",
+        "~ Rosa and her arrows dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "While you listen, Omar captures the exact words.",
+        "nodes": [
+          { "id": "rosa", "status": "dim" },
+          { "id": "omar", "x": 6.0, "y": 7.5, "label": "Omar", "icon": "pencil", "kind": "client", "status": "active" }
+        ],
+        "edges": [
+          { "id": "rosa>you", "status": "dim", "packet": false },
+          { "id": "you>rosa", "status": "dim", "packet": false },
+          { "from": "you", "to": "omar", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Rosa's snapshot, on one page",
+      "chapter": "example",
+      "body": [
+        "Here is the snapshot from your second call with Rosa. Notice what it holds: one specific story, her words in quotes, and needs written in her language.",
+        "There is no feature list and no \"she loved it\". Six of these, side by side, are what you will compare next week."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "snapshot-rosa-call-2.md",
+        "code": "Interview snapshot: Rosa, Rosa's Café (14 staff)\nDate: Tue, 30 min. Asked: You. Notes: Omar.\n\nStory: last Sunday's rota, 4-7 p.m.\n- Texted 14 staff for availability on Friday\n- 9 replied by Sunday, 2 replied after she\n  published; Saturday rebuilt twice\n- Copied hours from texts into Shiftly by hand\n\nQuotes:\n\"Sunday evening is the rota. Every week.\"\n\"I chase people more than I schedule them.\"\n\nNeeds (her words): know who can work before\nI start; stop retyping texts\nFollow-up: ask Theo how staff send availability",
+        "caption": "Facts and quotes from one real Sunday. Opinions are tagged or left out."
+      },
+      "changes": [
+        "~ Omar done: notes become one snapshot",
+        "~ You: done, the snapshot is written"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One call becomes one page the whole team can read.",
+        "nodes": [
+          { "id": "omar", "status": "ok" },
+          { "id": "you", "status": "ok" }
+        ]
+      }
+    },
+    {
+      "title": "Leading questions sneak back in",
+      "chapter": "watch-out",
+      "body": [
+        "By call five you are tired, and you ask: \"Don't you hate it when staff text you at night?\" That is a <span class=\"term\">leading question</span>. It tells the owner the answer you want, and she politely gives it back.",
+        "Ask it neutrally: \"How do staff tell you they can't work?\" If the answer is inside your question, rewrite it."
+      ],
+      "changes": [
+        "~ You: a leading question goes out",
+        "~ Cafés active; Omar dimmed",
+        "~ Compliments 6 → 8"
+      ],
+      "metrics": {
+        "praise": { "value": 8, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A loaded question goes out and an agreeable answer comes back.",
+        "nodes": [
+          { "id": "you", "status": "warn" },
+          { "id": "omar", "status": "dim" },
+          { "id": "cafes", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>omar", "status": "dim", "packet": false },
+          { "id": "you>cafes", "status": "warn", "packet": { "kind": "error", "direction": "both", "returns": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: their week, not your idea",
+      "chapter": "recap",
+      "body": [
+        "A good interview is about the customer's life, not your idea. Recruit a mix of owners, ask about specific recent events, and turn praise and requests into \"why\" questions.",
+        "One person asks, one writes exact words, and a snapshot is done the same hour. Facts from six such calls beat sixty compliments."
+      ],
+      "changes": [
+        "~ You back to normal; Rosa, Omar, Analytics back in focus",
+        "~ Arrows: stories in, snapshots out"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Stories come in from owners and leave as snapshots the team can use.",
+        "nodes": [
+          { "id": "you", "status": "active" },
+          { "id": "rosa", "status": "normal" },
+          { "id": "omar", "status": "normal" },
+          { "id": "analytics", "status": "normal" },
+          { "id": "cafes", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "rosa>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "you>rosa", "status": "normal", "packet": false },
+          { "id": "analytics>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "you>cafes", "status": "normal", "packet": { "kind": "request", "speed": "slow" } },
+          { "id": "you>omar", "status": "normal", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "An owner says: \"An auto-fill button? I would totally use that every week.\" What is the best next thing to say?",
+      "options": [
+        { "text": "\"Great, I'll put you on the beta list.\"", "why": "You have banked a promise about the future, which is fluff. You still know nothing about how she builds the rota today." },
+        { "text": "\"Thanks. Walk me through the last time you built the rota. What took longest?\"", "correct": true, "why": "You accept the kind words and steer back to a specific past event, where the real facts and costs live." },
+        { "text": "\"How much would you pay for it?\"", "why": "A price for an imaginary feature is still a hypothetical answer. People are poor at predicting what they would pay." }
+      ]
+    },
+    {
+      "question": "Marco offers you five owners to interview. All five love Shiftly and refer friends. What do you do?",
+      "options": [
+        { "text": "Talk only to them: happy customers know the product best.", "why": "Fans skew what you hear. You would miss why new cafés struggle and why others cancel." },
+        { "text": "Skip them; happy customers have nothing to teach you.", "why": "Fans still have problems worth hearing about. The issue is a sample made only of them." },
+        { "text": "Take one or two, and add new sign-ups and recently cancelled cafés from Analytics.", "correct": true, "why": "A mix of new, heavy and lost customers shows you the whole picture, not only the friendliest part of it." }
+      ]
+    },
+    {
+      "question": "Lena wants to join your calls and ask about the database fields owners need. How do you set up the call?",
+      "options": [
+        { "text": "Lena asks her questions first, then you do the interview.", "why": "Field-level questions are solution talk. They pull the owner into design before you understand her week." },
+        { "text": "You ask about recent events; Lena takes notes of exact words and asks follow-ups at the end.", "correct": true, "why": "One asks, one writes. Lena hears the customer firsthand, and the call stays about the owner's life." },
+        { "text": "Keep Lena out; interviews are the PM's job.", "why": "Engineers who hear customers directly make better calls. Keep her in, with a clear role." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>The Mom Test</b>: talk about their life, not your idea; ask about specific past events; talk less, listen more.",
+    "<b>Compliments</b>, \"I would\" and \"usually\" are not data. Steer back to the last real time it happened.",
+    "When a customer asks for a feature, ask <b>what it would let them do</b>. Do not promise or pitch.",
+    "Recruit a <b>mix</b>: new customers, heavy users and those who left, not only your fans.",
+    "One person asks, one writes exact words; write an <b>interview snapshot</b> within the hour."
+  ]
+}

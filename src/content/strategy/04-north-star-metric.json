@@ -1,0 +1,325 @@
+{
+  "id": "north-star-metric",
+  "title": "The north star metric",
+  "summary": "Every team at Shiftly celebrates a different number. Pick one north star that captures the value cafés get, and the input metrics your team can actually move.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "What a <b>north star metric</b> is, and why one number beats thirty charts",
+    "The tests a good north star passes, and why signups and revenue fail them",
+    "How <b>input metrics</b> turn the north star into levers teams can pull",
+    "Why every north star needs a <b>counter-metric</b> to stop gaming"
+  ],
+  "glossary": {
+    "north star metric": "The one number that best captures the value customers get from your product, and that predicts long-term revenue.",
+    "vanity metric": "A number that looks good and keeps rising, but does not tell you whether customers get value.",
+    "input metrics": "A few numbers that drive the north star and that a single team can move within weeks.",
+    "counter-metric": "A number you watch next to a target, to catch the damage done by pushing the target too hard.",
+    "Goodhart's law": "The observation that when a measure becomes a target, people find ways to move it that stop it being a good measure."
+  },
+  "metrics": [
+    { "id": "signups", "label": "Signups", "icon": "users", "unit": "/mo" },
+    { "id": "churn", "label": "Churn", "icon": "alert", "unit": "%/mo" },
+    { "id": "nsm", "label": "Team-run weeks", "icon": "calendar", "unit": "/wk" },
+    { "id": "staff", "label": "Staff on app", "icon": "phone", "unit": "%" }
+  ],
+  "steps": [
+    {
+      "title": "Thirty charts and no single answer",
+      "chapter": "setup",
+      "body": [
+        "Analytics (Shiftly's usage data and dashboards) has thirty charts. Marco (the sales lead) watches signups: about 100 new cafés a month. Churn sits at 4% a month.",
+        "You, the new PM, report to Priya (Head of Product, your manager). Each team reads a different chart."
+      ],
+      "metrics": {
+        "signups": 100,
+        "churn": 4
+      },
+      "scene": {
+        "caption": "Data flows out of Analytics to everyone, each reading their own chart.",
+        "nodes": [
+          { "id": "analytics", "x": 2.2, "y": 4.0, "label": "Analytics", "icon": "chart", "kind": "data" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "marco", "x": 2.2, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external" },
+          { "id": "priya", "x": 6.0, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" }
+        ],
+        "edges": [
+          { "from": "analytics", "to": "you", "packet": { "kind": "data", "speed": "slow" } },
+          { "from": "analytics", "to": "marco", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Signups up, churn flat, everyone happy",
+      "chapter": "problem",
+      "body": [
+        "A marketing push lifts signups to 130 a month. Marco celebrates. Your team celebrates shipping swaps. Churn does not move.",
+        "Priya asks: \"Which number tells us cafés get more value from Shiftly this month than last?\" Nobody answers the same way. Teams pull in different directions."
+      ],
+      "changes": [
+        "~ Signups 100 → 130 a month",
+        "~ Churn unchanged, now shown red",
+        "~ Marco celebrating; Priya asking"
+      ],
+      "metrics": {
+        "signups": { "value": 130, "tone": "good" },
+        "churn": { "value": 4, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "One number rises while the one that matters stays put.",
+        "nodes": [
+          { "id": "marco", "status": "ok" },
+          { "id": "priya", "status": "active" }
+        ],
+        "edges": [
+          { "from": "priya", "to": "you", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "One number for the value cafés get",
+      "chapter": "idea",
+      "body": [
+        "A <span class=\"term\">north star metric</span> is the one number that best captures the value customers get from your product. Growth leader Sean Ellis popularized the idea.",
+        "If it rises, customers are getting more value, and revenue should follow. Every team can see how its work moves it. It aligns the company on one direction."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Sailors steered by the North Star not because they wanted to reach it, but because it kept every ship pointed the same way."
+      },
+      "changes": [
+        "+ North Star: one shared number for value",
+        "~ Marco and Priya dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The north star sits where every team can see it.",
+        "nodes": [
+          { "id": "marco", "status": "dim" },
+          { "id": "priya", "status": "dim" },
+          { "id": "nsm", "x": 9.8, "y": 4.0, "label": "North Star", "icon": "eye", "kind": "data", "shape": "flag", "status": "active" }
+        ],
+        "edges": [
+          { "id": "analytics>marco", "status": "dim", "packet": false },
+          { "id": "priya>you", "status": "dim", "packet": false },
+          { "from": "you", "to": "nsm", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "The tests a north star must pass",
+      "chapter": "how",
+      "body": [
+        "A good north star: measures <b>value</b> customers get, not activity; <b>leads</b> revenue instead of trailing it; can be moved by product work; fits in one sentence.",
+        "Signups fail: a <span class=\"term\">vanity metric</span> that rises with ad spend. Revenue fails too: it measures what Shiftly captures, late. Foundations covered leading versus lagging; this applies it."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: track everything, like CPU, memory and queue depth. PM instinct: pick the one user-facing number, the way an SLO tracks what users feel. The rest are diagnostics."
+      },
+      "changes": [
+        "~ North Star normal; You active: testing candidates",
+        "~ Signups shown neutral: a vanity number"
+      ],
+      "metrics": {
+        "signups": { "value": 130, "tone": "neutral" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Each candidate number gets tested before it becomes the north star.",
+        "nodes": [
+          { "id": "nsm", "status": "normal" },
+          { "id": "you", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "Team-run weeks: Shiftly's north star",
+      "chapter": "how",
+      "body": [
+        "You test five candidates: MRR, paying cafés, shifts scheduled, weekly active owners, and <b>team-run weeks</b>.",
+        "A team-run week: a café publishes its rota in Shiftly and at least half its staff open it on the phone app. It shows the value, matches the strategy of being the whole team's app, and predicts retention. Today: 520 a week."
+      ],
+      "changes": [
+        "~ North Star active, pill: team-run weeks",
+        "~ Team-run weeks – → 520 a week",
+        "~ You back to normal"
+      ],
+      "metrics": {
+        "nsm": { "value": 520, "tone": "neutral" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The chosen north star now has a name and a baseline.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "nsm", "status": "active", "pill": "team weeks" }
+        ],
+        "edges": [
+          { "id": "you>nsm", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "Input metrics: levers teams can pull",
+      "chapter": "how",
+      "body": [
+        "Nobody can move a north star directly. So you break it into <span class=\"term\">input metrics</span>: numbers one team can move in weeks. We zoom in.",
+        "Staff Invites (staff invited in a café's first week), Staff App (share of staff who open the phone app weekly, now 42%) and Swaps (swaps done in the app). Each feeds team-run weeks."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "A common split for inputs: breadth (how many customers), depth (how much of the team), frequency (how often). Give each input one owning team."
+      },
+      "changes": [
+        "− Analytics, You, Marco and Priya: we zoom in",
+        "+ Staff Invites, Staff App and Swaps: three inputs",
+        "~ Staff on app – → 42%"
+      ],
+      "metrics": {
+        "staff": { "value": 42, "tone": "warn" }
+      },
+      "scene": {
+        "caption": "Three inputs feed the north star; each one belongs to a team.",
+        "nodes": [
+          { "id": "invites", "x": 6.0, "y": 0.6, "label": "Staff Invites", "icon": "mail", "kind": "data", "shape": "tile" },
+          { "id": "staffapp", "x": 6.0, "y": 4.0, "label": "Staff App", "icon": "phone", "kind": "data", "shape": "tile" },
+          { "id": "swaps", "x": 6.0, "y": 7.4, "label": "Swaps", "icon": "refresh", "kind": "data", "shape": "tile" },
+          { "id": "nsm", "x": 9.8, "y": 4.0, "label": "North Star", "icon": "eye", "kind": "data", "shape": "flag", "status": "active", "pill": "team weeks" }
+        ],
+        "edges": [
+          { "from": "invites", "to": "nsm", "packet": { "kind": "data" } },
+          { "from": "staffapp", "to": "nsm", "packet": { "kind": "data" } },
+          { "from": "swaps", "to": "nsm", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "The north star, written down",
+      "chapter": "example",
+      "body": [
+        "You write the definition so precisely that Lena (your engineering lead) could turn it into a query. Ambiguity here becomes arguments later.",
+        "Each input has an owner and a baseline, and the counter-metrics sit right below. Priya adds it to the top of the company dashboard."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "north-star.md",
+        "code": "North star: team-run weeks\n  A café-week where the rota is published in\n  Shiftly AND >=50% of its staff open it in the\n  phone app that week. Counted Mon-Sun.\n  Baseline: 520 a week (of ~1,200 cafés)\n  Why: cafés with team-run weeks churn far less\n\nInputs (owner, baseline)\n  Staff Invites: staff invited in week 1 (Growth)\n  Staff App: share of staff opening weekly (you), 42%\n  Swaps: share of swaps done in-app (you), 31%\n\nCounter-metrics: push opt-outs, rota edit time,\n  support tickets per café",
+        "caption": "Definition, baseline, why it matters, inputs with owners, counter-metrics."
+      },
+      "changes": [
+        "~ North Star ok: defined, with inputs and owners"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A precise definition makes the number trustworthy.",
+        "nodes": [
+          { "id": "nsm", "status": "ok" }
+        ]
+      }
+    },
+    {
+      "title": "The trap: moving the number, not the value",
+      "chapter": "watch-out",
+      "body": [
+        "To lift Staff App, a team adds a daily push: \"Check your shifts.\" Opens jump, and team-run weeks hit 610. But push opt-outs triple and Support hears staff complaints. Nobody gets more value.",
+        "This is <span class=\"term\">Goodhart's law</span>: when a measure becomes a target, it stops being a good measure."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Pair every north star with a <span class=\"term\">counter-metric</span>, such as opt-outs or tickets per café. If the target rises while the counter-metric worsens, you are gaming, not growing."
+      },
+      "changes": [
+        "~ Staff App warn: lifted by push spam",
+        "~ North Star warn: rising for the wrong reason",
+        "~ Team-run weeks 520 → 610; Staff on app 42% → 55%"
+      ],
+      "metrics": {
+        "nsm": { "value": 610, "tone": "warn" },
+        "staff": { "value": 55, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "One input is pushed artificially, and the north star rises with it.",
+        "nodes": [
+          { "id": "staffapp", "status": "warn" },
+          { "id": "nsm", "status": "warn" },
+          { "id": "invites", "status": "dim" },
+          { "id": "swaps", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "staffapp>nsm", "status": "warn", "packet": { "kind": "error", "speed": "fast" } },
+          { "id": "invites>nsm", "status": "dim", "packet": false },
+          { "id": "swaps>nsm", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Recap: one star, a few levers",
+      "chapter": "recap",
+      "body": [
+        "A north star is the one number for the value customers get. It leads revenue and product work can move it. Signups and revenue are not it.",
+        "Break it into a few input metrics with owners, write the definition precisely, and guard it with counter-metrics. You turn the push off; the honest number goes back to 520."
+      ],
+      "changes": [
+        "~ Push removed: Staff App and North Star back to normal",
+        "~ Team-run weeks 610 → 520; Staff on app 55% → 42%",
+        "~ Staff Invites and Swaps back in focus"
+      ],
+      "metrics": {
+        "nsm": { "value": 520, "tone": "neutral" },
+        "staff": { "value": 42, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Three honest inputs feed one shared number.",
+        "nodes": [
+          { "id": "staffapp", "status": "normal" },
+          { "id": "nsm", "status": "normal" },
+          { "id": "invites", "status": "normal" },
+          { "id": "swaps", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "staffapp>nsm", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "invites>nsm", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "swaps>nsm", "status": "normal", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Marco proposes \"new cafés signed per month\" as Shiftly's north star. What is the main problem?",
+      "options": [
+        { "text": "It is hard to measure.", "why": "It is easy to measure. That is not the issue." },
+        { "text": "It counts customers arriving, not value they get. It can rise while churn eats them.", "correct": true, "why": "A north star should rise only when customers get more value. Signups rise with ad spend." },
+        { "text": "It is fine as long as sales owns it.", "why": "A north star is shared by the whole company. A sales-only number cannot align product work." }
+      ]
+    },
+    {
+      "question": "Priya suggests MRR as the north star: \"It is what keeps the lights on.\" What is the best answer?",
+      "options": [
+        { "text": "Agree. Money is the clearest number.", "why": "MRR matters, but it lags and measures what Shiftly captures, not what cafés get. It is the result the north star should predict." },
+        { "text": "Refuse. Product teams should never look at revenue.", "why": "Revenue is the business outcome. You watch it; it is just a poor steering number for product work." },
+        { "text": "Keep MRR as the business result, and pick a value number that leads it, like team-run weeks.", "correct": true, "why": "The north star predicts revenue and can be moved by product work weeks before MRR changes." }
+      ]
+    },
+    {
+      "question": "Team-run weeks rise 15% after a new staff reminder. In the same month, support tickets per café and push opt-outs both double. What do you conclude?",
+      "options": [
+        { "text": "The north star is up, so the reminder worked.", "why": "The counter-metrics say the rise came at the customer's expense. That is Goodhart's law at work." },
+        { "text": "The north star is broken; replace it.", "why": "The metric may be fine. The tactic gamed it. Fix the tactic first." },
+        { "text": "The reminder is likely gaming the number. Dig in with cafés and Analytics before calling it a win.", "correct": true, "why": "A target rising while counter-metrics fall is the classic sign. Check whether real value grew before you celebrate." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A <b>north star metric</b> is the one number that captures the value customers get and predicts long-term revenue.",
+    "Signups are a vanity metric; revenue lags. A good north star measures value, leads revenue and can be moved by product work.",
+    "Break the north star into a few <b>input metrics</b>, each with an owning team and a baseline.",
+    "Define it so precisely that an engineer could write the query.",
+    "Guard it with <b>counter-metrics</b>: Goodhart's law says a target, once chased, stops being a good measure."
+  ]
+}

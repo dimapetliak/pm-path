@@ -1,0 +1,8 @@
+{
+  "id": "metrics",
+  "title": "Metrics and experiments",
+  "order": 6,
+  "summary": "Knowing whether it worked: funnels, retention, A/B tests and the traps in reading numbers.",
+  "color": "blue",
+  "icon": "chart"
+}

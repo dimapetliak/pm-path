@@ -1,0 +1,355 @@
+{
+  "id": "launching",
+  "title": "Launching",
+  "summary": "Bean & Co signed, and payroll export is ready for all 1,200 cafés. You learn why a launch is more than flipping a flag: tiers, staged rollouts, betas, release notes, a ready Support team, and a first week of watching.",
+  "minutes": 12,
+  "level": "beginner",
+  "youWillLearn": [
+    "Why <b>deploy</b>, <b>release</b> and <b>launch</b> are three different moments",
+    "How <b>launch tiers</b> size the effort to the feature",
+    "How <b>feature flags</b>, betas and <b>staged rollouts</b> limit the damage",
+    "How to enable Support and Sales, and write release notes people read",
+    "What to watch in the first week"
+  ],
+  "glossary": {
+    "feature flag": "A switch in the code that turns a feature on or off for chosen customers without a new deploy.",
+    "staged rollout": "Turning a feature on for a growing share of customers, step by step, checking the numbers at each step.",
+    "launch tier": "A size label for a launch, from a big announcement down to a one-line note, that sets how much launch work it gets.",
+    "beta": "An early version given to a small group of willing customers, who expect rough edges and give feedback.",
+    "release notes": "A short note to customers saying what changed, why it helps them, and where to find it.",
+    "guardrail metric": "A number you watch to make sure a launch is not causing harm, like errors or complaints, even while the main metric improves.",
+    "enablement": "Preparing teams like Support and Sales to explain, sell and troubleshoot a new feature before customers ask."
+  },
+  "metrics": [
+    { "id": "rollout", "label": "Rollout", "icon": "rocket", "unit": "%" },
+    { "id": "tickets", "label": "Support tickets", "icon": "chat", "unit": "/ week" },
+    { "id": "using", "label": "Cafés exporting", "icon": "chart", "unit": "%" }
+  ],
+  "steps": [
+    {
+      "title": "Ready for all 1,200 cafés",
+      "chapter": "setup",
+      "body": [
+        "The trial worked: Bean & Co signed. Payroll export runs in Shiftly behind a <span class=\"term\">feature flag</span>, a switch that turns it on only for Bean & Co's cafés and Rosa's.",
+        "Now the other Cafés (all 1,200 paying customers) should get it. Support (the team that answers customers) and Marco (sales lead) are waiting to hear when."
+      ],
+      "metrics": {
+        "rollout": 3,
+        "tickets": { "value": 4, "tone": "good" },
+        "using": 2
+      },
+      "scene": {
+        "caption": "The flag decides which cafés see payroll export.",
+        "nodes": [
+          { "id": "marco", "x": 1.8, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external" },
+          { "id": "support", "x": 1.8, "y": 4.0, "label": "Support", "icon": "chat", "kind": "external" },
+          { "id": "you", "x": 5.6, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "shiftly", "x": 9.4, "y": 4.0, "label": "Shiftly", "icon": "calendar", "kind": "server", "pill": "flag: 3%" },
+          { "id": "cafes", "x": 9.4, "y": 7.4, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd" }
+        ],
+        "edges": [
+          { "from": "shiftly", "to": "cafes", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Friday: flag on for everyone",
+      "chapter": "problem",
+      "body": [
+        "The code is done, so on Friday afternoon the flag goes to 100%. Nobody told Support. Marco's team learns about it from customers. There is no note explaining what the file is for.",
+        "By Monday Support has 70 tickets: \"What is this button?\", \"My payroll tool rejects the file.\" Support has no answers."
+      ],
+      "changes": [
+        "~ Shiftly flag 3% → 100%",
+        "~ Support error; arrow Support → You: complaints",
+        "~ Rollout 3 → 100%",
+        "~ Support tickets 4 → 70 / week"
+      ],
+      "metrics": {
+        "rollout": { "value": 100, "tone": "warn" },
+        "tickets": { "value": 70, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Every café gets it at once; the questions all land on Support.",
+        "nodes": [
+          { "id": "shiftly", "pill": { "text": "flag: 100%", "tone": "warn" } },
+          { "id": "support", "status": "error" }
+        ],
+        "edges": [
+          { "id": "shiftly>cafes", "packet": { "kind": "response", "speed": "fast" } },
+          { "from": "support", "to": "you", "packet": { "kind": "error", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Shipping code is not launching",
+      "chapter": "idea",
+      "body": [
+        "Three moments got mixed up. <b>Deploy</b>: the code is in production. <b>Release</b>: customers can use it. <b>Launch</b>: customers know about it, and the people around them are ready.",
+        "The flag separates the first two, so you turn it back down to Bean & Co and Rosa. Now you plan the launch properly."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: it is merged and deployed, so it is done. PM instinct: it is done when customers use it and the people who support and sell it are ready."
+      },
+      "changes": [
+        "~ Shiftly flag 100% → 3%",
+        "~ Rollout 100 → 3%",
+        "~ Support tickets 70 → 12 / week"
+      ],
+      "metrics": {
+        "rollout": { "value": 3, "tone": "neutral" },
+        "tickets": { "value": 12, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The flag turns down; the code stays deployed.",
+        "nodes": [
+          { "id": "shiftly", "pill": "flag: 3%" }
+        ],
+        "edges": [
+          { "id": "shiftly>cafes", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "support>you", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Size the launch with a tier",
+      "chapter": "how",
+      "body": [
+        "Many companies sort launches into <span class=\"term\" data-term=\"launch tier\">launch tiers</span>. Tier 1 is big: announcement, sales push, training. Tier 2 is an email and an in-app message. Tier 3 is a line in the release notes.",
+        "Payroll export is the most requested feature Shiftly has, and it helps sales. You call it Tier 1, so it gets the full treatment."
+      ],
+      "changes": [
+        "~ Support back to normal; You active: you set the tier",
+        "~ Shiftly pill: tier 1 launch"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One label decides how much launch work the feature gets.",
+        "nodes": [
+          { "id": "support", "status": "normal" },
+          { "id": "you", "status": "active" },
+          { "id": "shiftly", "pill": "tier 1" }
+        ],
+        "edges": [
+          { "id": "support>you", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Beta first, then widen step by step",
+      "chapter": "how",
+      "body": [
+        "Start with a <span class=\"term\">beta</span>: 60 cafés who asked for payroll export and know it may be rough. Their feedback fixes the two most common file problems.",
+        "Then a <span class=\"term\">staged rollout</span>: 10% of cafés, then 25%, then 50%, then all. At each step you check errors and tickets before going further. If either jumps, the flag goes back down."
+      ],
+      "changes": [
+        "~ You back to normal; Shiftly and Cafés active",
+        "~ Shiftly flag 3% → 25%",
+        "~ Rollout 3 → 25%"
+      ],
+      "metrics": {
+        "rollout": { "value": 25, "tone": "neutral" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The flag opens in steps, with a check at each one.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "shiftly", "status": "active", "pill": "flag: 25%" },
+          { "id": "cafes", "status": "active" }
+        ],
+        "edges": [
+          { "id": "shiftly>cafes", "packet": { "kind": "response", "direction": "both", "returns": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Get Support and Sales ready first",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Enablement</span> means Support and Sales can explain the feature before customers ask. You give Support a 20-minute demo, answers to the top questions, and the known limits. Marco's team gets who it is for and what not to promise: no live provider links yet.",
+        "Support now answers in minutes, and fewer tickets need engineers."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Ask Support to read the beta tickets with you. They will write better answers than you, and they will trust a feature they helped prepare for."
+      },
+      "changes": [
+        "~ Shiftly and Cafés back to normal; Support and Marco ready",
+        "+ Arrows You → Support and You → Marco: demo and FAQ",
+        "~ Support tickets 12 → 6 / week"
+      ],
+      "metrics": {
+        "tickets": { "value": 6, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "What Support and Sales need flows out before the wide launch.",
+        "remove": ["support>you"],
+        "nodes": [
+          { "id": "shiftly", "status": "normal" },
+          { "id": "cafes", "status": "normal" },
+          { "id": "support", "status": "ok" },
+          { "id": "marco", "status": "ok" }
+        ],
+        "edges": [
+          { "from": "you", "to": "support", "packet": { "kind": "response" } },
+          { "from": "you", "to": "marco", "route": "y-first", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Release notes owners will read",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Release notes</span> are for owners, not engineers. Lead with the benefit, say where to find it, and name the limits honestly. Keep it to a few lines, in an email and an in-app message.",
+        "Omar writes the in-app wording with you; you check every claim against what the feature really does."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "release-note-payroll.md",
+        "code": "New: send your hours to payroll in one click\n\nNo more retyping hours on payday. Go to Hours, pick\na pay period, and press Export. You get one file with\neveryone's approved hours, ready for your payroll tool.\n\nWorks with the two most used payroll tools.\nShifts that are not approved yet are left out.",
+        "caption": "Benefit first, where to find it, then the honest limits."
+      },
+      "changes": [
+        "~ Support and Marco back to normal; Cafés active",
+        "+ Arrow You → Cafés: the release note"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The note reaches owners when the flag opens for them.",
+        "nodes": [
+          { "id": "support", "status": "normal" },
+          { "id": "marco", "status": "normal" },
+          { "id": "cafes", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "cafes", "route": "y-first", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "The payroll launch checklist",
+      "chapter": "example",
+      "body": [
+        "You put it all in one checklist and share it with Lena, Omar, Support and Marco. Every line has an owner. The flag reaches 100% only when the earlier lines are done.",
+        "The last section is the one teams forget: what you will watch, and when you will look."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "launch-checklist-payroll.md",
+        "code": "Payroll export launch  Tier 1  Owner: you\n\n[x] Beta: 60 cafés, top 2 file issues fixed   Lena\n[x] Rollback: flag off in 1 minute, tested    Lena\n[x] Support demo, FAQ, known limits            you\n[x] Sales: who it is for, what not to promise  Marco\n[x] Release note + in-app message              Omar\n[ ] Rollout 10% > 25% > 50% > 100%, 2 days each\n    Stop if errors > 1% or tickets > 20/week\nWatch: exporting cafés, export errors, tickets\nReview: day 1, day 3, day 7 with Lena and Support",
+        "caption": "Owners on every line, a stop rule, and the dates you will look."
+      },
+      "changes": [
+        "~ Cafés back to normal; Shiftly flag 25% → 100%",
+        "~ Rollout 25 → 100%"
+      ],
+      "metrics": {
+        "rollout": { "value": 100, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "With every line done, the flag opens fully.",
+        "nodes": [
+          { "id": "cafes", "status": "normal" },
+          { "id": "shiftly", "pill": { "text": "flag: 100%", "tone": "good" } }
+        ]
+      }
+    },
+    {
+      "title": "100% is not the finish line",
+      "chapter": "watch-out",
+      "body": [
+        "The trap is to celebrate at 100% and move on. The first week tells you whether it worked. Watch the PRD's outcome in Analytics (Shiftly's usage dashboards), plus <span class=\"term\" data-term=\"guardrail metric\">guardrail metrics</span>: export errors and tickets.",
+        "Week one: 18% of cafés export, below the 30% target. Plenty of week left to learn why."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "A launch with no review dates turns into a feature nobody owns. Put day 1, day 3 and day 7 in the calendar before the flag opens."
+      },
+      "changes": [
+        "+ Analytics: Shiftly's usage dashboards",
+        "+ Arrows Cafés → Analytics → You; release note arrow gone",
+        "~ Cafés exporting 2 → 18%"
+      ],
+      "metrics": {
+        "using": { "value": 18, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "After launch the data flows back to you, and you keep looking.",
+        "remove": ["you>cafes"],
+        "nodes": [
+          { "id": "analytics", "x": 5.6, "y": 7.4, "label": "Analytics", "icon": "chart", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "from": "cafes", "to": "analytics", "packet": { "kind": "data" } },
+          { "from": "analytics", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: a launch is a plan, not a switch",
+      "chapter": "recap",
+      "body": [
+        "Flipping the flag for everyone flooded Support. Deploy, release and launch are different moments. Size the launch with a tier, start with a beta, roll out in stages behind a flag, and ready Support and Sales first.",
+        "Write release notes for owners, use a checklist with owners, and keep watching after 100%."
+      ],
+      "changes": [
+        "~ Analytics back to normal",
+        "~ Arrows: the launch out, data back in"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The launch goes out through everyone who supports it; data comes back.",
+        "nodes": [
+          { "id": "analytics", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>support", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "you>marco", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "cafes>analytics", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "analytics>you", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Lena says payroll export is deployed and the flag can go to 100% today. Support has not seen the feature. What do you do?",
+      "options": [
+        { "text": "Go to 100%: the code is ready, and customers have waited long enough.", "why": "Deployed is not launched. Without a ready Support team and a staged rollout, every problem lands at once." },
+        { "text": "Keep the code waiting in a branch until the launch plan is done.", "why": "The flag already separates deploy from release. Holding the code back only adds merge risk." },
+        { "text": "Keep it deployed behind the flag, prepare Support, then roll out in stages.", "correct": true, "why": "The flag lets the code sit safely in production while you get people ready and widen exposure step by step." }
+      ]
+    },
+    {
+      "question": "At 25% rollout, export errors jump from 0.2% to 4%. Your checklist says stop above 1%. Marco wants everyone to have it by Friday. What do you do?",
+      "options": [
+        { "text": "Turn the flag back down, tell Marco why, and fix the cause before widening.", "correct": true, "why": "This is what the stop rule and the flag are for. Wrong payroll files cost owners real money; Friday is not worth that." },
+        { "text": "Keep going to 100%: a 4% error rate means 96% succeed.", "why": "Failures in payroll files mean wrong pay for real staff. Widening multiplies the damage." },
+        { "text": "Hold at 25% and wait to see if it settles by itself.", "why": "Leaving a broken export on for a quarter of cafés keeps hurting them. Turn it down while you investigate." }
+      ]
+    },
+    {
+      "question": "One week after reaching 100%, 18% of cafés export, against a 30% target in 8 weeks. Tickets are low. What is your next step?",
+      "options": [
+        { "text": "Declare success: it launched cleanly and tickets are low.", "why": "Low tickets are a guardrail, not the goal. The outcome target has not been reached, and the work is not done." },
+        { "text": "Call a few cafés that did not export, and check where in the flow they stop.", "correct": true, "why": "The first weeks are for learning. Talking to non-users and checking the data shows what to fix next." },
+        { "text": "Start the next feature; adoption will grow by itself.", "why": "Maybe, maybe not. Without looking, you will not know what is blocking the rest of the cafés." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Deploy</b> (code in production), <b>release</b> (customers can use it) and <b>launch</b> (customers know, and teams are ready) are three different moments.",
+    "Use <b>launch tiers</b> to size the work: a big feature gets training and announcements; a small fix gets a line in the notes.",
+    "Ship behind a <b>feature flag</b>, start with a <b>beta</b>, and widen in a <b>staged rollout</b> with a written stop rule.",
+    "<b>Enable</b> Support and Sales before customers ask, and write <b>release notes</b> for owners: benefit, where to find it, limits.",
+    "100% is not the finish line: watch the outcome and <b>guardrail metrics</b> with review dates set before launch."
+  ]
+}

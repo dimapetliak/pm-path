@@ -1,6 +1,6 @@
 # PM Path
 
-An interactive, plain-language course for software engineers moving into product management. Nine modules are planned: foundations, discovery, strategy, prioritization, execution, metrics, stakeholders, AI product management, and getting the PM job. Module 1 (Foundations) is built first; the other module folders wait in `../planned-modules/`.
+An interactive, plain-language course for software engineers moving into product management. Nine modules are planned: foundations, discovery, strategy, prioritization, execution, metrics, stakeholders, AI product management, and getting the PM job. Module 1 (Foundations) is built first; the other modules are written next.
 
 The course starts with **Meet Shiftly** (`#/l/foundations/meet-shiftly`), which introduces the running example: Shiftly, a shift-scheduling app for small cafés, where you are the new PM who used to be a backend engineer. Each lesson is a short whiteboard story: an animated isometric diagram, metric tiles, a side panel with the step's text and a "What changed" list, then a quiz and a recap. Progress is saved in the browser (`localStorage`). No accounts, no server.
 
@@ -29,7 +29,7 @@ npm run preview    # serve dist/ at http://localhost:4173
 3. Follow `LESSON_SCHEMA.md` (format) and `WRITING_GUIDE.md` (audience, Shiftly cast, narration and scene rules). `WRITER_BRIEF.md` is the short brief given to parallel lesson writers.
 4. Run `npm run validate -- <module>`, then check it with `npm run dev` at `#/l/<module>/<slug>`.
 
-To add a module, move its folder from `../planned-modules/` (or create one with a `module.json`).
+To add a module, create a folder with a `module.json`.
 
 ## Deploy
 

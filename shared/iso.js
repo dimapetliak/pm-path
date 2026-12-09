@@ -36,12 +36,12 @@ const K = 1.22;
 export const PACKET_KINDS = ['request', 'response', 'data', 'secret', 'job', 'error'];
 /** Legend text per packet kind. */
 export const PACKET_MEANING = {
-  request: 'request',
-  response: 'response',
-  data: 'data / rows',
-  secret: 'key or token',
-  job: 'background job',
-  error: 'error or attack',
+  request: 'ask or request',
+  response: 'answer or decision',
+  data: 'data or feedback',
+  secret: 'money or commitment',
+  job: 'work or task',
+  error: 'complaint or risk',
 };
 /** Pill tones (and metric tones). */
 export const TONES = ['neutral', 'good', 'warn', 'bad'];

@@ -1,0 +1,306 @@
+{
+  "id": "execution-and-metrics-cases",
+  "title": "Execution and metrics cases",
+  "summary": "How to answer \"metric X dropped 20%, why?\", \"how would you measure success of feature Y?\" and trade-off questions, with a structure you can run out loud.",
+  "minutes": 11,
+  "level": "intermediate",
+  "youWillLearn": [
+    "A root-cause path for a metric drop: check the data, internal vs external, segment, funnel",
+    "How to define success for a feature: goal, primary metric, guardrails",
+    "How to answer a trade-off question by going back to the goal",
+    "Why your debugging instinct is an advantage here, and where it falls short"
+  ],
+  "glossary": {
+    "execution round": "The interview round about metrics and delivery: diagnosing a drop, defining success, weighing trade-offs.",
+    "segment": "To split a number by a group, such as platform, region or customer age, to see where a change is concentrated.",
+    "funnel": "The ordered steps users go through to finish a task, with the share who make it past each step.",
+    "guardrail metric": "A number you watch to make sure a change does not quietly hurt something else, such as cost, waste or complaints.",
+    "primary metric": "The one number that best shows whether a feature reached its goal."
+  },
+  "metrics": [
+    { "id": "rotas", "label": "Rotas published", "icon": "calendar", "unit": "/ week" },
+    { "id": "suspects", "label": "Open suspects", "icon": "search" }
+  ],
+  "steps": [
+    {
+      "title": "An execution round with Shiftly data",
+      "chapter": "setup",
+      "body": [
+        "Next round, same Interviewer (a senior PM). This is the <span class=\"term\">execution round</span>, and the case uses Shiftly's own numbers. Owners normally publish about 1,150 rotas a week.",
+        "The interviewer plays Analytics (Shiftly's usage data and dashboards): ask for any number, and they will answer it."
+      ],
+      "metrics": { "rotas": { "value": 1150, "tone": "good" }, "suspects": "–" },
+      "scene": {
+        "caption": "You, the interviewer, and the data you can ask for.",
+        "nodes": [
+          { "id": "interviewer", "x": 1.5, "y": 0.6, "label": "Interviewer", "icon": "user", "kind": "person" },
+          { "id": "you", "x": 1.5, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "analytics", "x": 5.0, "y": 4.0, "label": "Analytics", "icon": "chart", "kind": "data" }
+        ],
+        "edges": [
+          { "from": "interviewer", "to": "you", "packet": { "kind": "request", "speed": "slow" } },
+          { "from": "you", "to": "analytics", "packet": { "kind": "request", "direction": "both", "returns": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Rotas drop 20%, and you guess",
+      "chapter": "problem",
+      "body": [
+        "\"Rotas published fell 20% last week. Why?\" You answer in one breath: \"Probably Tuesday's release. I'd roll it back.\"",
+        "The interviewer smiles: \"Nothing shipped on Tuesday.\" Your only theory is gone, and you have no plan for finding the next one."
+      ],
+      "changes": [
+        "~ Rotas published 1,150 → 920 a week",
+        "~ Analytics: a 20% drop; You: guessing"
+      ],
+      "metrics": { "rotas": { "value": 920, "tone": "bad" } },
+      "scene": {
+        "extends": "previous",
+        "caption": "The number falls, and a guess takes the place of a plan.",
+        "nodes": [
+          { "id": "analytics", "status": "error", "pill": { "text": "−20%", "tone": "bad" } },
+          { "id": "you", "status": "warn" }
+        ]
+      }
+    },
+    {
+      "title": "Debug a metric like an incident",
+      "chapter": "idea",
+      "body": [
+        "Treat the drop like a production incident: narrow it down before naming a cause. Say the plan first: check the data is real, then internal vs external causes, then <span class=\"term\">segment</span>, then walk the <span class=\"term\">funnel</span>.",
+        "You start with a list of suspects and cross them off out loud."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Your debugging instinct is a real edge here. The engineer stops at the code. The PM also asks about users and the world: holidays, competitors, a phone update, a pricing email."
+      },
+      "changes": [
+        "~ You: a plan instead of a guess",
+        "~ Open suspects: six on the list"
+      ],
+      "metrics": { "suspects": 6 },
+      "scene": {
+        "extends": "previous",
+        "caption": "Same drop, but now with a plan to narrow it down.",
+        "nodes": [
+          { "id": "you", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "First: is the drop even real?",
+      "chapter": "how",
+      "body": [
+        "Ask about the measurement before the product. Did tracking or the dashboard change? Is last week's data complete? Does the same week last year look similar?",
+        "The interviewer says: tracking is unchanged, data is complete, last year was flat. The drop is real. One suspect gone, and you have shown you do not trust a number blindly."
+      ],
+      "changes": [
+        "~ Arrow You ↔ Analytics: questions about the data",
+        "~ Analytics: confirmed real",
+        "~ Open suspects 6 → 5"
+      ],
+      "metrics": { "suspects": 5 },
+      "scene": {
+        "extends": "previous",
+        "caption": "You check the measurement before you blame the product.",
+        "nodes": [
+          { "id": "analytics", "status": "active" },
+          { "id": "you", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>analytics", "packet": { "kind": "request", "direction": "both", "returns": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Internal or external cause?",
+      "chapter": "how",
+      "body": [
+        "Split the suspects. Internal: our releases, outages, pricing, emails. External: the Outside World, meaning holidays, competitors, news, or platform changes like a phone update.",
+        "Answers: no release, no outage, no holiday, no competitor news. But a big phone operating system update came out last week. Two suspects left."
+      ],
+      "changes": [
+        "+ Outside World: holidays, rivals, platform updates",
+        "~ Analytics back to normal",
+        "~ Open suspects 5 → 2"
+      ],
+      "metrics": { "suspects": 2 },
+      "scene": {
+        "extends": "previous",
+        "caption": "Something outside Shiftly changed in the same week.",
+        "nodes": [
+          { "id": "analytics", "status": "normal" },
+          { "id": "world", "x": 5.0, "y": 0.6, "label": "Outside World", "icon": "globe", "kind": "external", "status": "active", "pill": "OS update" }
+        ],
+        "edges": [
+          { "from": "world", "to": "analytics", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Segment until the drop has an address",
+      "chapter": "how",
+      "body": [
+        "Now slice the drop: web or phone, new or old cafés, region, café size. Most slices are flat. One is not: Phone Owners (owners who build the rota in the phone app) on the new OS version.",
+        "Their rotas fell by over half. Everyone else looks normal. The drop now has an address."
+      ],
+      "changes": [
+        "+ Phone Owners: owners who build rotas on the phone",
+        "~ Outside World back to normal",
+        "~ Open suspects 2 → 1"
+      ],
+      "metrics": { "suspects": 1 },
+      "scene": {
+        "extends": "previous",
+        "caption": "One segment holds almost the whole drop.",
+        "nodes": [
+          { "id": "world", "status": "normal" },
+          { "id": "owners", "x": 8.5, "y": 4.0, "label": "Phone Owners", "icon": "phone", "kind": "person", "shape": "crowd", "status": "error" }
+        ],
+        "edges": [
+          { "from": "analytics", "to": "owners", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Walk the funnel to the broken step",
+      "chapter": "how",
+      "body": [
+        "Walk that segment's <span class=\"term\">funnel</span>: open the editor, add shifts, tap Publish, confirm. They open and build as before. Most stop at Confirm.",
+        "Your hypothesis: the OS update broke the confirm step. Next moves: reproduce it on a phone, check Support tickets, ask the engineering lead for a fix, and tell affected owners."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "End with a hypothesis and the next three actions, not a certainty. \"Here is what I would check next, and who I would bring in\" is what the interviewer wants to hear."
+      },
+      "changes": [
+        "+ Funnel: the steps from opening to publishing a rota",
+        "~ Phone Owners back to normal; Funnel: the broken step"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Inside the segment, one funnel step holds the loss.",
+        "nodes": [
+          { "id": "owners", "status": "normal" },
+          { "id": "funnel", "x": 8.5, "y": 7.3, "label": "Funnel", "icon": "list", "kind": "data", "status": "error", "pill": "Confirm" }
+        ],
+        "edges": [
+          { "from": "owners", "to": "funnel", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Second question: define success",
+      "chapter": "example",
+      "body": [
+        "Next: \"Say Shiftly built in-app shift swaps. How would you measure success?\" Start from the goal, then one <span class=\"term\">primary metric</span>, then <span class=\"term\" data-term=\"guardrail metric\">guardrail metrics</span>.",
+        "You draw Swaps (the feature) and Metrics (your plan for measuring it). Your plan fits on a card."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "swaps-success.txt",
+        "code": "Success plan: in-app shift swaps\n\nGoal       staff swap shifts without texting the owner\nUsers      staff request, owners approve\nPrimary    share of swaps done in the app, not by text\nAdoption   % of active cafés with 1+ app swap a month\nSpeed      median time from request to owner decision\nGuardrail  shifts left uncovered after a swap\nGuardrail  Support tickets tagged \"swap\"\nBusiness   churn: swap cafés vs others (slow signal)\nCheck      2 weeks: adoption; 8 weeks: churn",
+        "caption": "One goal, one primary metric, and guardrails for what could go wrong."
+      },
+      "changes": [
+        "− Outside World, Analytics, Phone Owners, Funnel: case closed",
+        "+ Swaps: a feature the interviewer imagines",
+        "+ Metrics: your plan for measuring it"
+      ],
+      "scene": {
+        "caption": "A new question: how would you know a feature worked?",
+        "nodes": [
+          { "id": "interviewer", "x": 1.5, "y": 0.6, "label": "Interviewer", "icon": "user", "kind": "person" },
+          { "id": "you", "x": 1.5, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "swaps", "x": 5.0, "y": 4.0, "label": "Swaps", "icon": "refresh", "kind": "client", "status": "active" },
+          { "id": "metrics", "x": 8.5, "y": 4.0, "label": "Metrics", "icon": "chart", "kind": "data", "status": "active" }
+        ],
+        "edges": [
+          { "from": "interviewer", "to": "you", "packet": { "kind": "request", "speed": "slow" } },
+          { "from": "you", "to": "swaps", "packet": { "kind": "request" } },
+          { "from": "swaps", "to": "metrics", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Trade-offs: no answer is free",
+      "chapter": "watch-out",
+      "body": [
+        "Then a trade-off: \"Swaps doubled, but one in ten leaves a shift uncovered. Roll it out to everyone?\" The trap is \"yes, more swaps\" or a vague \"it depends\".",
+        "Go back to the goal: fewer headaches for owners, and an empty shift is the worst one. So hold the rollout and add a rule that keeps every shift covered."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "\"It depends\" is only half an answer. Name what it depends on, pick a side for this case, and say what would change your mind."
+      },
+      "changes": [
+        "~ Metrics: the guardrail is breached",
+        "~ Swaps: rollout on hold"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The primary metric is up, but a guardrail went red.",
+        "nodes": [
+          { "id": "metrics", "status": "error", "pill": { "text": "1 in 10", "tone": "bad" } },
+          { "id": "swaps", "status": "warn" }
+        ]
+      }
+    },
+    {
+      "title": "Recap: narrow first, then decide",
+      "chapter": "recap",
+      "body": [
+        "For a drop: check the data, split internal from external, segment, walk the funnel, and end with a hypothesis and next steps. For success: goal, one primary metric, guardrails.",
+        "For trade-offs: go back to the goal, pick a side, and say what would change your mind."
+      ],
+      "changes": [
+        "~ Swaps and Metrics: a decision, with its reasons",
+        "~ You: ready for the next round"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Every answer ties back to a goal and a number.",
+        "nodes": [
+          { "id": "metrics", "status": "ok", "pill": null },
+          { "id": "swaps", "status": "ok" },
+          { "id": "you", "status": "ok" }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "\"Daily active users fell 15% yesterday. Why?\" What do you say first?",
+      "options": [
+        { "text": "\"I'd check whether the drop is real: tracking changes, data completeness, and how the same day looked last year.\"", "correct": true, "why": "A broken dashboard or a holiday explains many drops. Ruling them out first is fast and shows you do not trust numbers blindly." },
+        { "text": "\"It's probably the latest release, so I'd roll it back.\"", "why": "A guess with an expensive action attached. If the release was not the cause, you lose a fix and still have the drop." },
+        { "text": "\"I'd run a user survey to ask why they stopped coming.\"", "why": "Surveys are slow and cannot tell you whether the number is even real. Narrow it with data first." }
+      ]
+    },
+    {
+      "question": "You have segmented a drop and it is spread evenly across every platform, region and customer type. What does that suggest?",
+      "options": [
+        { "text": "The cause must be in one small segment you have not found yet.", "why": "Possible, but an even drop everywhere points elsewhere first." },
+        { "text": "Segmenting was a waste of time.", "why": "An even spread is a finding: it rules out local causes and points to something that touches everyone." },
+        { "text": "Something that affects everyone: a measurement change, a seasonal effect, or a change across the whole product.", "correct": true, "why": "When no slice stands out, look for causes that would hit all slices equally." }
+      ]
+    },
+    {
+      "question": "A new feature raised the primary metric, but a guardrail metric (support complaints) went up sharply. The interviewer asks, \"Ship it?\" Best answer?",
+      "options": [
+        { "text": "\"Yes. The primary metric is what we agreed to move.\"", "why": "Guardrails exist for exactly this case. Ignoring one means the win may cost more than it earns." },
+        { "text": "\"Go back to the goal, find what the complaints are about, hold or limit the rollout, and say what would make me ship.\"", "correct": true, "why": "You pick a side for this case, tie it to the goal, and name the condition that would change your call." },
+        { "text": "\"It depends.\"", "why": "Only half an answer. Say what it depends on and which way you lean." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "For a metric drop: <b>is it real</b>, internal or external, <b>segment</b>, walk the <b>funnel</b>, then a hypothesis and next steps.",
+    "Say your plan before you dig. Crossing suspects off out loud is what the interviewer scores.",
+    "To measure success: start from the goal, choose one <b>primary metric</b>, and add <b>guardrail metrics</b> for what could go wrong.",
+    "For trade-offs, go back to the goal, pick a side, and name what would change your mind.",
+    "Your debugging instinct helps; widen it to users and the outside world, not only the code."
+  ]
+}

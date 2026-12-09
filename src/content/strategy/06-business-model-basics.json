@@ -1,0 +1,349 @@
+{
+  "id": "business-model-basics",
+  "title": "Business model basics",
+  "summary": "How Shiftly makes money, in exact formulas: MRR, churn, gross margin, LTV, CAC and payback, plus pricing tiers, and how your product choices move each number.",
+  "minutes": 12,
+  "level": "beginner",
+  "youWillLearn": [
+    "The formulas for <b>MRR</b>, <b>churn</b>, <b>gross margin</b>, <b>LTV</b>, <b>CAC</b> and <b>payback</b>",
+    "Why churn sits in the denominator of everything, and what that means for your roadmap",
+    "How <b>pricing and packaging</b> tiers turn product decisions into revenue",
+    "How to judge a growth idea by its unit economics, not by signups"
+  ],
+  "glossary": {
+    "MRR": "Monthly recurring revenue: the money customers pay every month for their subscriptions.",
+    "churn": "The share of paying customers who cancel in a given period, usually a month.",
+    "ARPA": "Average revenue per account: MRR divided by the number of paying customers.",
+    "unit economics": "Whether one customer brings in more money over its life than it costs to win and to serve.",
+    "gross margin": "The share of revenue left after paying the direct costs of serving customers, like hosting, support and third-party fees.",
+    "COGS": "Cost of goods sold: the direct costs of serving customers. For a software product, mostly hosting, support and fees.",
+    "LTV": "Lifetime value: the gross profit one customer brings in over the whole time they stay.",
+    "CAC": "Customer acquisition cost: sales and marketing spend in a period divided by the new customers won in it.",
+    "payback period": "How many months of a customer's gross profit it takes to earn back what it cost to win them.",
+    "packaging": "Which features go into which price tier, so customers who value more can pay more."
+  },
+  "metrics": [
+    { "id": "mrr", "label": "MRR ($)", "icon": "money" },
+    { "id": "churn", "label": "Churn", "icon": "alert", "unit": "%/mo" },
+    { "id": "ltv", "label": "LTV ($)", "icon": "users" },
+    { "id": "payback", "label": "CAC payback", "icon": "clock", "unit": "months" }
+  ],
+  "steps": [
+    {
+      "title": "1,200 cafés, $49 each, every month",
+      "chapter": "setup",
+      "body": [
+        "Cafés (Shiftly's 1,200 paying customers) each pay $49 a month to use Shiftly, the product. That is $58,800 of <span class=\"term\">MRR</span> (monthly recurring revenue). About 4% of cafés cancel each month.",
+        "Priya (your manager) asks You, the new PM, to present the business model at next week's review."
+      ],
+      "metrics": {
+        "mrr": 58800,
+        "churn": 4
+      },
+      "scene": {
+        "caption": "Money flows from the cafés into Shiftly every month.",
+        "nodes": [
+          { "id": "cafes", "x": 2.2, "y": 4.0, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd" },
+          { "id": "shiftly", "x": 6.0, "y": 4.0, "label": "Shiftly", "icon": "calendar", "kind": "server" },
+          { "id": "you", "x": 6.0, "y": 7.4, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "cafes", "to": "shiftly", "packet": { "kind": "secret", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Two growth ideas, no way to judge them",
+      "chapter": "problem",
+      "body": [
+        "Marco (the sales lead) proposes three free months for every new café. Lena (your engineering lead) proposes giving the AI rota suggestions to all cafés at no extra price.",
+        "Both sound like growth. You cannot say what either does to the business. You need the model, with real formulas."
+      ],
+      "changes": [
+        "+ Marco: the sales lead, proposes a free-months promo",
+        "~ You active: asked to judge two ideas"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Proposals arrive; you need numbers to weigh them.",
+        "nodes": [
+          { "id": "you", "status": "active" },
+          { "id": "marco", "x": 2.2, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external", "status": "warn" }
+        ],
+        "edges": [
+          { "from": "marco", "to": "cafes", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Unit economics: does one café pay off?",
+      "chapter": "idea",
+      "body": [
+        "A subscription business is a machine. Money comes in from cafés every month. Some cafés leak out. Each costs money to win (sales and marketing) and to serve (hosting, support, fees).",
+        "<span class=\"term\">Unit economics</span> asks one question: over its life, does one café bring in more than it costs to win and to serve?"
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "A bucket with a hole. Marketing pours water in, churn drains it, and serving costs evaporate some. You care about the level, not only the pouring."
+      },
+      "changes": [
+        "+ Costs: hosting, support and fees to serve cafés",
+        "~ Marco back to normal: the cost of winning cafés",
+        "~ You back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Money in from cafés, out to win them and out to serve them.",
+        "nodes": [
+          { "id": "marco", "status": "normal" },
+          { "id": "you", "status": "normal" },
+          { "id": "costs", "x": 9.8, "y": 4.0, "label": "Costs", "icon": "server", "kind": "neutral" }
+        ],
+        "edges": [
+          { "id": "marco>cafes", "packet": { "kind": "secret", "speed": "slow" } },
+          { "from": "shiftly", "to": "costs", "packet": { "kind": "secret", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "MRR and churn: what comes in, what leaks",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">MRR</span> = paying cafés × <span class=\"term\">ARPA</span> (average revenue per account). <span class=\"term\">Churn</span> = cafés lost in a month ÷ cafés at its start.",
+        "At 4%, 48 cafés leave every month, taking $2,352 of MRR. The average café stays 1 ÷ churn = 25 months. Churn sits under every number that follows."
+      ],
+      "code": {
+        "language": "text",
+        "code": "MRR      = cafés × ARPA = 1,200 × $49 = $58,800\nChurn    = 48 lost ÷ 1,200 at start = 4% a month\nLifetime = 1 ÷ 0.04 = 25 months (average)\nNet new MRR = new + expansion − churned − downgrades",
+        "caption": "Expansion is extra MRR from existing cafés, such as upgrades."
+      },
+      "changes": [
+        "~ Cafés warn, pill: −48 a month",
+        "~ Marco and Costs dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Every month, a slice of cafés and their MRR leaks away.",
+        "nodes": [
+          { "id": "cafes", "status": "warn", "pill": "−48 a month" },
+          { "id": "marco", "status": "dim" },
+          { "id": "costs", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "marco>cafes", "status": "dim", "packet": false },
+          { "id": "shiftly>costs", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Gross margin: what is left after serving",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Gross margin</span> = (revenue − <span class=\"term\">COGS</span>) ÷ revenue. COGS (cost of goods sold) are the direct costs of serving cafés: hosting, text reminders, support, payment fees.",
+        "For Shiftly that is $9.80 per café a month, so gross margin is ($49 − $9.80) ÷ $49 = 80%. Each café leaves $39.20 a month of gross profit."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: infrastructure cost is an ops problem. PM instinct: it is gross margin. AI suggestions at about $4 per café a month would cut Shiftly's margin from 80% to about 72%."
+      },
+      "changes": [
+        "~ Cafés back to normal; Costs active, pill: 20%",
+        "~ Arrow Shiftly → Costs back in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One dollar in five goes straight to serving the cafés.",
+        "nodes": [
+          { "id": "cafes", "status": "normal", "pill": null },
+          { "id": "costs", "status": "active", "pill": "20%" }
+        ],
+        "edges": [
+          { "id": "shiftly>costs", "status": "normal", "packet": { "kind": "secret" } }
+        ]
+      }
+    },
+    {
+      "title": "LTV: one café's gross profit over its life",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">LTV</span> (lifetime value) = ARPA × gross margin ÷ monthly churn. For Shiftly: $49 × 0.80 ÷ 0.04 = $980 per café.",
+        "Churn is the denominator, so it dominates. Cut churn from 4% to 3% and LTV rises to about $1,307, a third more, without a single new café."
+      ],
+      "code": {
+        "language": "text",
+        "code": "LTV = ARPA × gross margin ÷ churn\n    = $49 × 0.80 ÷ 0.04 = $980\nAt 3% churn: $39.20 ÷ 0.03 = $1,307",
+        "caption": "This simple version assumes churn stays constant over time."
+      },
+      "changes": [
+        "~ Costs back to normal; Cafés active",
+        "~ LTV ($) – → 980 per café"
+      ],
+      "metrics": {
+        "ltv": { "value": 980, "tone": "neutral" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Each café is worth its monthly gross profit, for as long as it stays.",
+        "nodes": [
+          { "id": "costs", "status": "normal" },
+          { "id": "cafes", "status": "active" }
+        ],
+        "edges": [
+          { "id": "shiftly>costs", "packet": false },
+          { "id": "cafes>shiftly", "packet": { "kind": "secret" } }
+        ]
+      }
+    },
+    {
+      "title": "CAC and payback: the cost of a new café",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">CAC</span> (customer acquisition cost) = sales and marketing spend ÷ new cafés. Shiftly spends $30,000 a month and wins 100 cafés: $300 each.",
+        "<span class=\"term\">Payback period</span> = CAC ÷ (ARPA × gross margin) = $300 ÷ $39.20 ≈ 7.7 months. LTV ÷ CAC ≈ 3.3. A common rule of thumb looks for about 3 or more."
+      ],
+      "changes": [
+        "~ Cafés back to normal; Marco active",
+        "~ Arrow Marco → Cafés: spend to win new cafés",
+        "~ CAC payback – → 7.7 months"
+      ],
+      "metrics": {
+        "payback": { "value": 7.7, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Money spent winning a café comes back in under eight months.",
+        "nodes": [
+          { "id": "cafes", "status": "normal" },
+          { "id": "marco", "status": "active" }
+        ],
+        "edges": [
+          { "id": "cafes>shiftly", "packet": { "kind": "secret", "speed": "slow" } },
+          { "id": "marco>cafes", "status": "normal", "packet": { "kind": "secret" } }
+        ]
+      }
+    },
+    {
+      "title": "Pricing tiers: product choices as money",
+      "chapter": "example",
+      "body": [
+        "<span class=\"term\">Packaging</span> decides which features sit in which tier. You model a Plus tier at $79 with payroll export, and three choices side by side.",
+        "Keep the core value, rota and swaps, in every tier. Put what some cafés value more in Plus. Madhavan Ramanujam (<em>Monetizing Innovation</em>) advises testing willingness to pay with customers before you build."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "business-model-choices.md",
+        "code": "Today: ARPA $49, margin 80%, churn 4%, CAC $300\n  LTV $980, payback 7.7 mo, LTV:CAC 3.3\n\nA. Cut churn 4% → 3% (staff on app, swaps)\n   LTV $1,307 (+33%)\nB. Plus tier $79 with payroll export,\n   25% of cafés upgrade\n   ARPA $56.50, MRR $67,800 (margin kept at 80%)\n   LTV $1,130; payback 6.6 mo\nC. AI suggestions free for all ($4/café cost)\n   margin 72%, LTV $880; payback 8.5 mo\n\nRecommend: A and B now. C only as a Plus feature\n  or a paid add-on, once the beta shows value.",
+        "caption": "Every product choice shows up in one of the formulas."
+      },
+      "changes": [
+        "~ Marco back to normal; Shiftly active, pill: 2 tiers",
+        "~ You active: the model goes to Priya"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Two tiers let cafés that value more pay more.",
+        "nodes": [
+          { "id": "marco", "status": "normal" },
+          { "id": "shiftly", "status": "active", "pill": "2 tiers" },
+          { "id": "you", "status": "active" }
+        ],
+        "edges": [
+          { "id": "marco>cafes", "packet": { "kind": "secret", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "The trap: growth that never pays back",
+      "chapter": "watch-out",
+      "body": [
+        "Back to Marco's three free months. Signups rise, but each promo café costs $300 to win plus $29.40 to serve before paying anything. Payback stretches from 7.7 to about 11.4 months.",
+        "And if promo cafés churn faster, it may never pay back. More signups can mean less business."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Judge growth ideas by LTV and payback, not signups. Check that promo cafés are best-fit customers who stay, not bargain hunters who leave."
+      },
+      "changes": [
+        "~ Marco warn: the promo stretches payback",
+        "~ Shiftly and You back to normal",
+        "~ CAC payback 7.7 → 11.4 months"
+      ],
+      "metrics": {
+        "payback": { "value": 11.4, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Free months add cafés but push the payback further out.",
+        "nodes": [
+          { "id": "marco", "status": "warn" },
+          { "id": "shiftly", "status": "normal" },
+          { "id": "you", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "marco>cafes", "status": "warn", "packet": { "kind": "error", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: every feature is in the formulas",
+      "chapter": "recap",
+      "body": [
+        "MRR = cafés × ARPA. LTV = ARPA × gross margin ÷ churn. Payback = CAC ÷ monthly gross profit per café. Churn is in the denominator, so retention work pays twice.",
+        "Pricing tiers, AI costs and promos all move these numbers. You drop the blanket promo and bring the model to Priya."
+      ],
+      "changes": [
+        "~ Marco back to normal: promo dropped",
+        "~ CAC payback 11.4 → 7.7 months",
+        "~ Costs back in focus"
+      ],
+      "metrics": {
+        "payback": { "value": 7.7, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Money in, money out, and the formulas that connect them.",
+        "nodes": [
+          { "id": "marco", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "marco>cafes", "status": "normal", "packet": { "kind": "secret", "speed": "slow" } },
+          { "id": "shiftly>costs", "packet": { "kind": "secret", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Shiftly's ARPA is $49, gross margin 80%, monthly churn 4%. A project could cut churn to 2%. What happens to LTV?",
+      "options": [
+        { "text": "It rises by about 2%, from $980 to about $1,000.", "why": "Churn is not subtracted; it is the denominator. Halving it has a much bigger effect." },
+        { "text": "It doubles, from $980 to $1,960.", "correct": true, "why": "LTV = $49 × 0.80 ÷ 0.02 = $1,960. Halving churn doubles lifetime and so doubles LTV." },
+        { "text": "It stays the same; LTV depends on price, not churn.", "why": "LTV is gross profit per month times how long the café stays, and lifetime is 1 ÷ churn." }
+      ]
+    },
+    {
+      "question": "Lena wants AI rota suggestions free for every café. Each café would cost about $4 more a month to serve. What is the most useful way to frame the decision?",
+      "options": [
+        { "text": "It is an engineering cost, so it does not affect the business model.", "why": "Serving costs are COGS. They lower gross margin, and with it LTV and payback." },
+        { "text": "Ship it free. More features always reduce churn.", "why": "Maybe, but you would be guessing. It only pays if it cuts churn enough to make up the lost margin." },
+        { "text": "It cuts gross margin from 80% to about 72%, so it must reduce churn or earn a price to pay for itself.", "correct": true, "why": "This turns a feature debate into a testable question: how much churn must fall, or which tier it belongs in." }
+      ]
+    },
+    {
+      "question": "Marketing doubles spend to $60,000 a month and new cafés rise from 100 to 150. ARPA and margin stay the same. What happened to CAC and payback?",
+      "options": [
+        { "text": "CAC rose from $300 to $400, and payback from about 7.7 to about 10.2 months.", "correct": true, "why": "CAC = $60,000 ÷ 150 = $400. Payback = $400 ÷ $39.20 ≈ 10.2 months. Growth got more expensive per café." },
+        { "text": "CAC fell, because more cafés were won.", "why": "More cafés, but spend grew faster than new cafés. CAC is spend divided by new customers." },
+        { "text": "Nothing changed; CAC only depends on price.", "why": "CAC depends on spend and on how many customers that spend wins, not on price." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>MRR</b> = paying customers × ARPA. <b>Churn</b> = customers lost in a month ÷ customers at its start; average lifetime = 1 ÷ churn.",
+    "<b>Gross margin</b> = (revenue − COGS) ÷ revenue. Hosting and AI costs per customer are product decisions that move it.",
+    "<b>LTV</b> = ARPA × gross margin ÷ churn. Churn is the denominator, so retention work multiplies value.",
+    "<b>CAC</b> = sales and marketing spend ÷ new customers; <b>payback</b> = CAC ÷ (ARPA × gross margin). Judge growth ideas by these, not signups.",
+    "<b>Packaging</b> puts the core value in every tier and the extras some customers value more in higher tiers."
+  ]
+}

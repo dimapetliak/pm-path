@@ -1,0 +1,340 @@
+{
+  "id": "stakeholder-mapping",
+  "title": "Stakeholder mapping",
+  "summary": "Before a big project starts, list who can shape it or is touched by it, what each one cares about, and how closely to involve them.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "Who counts as a <b>stakeholder</b>, and why the list is longer than your team",
+    "The <b>power/interest grid</b>: how closely to involve each person",
+    "Finding what each stakeholder <b>cares about</b>, in their words",
+    "<b>RACI</b> and <b>DACI</b>: naming who decides, who helps and who is told"
+  ],
+  "glossary": {
+    "stakeholder": "Anyone who can shape a piece of work or is affected by its result, inside or outside the company.",
+    "power/interest grid": "A two-by-two chart that places each stakeholder by how much they can affect the work and how much they care about it.",
+    "RACI": "A chart naming, for each task, who is Responsible for doing it, Accountable for it, Consulted on it and Informed about it.",
+    "DACI": "A way to set up one decision: a Driver who runs it, one Approver who makes the call, Contributors who give input, and people who are Informed.",
+    "stakeholder map": "A short written list of a project's stakeholders, where each sits on the grid, what they care about and how you will keep them involved."
+  },
+  "metrics": [
+    { "id": "mapped", "label": "On your map", "icon": "users" },
+    { "id": "surprises", "label": "Late surprises", "icon": "alert" }
+  ],
+  "steps": [
+    {
+      "title": "Payroll export kicks off",
+      "chapter": "setup",
+      "body": [
+        "Shiftly has decided to build payroll export: a file of each café's staff hours that owners load into their payroll software. Bean & Co, the 30-café chain Marco (the sales lead) is courting, wants it badly.",
+        "You (Shiftly's new PM) plan it with Lena (the engineering lead on your team) and Marco. Those are the two people you talk to."
+      ],
+      "metrics": {
+        "mapped": 2,
+        "surprises": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "caption": "You plan payroll export with Lena and Marco, and nobody else.",
+        "nodes": [
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "lena", "x": 2.2, "y": 4.0, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "marco", "x": 6.0, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external" }
+        ],
+        "edges": [
+          { "from": "marco", "to": "you", "packet": { "kind": "request" } },
+          { "from": "you", "to": "lena", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Week three: two people you never asked",
+      "chapter": "problem",
+      "body": [
+        "At the week-three demo, Sam (Shiftly's CEO and co-founder) asks why payroll export is free in the $49 plan. He wanted it as a paid add-on. Then Support (the team that answers customers) hears about the launch for the first time.",
+        "Neither is wrong. You never asked them. Now pricing is open and the help docs are not written."
+      ],
+      "changes": [
+        "+ Sam: Shiftly's CEO, cares about revenue",
+        "+ Support: the team that answers customer questions",
+        "~ Late surprises 0 → 2"
+      ],
+      "metrics": {
+        "surprises": { "value": 2, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Two objections arrive late, from people who were never on your list.",
+        "nodes": [
+          { "id": "sam", "x": 9.8, "y": 0.6, "label": "Sam", "icon": "user", "kind": "neutral", "status": "error" },
+          { "id": "support", "x": 9.8, "y": 4.0, "label": "Support", "icon": "chat", "kind": "external", "status": "error" }
+        ],
+        "edges": [
+          { "from": "sam", "to": "you", "packet": { "kind": "error" } },
+          { "from": "support", "to": "you", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Anyone it touches is a stakeholder",
+      "chapter": "idea",
+      "body": [
+        "A <span class=\"term\">stakeholder</span> is anyone who can shape the work or is affected by its result. Your team is only part of the list. Leadership, sales, support, finance, legal and customers can all be on it.",
+        "So before kickoff you list them on purpose. Priya (Head of Product, your manager) is the one you forgot to count."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: map the system's dependencies before you change it. PM instinct: do the same for people. Who calls this work, who it calls, and who breaks if it changes."
+      },
+      "changes": [
+        "+ Priya: Head of Product, your manager",
+        "~ Sam and Support now on the map",
+        "~ On your map 2 → 5"
+      ],
+      "metrics": {
+        "mapped": 5
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Your list grows from the people you talk to, to the people the work touches.",
+        "nodes": [
+          { "id": "priya", "x": 2.2, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral", "status": "active" },
+          { "id": "sam", "status": "normal" },
+          { "id": "support", "status": "normal" }
+        ],
+        "edges": [
+          { "from": "priya", "to": "you", "packet": { "kind": "data" } },
+          { "id": "sam>you", "packet": { "kind": "data" } },
+          { "id": "support>you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Power and interest: how close to hold them",
+      "chapter": "how",
+      "body": [
+        "The <span class=\"term\">power/interest grid</span>, from Aubrey Mendelow's work in the early 1990s, rates each person on two scales: how much they can affect the work, and how much they care.",
+        "High on both: <b>key players</b>, manage closely (Priya, Marco, Lena). High power, low interest: <b>keep satisfied</b> (Sam). Low power, high interest: <b>keep informed</b> (Support)."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Like a notification setting per person: some get every message, some get the weekly digest, some only hear about breaking changes."
+      },
+      "changes": [
+        "~ Pills: key player on Priya, Marco and Lena",
+        "~ Pills: satisfy on Sam, inform on Support"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Each stakeholder gets a place on the grid, and that sets how often you talk.",
+        "nodes": [
+          { "id": "priya", "status": "normal", "pill": "key player" },
+          { "id": "marco", "pill": "key player" },
+          { "id": "lena", "pill": "key player" },
+          { "id": "sam", "pill": { "text": "satisfy", "tone": "warn" } },
+          { "id": "support", "pill": "inform" }
+        ],
+        "edges": [
+          { "id": "priya>you", "packet": false },
+          { "id": "sam>you", "packet": false },
+          { "id": "support>you", "packet": false },
+          { "id": "marco>you", "packet": false },
+          { "id": "you>lena", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Find what each one cares about",
+      "chapter": "how",
+      "body": [
+        "Place is not enough. Ask each person, in a short 1:1, what a good result looks like for them and what worries them. Write it in their words.",
+        "Sam: revenue per café. Marco: signing Bean & Co. Support: fewer confusing tickets. Lena: an export her team can maintain. Priya: payroll fits the year's strategy."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Ask \"What would make this a failure for you?\" It surfaces the worry people would otherwise raise in week three."
+      },
+      "changes": [
+        "~ Arrows to You: what each stakeholder cares about",
+        "~ Sam active: his worry is pricing"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Each arrow brings back one person's goal and worry.",
+        "nodes": [
+          { "id": "sam", "status": "active" }
+        ],
+        "edges": [
+          { "id": "priya>you", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "sam>you", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "support>you", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "marco>you", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "you>lena", "packet": { "kind": "data", "direction": "backward", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "RACI and DACI: name the roles",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">RACI</span> names who is Responsible, Accountable, Consulted and Informed for each task. <span class=\"term\">DACI</span>, a lighter version for single decisions, names a Driver, one Approver, Contributors and the Informed.",
+        "For the pricing decision: you drive, Sam approves, Priya, Marco and Lena contribute, Support is informed. One approver, so the call cannot bounce around."
+      ],
+      "changes": [
+        "~ Pills now show DACI roles for the pricing call",
+        "~ You: driver; Sam: approver",
+        "~ Sam back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One decision, one driver, one approver, everyone else knows their part.",
+        "nodes": [
+          { "id": "you", "pill": "driver" },
+          { "id": "sam", "status": "normal", "pill": { "text": "approver", "tone": "good" } },
+          { "id": "priya", "pill": "contributor" },
+          { "id": "marco", "pill": "contributor" },
+          { "id": "lena", "pill": "contributor" },
+          { "id": "support", "pill": "informed" }
+        ],
+        "edges": [
+          { "id": "priya>you", "packet": false },
+          { "id": "sam>you", "packet": false },
+          { "id": "support>you", "packet": false },
+          { "id": "marco>you", "packet": false },
+          { "id": "you>lena", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "The payroll export stakeholder map",
+      "chapter": "example",
+      "body": [
+        "Here is the <span class=\"term\">stakeholder map</span> you should have written on day one. It took thirty minutes and five short chats.",
+        "Each line holds a place on the grid, what the person cares about, and how you will keep them in the loop. You pin it to the project page and revisit it monthly."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "payroll-export-stakeholders.md",
+        "code": "Payroll export: stakeholder map (v2)\n\nKey players (manage closely)\n  Priya  fits payroll strategy?  weekly 1:1\n  Marco  Bean & Co signs in Q1    weekly check-in\n  Lena   export we can maintain   daily, in the trio\nKeep satisfied\n  Sam    revenue per café         pricing pre-read\nKeep informed\n  Support fewer confused tickets  launch brief, docs\n\nPricing decision (DACI)\n  Driver: you   Approver: Sam\n  Contributors: Priya, Marco, Lena\n  Informed: Support, all staff",
+        "caption": "Short enough to keep current. Names, worries and a contact rhythm."
+      },
+      "changes": [
+        "~ Late surprises 2 → 0 for the next project",
+        "~ Everyone back in focus"
+      ],
+      "metrics": {
+        "surprises": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Five stakeholders, each with a known role and a known rhythm.",
+        "nodes": [
+          { "id": "sam", "status": "ok" },
+          { "id": "support", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "priya>you", "packet": { "kind": "response", "direction": "backward", "speed": "slow" } },
+          { "id": "sam>you", "packet": { "kind": "response", "direction": "backward", "speed": "slow" } },
+          { "id": "support>you", "packet": { "kind": "response", "direction": "backward", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Keep informed does not mean ignore",
+      "chapter": "watch-out",
+      "body": [
+        "The classic mistake is treating the low-power corner as people to skip. Support sits there, yet Support takes every call when the export file confuses an owner.",
+        "The grid sets <b>how often</b> you talk, not <b>whether</b>. And it goes stale: when Bean & Co signs, Marco's interest drops and Support's rises."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "A map made once and never updated is how week-three surprises come back. Recheck it at each milestone."
+      },
+      "changes": [
+        "~ Support active: low power, high cost if skipped",
+        "~ Others dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Support has little say over the plan and a lot to lose from it.",
+        "nodes": [
+          { "id": "support", "status": "warn" },
+          { "id": "priya", "status": "dim" },
+          { "id": "marco", "status": "dim" },
+          { "id": "lena", "status": "dim" },
+          { "id": "sam", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "priya>you", "status": "dim", "packet": false },
+          { "id": "sam>you", "status": "dim", "packet": false },
+          { "id": "marco>you", "status": "dim" },
+          { "id": "you>lena", "status": "dim" },
+          { "id": "support>you", "status": "warn", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: list them before you start",
+      "chapter": "recap",
+      "body": [
+        "Payroll export hit two late surprises because only Lena and Marco were on your list. A stakeholder is anyone the work touches. Place each on the power/interest grid, learn what they care about, and name roles with RACI or DACI.",
+        "Write it down in one page, and update it as the project moves."
+      ],
+      "changes": [
+        "~ Everyone back in focus",
+        "~ Support back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Five stakeholders around you, each held at the right distance.",
+        "nodes": [
+          { "id": "support", "status": "normal" },
+          { "id": "sam", "status": "normal" },
+          { "id": "priya", "status": "normal" },
+          { "id": "marco", "status": "normal" },
+          { "id": "lena", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "priya>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "sam>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "marco>you", "status": "normal" },
+          { "id": "you>lena", "status": "normal" },
+          { "id": "support>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "You are about to start a project that changes how owners approve shift swaps. Who belongs on your stakeholder map?",
+      "options": [
+        { "text": "Lena and Omar, since they build it.", "why": "They are key players, but the list stops at your team. Support, sales and leadership are touched too, and they become late surprises." },
+        { "text": "Anyone who can shape it or is affected by it: your team, Priya, Support, Marco, and the owners themselves.", "correct": true, "why": "A stakeholder is anyone the work touches. Listing them early is cheaper than meeting them at the demo." },
+        { "text": "Only people more senior than you, since they can block it.", "why": "Power is one axis. Support has little power but sees every confused owner; leaving them off costs you later." }
+      ]
+    },
+    {
+      "question": "Sam, the CEO, has huge power over Shiftly but little interest in the details of a reporting screen. How do you involve him?",
+      "options": [
+        { "text": "Invite him to every planning meeting so he is never surprised.", "why": "That wastes his time and buries him in detail he does not care about. He will stop reading." },
+        { "text": "Leave him out; he does not care about reporting.", "why": "High power means he can still stop the work. Low interest is not the same as no interest." },
+        { "text": "Keep him satisfied: a short note at key points, and a pre-read before any decision he cares about, like pricing.", "correct": true, "why": "That is the keep-satisfied corner: low effort for him, no surprises for you, and his input where it matters." }
+      ]
+    },
+    {
+      "question": "In a DACI for the payroll pricing call, three people all think they have the final say. What is the fix?",
+      "options": [
+        { "text": "Name one Approver before the discussion starts, and make the others Contributors.", "correct": true, "why": "DACI works because there is exactly one approver. Naming them up front stops the decision from bouncing between people." },
+        { "text": "Let all three approve; more sign-off means more safety.", "why": "Three approvers means any one can block it, and nobody owns the call. Decisions stall." },
+        { "text": "Make yourself the Approver, since you are the Driver.", "why": "The Driver runs the process. Pricing affects revenue, so Sam is the natural approver, not you." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A <b>stakeholder</b> is anyone who can shape the work or is affected by it. The list is always longer than your team.",
+    "The <b>power/interest grid</b> sets how closely you involve each person: manage key players closely, keep the powerful satisfied, keep the interested informed.",
+    "Ask each stakeholder what success and failure look like <b>for them</b>, and write it in their words.",
+    "Use <b>RACI</b> for ongoing tasks and <b>DACI</b> for single decisions. Always exactly one Accountable person or Approver.",
+    "A <b>stakeholder map</b> fits on one page and goes stale. Revisit it at every milestone."
+  ]
+}

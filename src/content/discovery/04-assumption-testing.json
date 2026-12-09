@@ -1,0 +1,645 @@
+{
+  "id": "assumption-testing",
+  "title": "Testing your riskiest assumption",
+  "summary": "Before five weeks of build, list what must be true, map it by importance and evidence, and test the riskiest belief cheaply, with the pass mark written down first.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "How to list a solution's <b>assumptions</b> in four kinds: desirability, usability, feasibility, viability",
+    "How to map them by importance and evidence to find the <b>leap of faith</b>",
+    "How to design a test that takes days, not weeks",
+    "Why the <b>success criterion</b> is written before the test, and kept after it"
+  ],
+  "glossary": {
+    "assumption": "Something that must be true for a solution to work, but that you have not yet shown to be true.",
+    "desirability": "Whether customers want the thing enough to use it; one of the four kinds of assumption.",
+    "assumption map": "A two-by-two chart, from David J. Bland, that sorts assumptions by how important they are and how much evidence you have.",
+    "leap of faith": "An assumption that is very important and has little evidence behind it: test it first.",
+    "success criterion": "The result, written before a test runs, that counts as a pass, such as \"at least 70% of staff reply within 3 days\".",
+    "test card": "A one-page plan for an experiment from Strategyzer: what we believe, how we will test it, what we measure, and what counts as right."
+  },
+  "metrics": [
+    {
+      "id": "build",
+      "label": "Build at stake",
+      "icon": "code",
+      "unit": "weeks"
+    },
+    {
+      "id": "listed",
+      "label": "Assumptions",
+      "icon": "list"
+    },
+    {
+      "id": "replied",
+      "label": "Staff replied",
+      "icon": "phone",
+      "unit": "%"
+    }
+  ],
+  "steps": [
+    {
+      "title": "The trio has picked a solution",
+      "chapter": "setup",
+      "body": [
+        "Your trio, You (the PM), Lena (engineering lead) and Omar (designer), picked a solution for owners who chase staff: Availability. Staff set when they can work in the phone app, and the owner's rota starts from it.",
+        "Lena sizes it at 5 weeks of build."
+      ],
+      "metrics": {
+        "build": 5,
+        "listed": 0,
+        "replied": "–"
+      },
+      "scene": {
+        "caption": "Your trio and the solution it chose.",
+        "nodes": [
+          {
+            "id": "you",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          },
+          {
+            "id": "avail",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Availability",
+            "icon": "phone",
+            "kind": "server"
+          },
+          {
+            "id": "lena",
+            "x": 4.2,
+            "y": 7.4,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server"
+          },
+          {
+            "id": "omar",
+            "x": 7.8,
+            "y": 7.4,
+            "label": "Omar",
+            "icon": "pencil",
+            "kind": "client"
+          }
+        ],
+        "edges": [
+          {
+            "from": "you",
+            "to": "avail"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Five weeks resting on a guess",
+      "chapter": "problem",
+      "body": [
+        "Lena wants to start Monday. You ask the trio: \"What has to be true for this to work?\" Nobody has written it down.",
+        "If staff do not fill in their availability, owners keep chasing by text, and 5 weeks of build fixes nothing. The whole plan rests on beliefs nobody has checked."
+      ],
+      "changes": [
+        "~ Lena active: ready to build",
+        "~ Availability at risk",
+        "~ Build at stake 5 weeks: now flagged"
+      ],
+      "metrics": {
+        "build": {
+          "value": 5,
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Work is about to flow into an idea nobody has tested.",
+        "nodes": [
+          {
+            "id": "lena",
+            "status": "active"
+          },
+          {
+            "id": "avail",
+            "status": "warn"
+          }
+        ],
+        "edges": [
+          {
+            "from": "lena",
+            "to": "avail",
+            "packet": {
+              "kind": "job",
+              "speed": "fast"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Test the beliefs, not the whole idea",
+      "chapter": "idea",
+      "body": [
+        "Every solution rests on <span class=\"term\" data-term=\"assumption\">assumptions</span>: things that must be true but are not yet shown. Teresa Torres' advice: do not test the whole idea at once. Test its assumptions, one at a time.",
+        "Zoom into Availability. Three beliefs hold it up: staff will fill it in, owners will trust it, and Lena's team can build it."
+      ],
+      "changes": [
+        "− You, Lena, Omar: we zoom into the idea",
+        "+ Staff reply, Owners trust, Buildable: three beliefs",
+        "~ Assumptions 0 → 3"
+      ],
+      "metrics": {
+        "listed": 3
+      },
+      "scene": {
+        "caption": "One idea, held up by three beliefs.",
+        "nodes": [
+          {
+            "id": "avail",
+            "x": 6.0,
+            "y": 0.6,
+            "label": "Availability",
+            "icon": "phone",
+            "kind": "server",
+            "status": "normal"
+          },
+          {
+            "id": "staff",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Staff reply",
+            "icon": "user",
+            "kind": "neutral",
+            "shape": "tile",
+            "status": "active"
+          },
+          {
+            "id": "trust",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "Owners trust",
+            "icon": "check",
+            "kind": "neutral",
+            "shape": "tile",
+            "status": "active"
+          },
+          {
+            "id": "build",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Buildable",
+            "icon": "code",
+            "kind": "neutral",
+            "shape": "tile",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "from": "staff",
+            "to": "avail"
+          },
+          {
+            "from": "trust",
+            "to": "avail"
+          },
+          {
+            "from": "build",
+            "to": "avail"
+          }
+        ]
+      }
+    },
+    {
+      "title": "List them in four kinds",
+      "chapter": "how",
+      "body": [
+        "Sort beliefs into four kinds so none hides. <span class=\"term\">Desirability</span>: staff will fill it in; owners will trust it. Usability: staff find it and finish in a minute. Feasibility: we can store weekly patterns plus exceptions. Viability: it adds no support load.",
+        "These echo Cagan's four risks from Foundations, but at the size of single, testable beliefs."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "List as a trio, out loud, for 30 minutes. Lena finds feasibility beliefs you would miss; Omar finds usability ones. Torres adds a fifth kind: is it ethical?"
+      },
+      "changes": [
+        "+ Findable: a usability belief",
+        "+ Support OK: a viability belief",
+        "~ Assumptions 3 → 11 on the full list"
+      ],
+      "metrics": {
+        "listed": 11
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Two more beliefs join, so every kind is covered.",
+        "nodes": [
+          {
+            "id": "staff",
+            "status": "normal"
+          },
+          {
+            "id": "trust",
+            "status": "normal"
+          },
+          {
+            "id": "build",
+            "status": "normal"
+          },
+          {
+            "id": "find",
+            "x": 4.0,
+            "y": 7.4,
+            "label": "Findable",
+            "icon": "search",
+            "kind": "neutral",
+            "shape": "tile",
+            "status": "active"
+          },
+          {
+            "id": "support",
+            "x": 8.0,
+            "y": 7.4,
+            "label": "Support OK",
+            "icon": "chat",
+            "kind": "neutral",
+            "shape": "tile",
+            "status": "active"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Map by importance and evidence",
+      "chapter": "how",
+      "body": [
+        "David J. Bland's <span class=\"term\">assumption map</span> asks two questions of each belief: if it is wrong, does the idea fail? And how much evidence do we already have?",
+        "Important and unproven is a <span class=\"term\">leap of faith</span>: test it first. Lena has stored similar patterns before, so \"Buildable\" moves to known enough."
+      ],
+      "changes": [
+        "− Availability: we lay the beliefs on the map",
+        "~ Staff reply, Owners trust: test first",
+        "~ Buildable, Findable, Support OK: known enough"
+      ],
+      "scene": {
+        "caption": "Two beliefs land in the test-first corner; three are known enough.",
+        "zones": [
+          {
+            "id": "first",
+            "x": 0.4,
+            "y": 1.6,
+            "w": 4.6,
+            "h": 6.2,
+            "label": "Test first"
+          },
+          {
+            "id": "known",
+            "x": 6.4,
+            "y": 0.6,
+            "w": 5.2,
+            "h": 7.2,
+            "label": "Known enough"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "staff",
+            "x": 2.6,
+            "y": 3.4,
+            "label": "Staff reply",
+            "icon": "user",
+            "kind": "neutral",
+            "shape": "tile",
+            "status": "error"
+          },
+          {
+            "id": "trust",
+            "x": 2.6,
+            "y": 6.2,
+            "label": "Owners trust",
+            "icon": "check",
+            "kind": "neutral",
+            "shape": "tile",
+            "status": "warn"
+          },
+          {
+            "id": "build",
+            "x": 9.0,
+            "y": 2.2,
+            "label": "Buildable",
+            "icon": "code",
+            "kind": "neutral",
+            "shape": "tile",
+            "status": "ok"
+          },
+          {
+            "id": "find",
+            "x": 9.0,
+            "y": 4.5,
+            "label": "Findable",
+            "icon": "search",
+            "kind": "neutral",
+            "shape": "tile",
+            "status": "normal"
+          },
+          {
+            "id": "support",
+            "x": 9.0,
+            "y": 6.8,
+            "label": "Support OK",
+            "icon": "chat",
+            "kind": "neutral",
+            "shape": "tile",
+            "status": "normal"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Design a test that takes days",
+      "chapter": "how",
+      "body": [
+        "The riskiest belief: staff will give availability without the owner chasing. Test only that, with no new code. At 3 cafés, staff get a link to a simple online form asking when they can work in the next two weeks.",
+        "Owners send one message, then stay quiet. Setup takes an afternoon; the answer comes in 3 days."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: start with a feasibility spike, because it feels like real progress. PM instinct: test the belief that would kill the idea first. Here that is desirability, and it needs no code."
+      },
+      "changes": [
+        "− Owners trust, Buildable, Findable, Support OK",
+        "+ Form test: a plain online form at 3 cafés",
+        "~ Build at stake 5 → 0 weeks for now"
+      ],
+      "metrics": {
+        "build": {
+          "value": 0,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The riskiest belief gets one small, fast test.",
+        "remove": [
+          "trust",
+          "build",
+          "find",
+          "support",
+          "known"
+        ],
+        "nodes": [
+          {
+            "id": "staff",
+            "status": "active"
+          },
+          {
+            "id": "test",
+            "x": 7.0,
+            "y": 3.4,
+            "label": "Form test",
+            "icon": "flask",
+            "kind": "neutral"
+          }
+        ],
+        "edges": [
+          {
+            "from": "staff",
+            "to": "test",
+            "packet": {
+              "kind": "request"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Write the pass mark before you start",
+      "chapter": "how",
+      "body": [
+        "Before the form goes out, the trio writes the <span class=\"term\">success criterion</span>: at least 70% of staff reply within 3 days, with one owner message.",
+        "Below that, owners would still chase, so Availability fails. Agree it now, while nobody has a result to defend."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "A success criterion is the assertion you write before running the test. Writing it after you see the result is <code>assert(result == result)</code>: it always passes."
+      },
+      "changes": [
+        "~ Form test: pass mark set at 70% in 3 days"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The test carries its pass mark before any data arrives.",
+        "nodes": [
+          {
+            "id": "test",
+            "status": "active",
+            "pill": "≥70% in 3d"
+          }
+        ]
+      }
+    },
+    {
+      "title": "The test card, on one page",
+      "chapter": "example",
+      "body": [
+        "You write the plan as a <span class=\"term\">test card</span>, Strategyzer's one-page format. It names the belief, the test, the number and the pass mark.",
+        "Then the form goes out to 3 cafés, 44 staff in total. Rosa's Café is one of them."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "test-card-availability.md",
+        "code": "Test card: Availability, test 1\n\nWe believe:  staff will give their availability\n              without the owner chasing them.\nTo verify:    3 cafés (44 staff) get a link to a\n              plain online form: \"When can you work\n              in the next 2 weeks?\" Owner sends one\n              message, no reminders.\nWe measure:   % of staff who submit within 3 days\nWe are right: if at least 70% submit.\nIf not:       call 5 non-responders before any build.\nCost:         half a day; no code.\nOwner:        You. Decided: Mon. Read out: Thu.",
+        "caption": "Belief, test, metric and pass mark, agreed before any result."
+      },
+      "changes": [
+        "+ 3 cafés: Rosa's and two others, 44 staff",
+        "+ Arrow Form test ↔ 3 cafés: form out, replies back"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The form goes out to three cafés; replies start to flow back.",
+        "nodes": [
+          {
+            "id": "test",
+            "status": "normal"
+          },
+          {
+            "id": "cafes",
+            "x": 7.0,
+            "y": 7.2,
+            "label": "3 cafés",
+            "icon": "users",
+            "kind": "person",
+            "shape": "crowd"
+          }
+        ],
+        "edges": [
+          {
+            "from": "test",
+            "to": "cafes",
+            "packet": {
+              "kind": "request",
+              "direction": "both",
+              "returns": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Do not move the goalposts",
+      "chapter": "watch-out",
+      "body": [
+        "Thursday: 29 of 44 staff replied, 66%. Lena says: \"Close enough, let's build.\" This is the moment the written criterion exists for. 66% is a fail.",
+        "A fail is not a dead end. One café hit 90%; at Rosa's, weekend staff barely replied. Call five of them, learn why, then test again."
+      ],
+      "changes": [
+        "+ Lena: wants to call 66% close enough",
+        "~ Form test failed; Staff replied – → 66%",
+        "~ Staff reply: still unproven"
+      ],
+      "metrics": {
+        "replied": {
+          "value": 66,
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The result misses the bar, and the pressure is to lower the bar.",
+        "nodes": [
+          {
+            "id": "test",
+            "status": "error",
+            "pill": {
+              "text": "66%",
+              "tone": "bad"
+            }
+          },
+          {
+            "id": "staff",
+            "status": "warn"
+          },
+          {
+            "id": "lena",
+            "x": 10.6,
+            "y": 3.4,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "from": "lena",
+            "to": "test",
+            "packet": {
+              "kind": "error"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: name it, rank it, test it",
+      "chapter": "recap",
+      "body": [
+        "List what must be true, in four kinds. Map each belief by importance and evidence, and test the leap of faith first.",
+        "Design a test that takes days, write the pass mark before it runs, and keep it after. A fail costs half a day; a wrong build costs five weeks."
+      ],
+      "changes": [
+        "~ Lena back to normal: agrees to the follow-up calls",
+        "~ Form test: next round planned"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The fail sends the trio back to learn, not forward to build.",
+        "nodes": [
+          {
+            "id": "lena",
+            "status": "normal"
+          },
+          {
+            "id": "test",
+            "status": "active",
+            "pill": "round 2"
+          }
+        ],
+        "edges": [
+          {
+            "id": "lena>test",
+            "packet": {
+              "kind": "response",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "The trio lists 11 assumptions for Availability. Which should you test first?",
+      "options": [
+        {
+          "text": "\"Staff will give availability without being chased\": the idea fails without it and there is no evidence yet.",
+          "correct": true,
+          "why": "Important and unproven: the leap of faith. Test it first."
+        },
+        {
+          "text": "\"We can store weekly patterns plus exceptions\": Lena is unsure about the data model.",
+          "why": "Worth a spike later, but Lena has built similar things. If staff will not fill it in, the data model does not matter."
+        },
+        {
+          "text": "\"It adds no support load\": Support is busy enough already.",
+          "why": "A real concern, but less important and easier to fix than the core behavior failing."
+        }
+      ]
+    },
+    {
+      "question": "Your test returns 66% against a 70% criterion. What do you do?",
+      "options": [
+        {
+          "text": "Call it a pass; 66% is close to 70%.",
+          "why": "Moving the bar after the result makes every test pass. Then tests stop protecting you."
+        },
+        {
+          "text": "Drop Availability; the test failed.",
+          "why": "One fail is a signal to learn why, not a verdict. Some cafés did well; find out what differed."
+        },
+        {
+          "text": "Treat it as a fail, find out why some staff did not reply, and decide the next test.",
+          "correct": true,
+          "why": "You keep the criterion honest and use the fail to learn. The next test is still cheap."
+        }
+      ]
+    },
+    {
+      "question": "Which test best checks \"staff will give availability without being chased\"?",
+      "options": [
+        {
+          "text": "Ask ten owners whether their staff would use it.",
+          "why": "That is an opinion about the future, about someone else. Owners cannot predict their staff's behavior."
+        },
+        {
+          "text": "Send staff at 3 cafés a plain form and count who replies within 3 days, against a pass mark set in advance.",
+          "correct": true,
+          "why": "It measures the real behavior, cheaply, and the pass mark is fixed before the data arrives."
+        },
+        {
+          "text": "Build the feature behind a flag and watch usage for a month.",
+          "why": "It would answer the question, but after weeks of build. The test should cost far less than being wrong."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Test a solution's <b>assumptions</b>, one at a time, not the whole idea at once.",
+    "List beliefs in four kinds: <b>desirability, usability, feasibility, viability</b>, and do it as a trio.",
+    "On an <b>assumption map</b>, important and unproven is the leap of faith. Test it first.",
+    "Write the <b>success criterion</b> before the test. After the result, keep it.",
+    "A good test costs days. A failed test is information; a wrong build is weeks lost."
+  ]
+}

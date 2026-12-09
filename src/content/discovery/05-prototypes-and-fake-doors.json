@@ -1,0 +1,364 @@
+{
+  "id": "prototypes-and-fake-doors",
+  "title": "Prototypes, fake doors and Wizard of Oz",
+  "summary": "Three open questions and a three-week beta on the table. Learn the cheap ways to get real evidence first: paper and clickable prototypes, fake doors, concierge and Wizard of Oz, and how to run fake doors honestly.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "How to match the cheapest test to the question you need answered",
+    "When to use a <b>paper</b> or <b>clickable prototype</b>",
+    "How a <b>fake door</b> measures real demand, and how to run one honestly",
+    "The difference between a <b>concierge</b> test and a <b>Wizard of Oz</b> test"
+  ],
+  "glossary": {
+    "prototype": "A stand-in for a product, from paper sketches to linked screens, that people can try before anything is built.",
+    "usability test": "Watching a real user try to complete a task with a prototype or product, without helping them.",
+    "fake door": "An entry point, like a button or menu item, for a feature that does not exist yet; clicks measure real interest.",
+    "concierge test": "Delivering the service by hand, openly, to a few customers, to learn what they value before automating it.",
+    "Wizard of Oz": "A test where the customer uses what looks like a working feature while a person does the work behind the scenes.",
+    "feature flag": "A switch in the code that turns a feature on for some users and off for others without a new release."
+  },
+  "metrics": [
+    { "id": "days", "label": "Team days", "icon": "clock" },
+    { "id": "answered", "label": "Answered", "icon": "check", "unit": "of 3" }
+  ],
+  "steps": [
+    {
+      "title": "One belief proven, three to go",
+      "chapter": "setup",
+      "body": [
+        "Round two of the form test passed: with a Friday reminder, 81% of staff replied. Now three questions remain. Can Theo (a barista on the phone app) set availability easily? How many staff want it? Will Rosa (owner of Rosa's Café) use a draft rota built from it?",
+        "You, Lena (engineering lead) and Omar (designer) plan what comes next."
+      ],
+      "metrics": {
+        "days": 0,
+        "answered": 0
+      },
+      "scene": {
+        "caption": "Theo and Rosa hold the answers; your trio needs to get them.",
+        "nodes": [
+          { "id": "theo", "x": 2.2, "y": 4.0, "label": "Theo", "icon": "phone", "kind": "person" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "rosa", "x": 9.8, "y": 4.0, "label": "Rosa", "icon": "user", "kind": "person" },
+          { "id": "lena", "x": 4.2, "y": 7.4, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "omar", "x": 7.8, "y": 7.4, "label": "Omar", "icon": "pencil", "kind": "client" }
+        ]
+      }
+    },
+    {
+      "title": "\"Let's build a beta and see\"",
+      "chapter": "problem",
+      "body": [
+        "Lena proposes the obvious engineer's answer: build a real beta in three weeks and watch what happens. Three engineers, fifteen days each.",
+        "It would answer all three questions, but only after 45 team days. If staff cannot find the screen, you learn it in week four."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: the most reliable test is the real thing, so build it. PM instinct: real evidence can come from a fake product. Fake the product, never the evidence."
+      },
+      "changes": [
+        "+ Beta: a real build, three weeks",
+        "~ Lena active; Theo and Rosa dimmed",
+        "~ Team days 0 → 45"
+      ],
+      "metrics": {
+        "days": { "value": 45, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Weeks of work would flow into a beta before any answer arrives.",
+        "nodes": [
+          { "id": "lena", "status": "active" },
+          { "id": "theo", "status": "dim" },
+          { "id": "rosa", "status": "dim" },
+          { "id": "beta", "x": 6.0, "y": 0.5, "label": "Beta", "icon": "rocket", "kind": "server", "status": "warn" }
+        ],
+        "edges": [
+          { "from": "lena", "to": "beta", "route": "x-first", "packet": { "kind": "job", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Match the test to the question",
+      "chapter": "idea",
+      "body": [
+        "Each question needs a different, cheap test. \"Can Theo use it?\" needs something to tap. \"How many want it?\" needs real staff in the real app. \"Will Rosa use a draft?\" needs a real draft.",
+        "Alberto Savoia calls this pretotyping: fake it before you make it. The test is fake; the behavior you watch is real."
+      ],
+      "changes": [
+        "− Beta: not yet",
+        "+ Arrows You → Theo and You → Rosa: one question each",
+        "~ You active; Lena, Theo, Rosa back to normal",
+        "~ Team days 45 → 0"
+      ],
+      "metrics": {
+        "days": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Questions go straight to the people who can answer them.",
+        "remove": ["beta"],
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "you", "status": "active" },
+          { "id": "theo", "status": "normal" },
+          { "id": "rosa", "status": "normal" }
+        ],
+        "edges": [
+          { "from": "you", "to": "theo", "packet": { "kind": "request" } },
+          { "from": "you", "to": "rosa", "packet": { "kind": "request" } }
+        ]
+      }
+    },
+    {
+      "title": "Paper first, then clickable",
+      "chapter": "how",
+      "body": [
+        "Omar sketches the screen on paper; Theo taps with a finger while Omar swaps cards. Then Omar links real-looking screens into a clickable <span class=\"term\">prototype</span> in a design tool.",
+        "In a <span class=\"term\">usability test</span>, five staff each get one task: \"Set when you can work next week.\" You watch, silently. Four miss \"repeat weekly\". Omar fixes it that afternoon."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Jakob Nielsen's advice: test with about five people, fix what you saw, then test again. Several small rounds beat one big one."
+      },
+      "changes": [
+        "+ Prototype: Omar's screens, paper then clickable",
+        "~ Theo, Omar active; Rosa dimmed; You normal",
+        "~ Team days 0 → 2; Answered 0 → 1"
+      ],
+      "metrics": {
+        "days": 2,
+        "answered": 1
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Theo works through Omar's prototype while you watch.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "theo", "status": "active" },
+          { "id": "omar", "status": "active" },
+          { "id": "rosa", "status": "dim" },
+          { "id": "proto", "x": 2.2, "y": 0.5, "label": "Prototype", "icon": "pencil", "kind": "client" }
+        ],
+        "edges": [
+          { "id": "you>rosa", "status": "dim", "packet": false },
+          { "from": "proto", "to": "theo", "packet": { "kind": "request", "direction": "both", "returns": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "A fake door measures real demand",
+      "chapter": "how",
+      "body": [
+        "Lena adds a \"Set availability\" menu item to the phone app, for 10% of staff, behind a <span class=\"term\">feature flag</span>. Tapping it says: \"We're building this. Want early access?\" That is a <span class=\"term\">fake door</span>.",
+        "Pass mark, written first: 15% of staff who see it tap within two weeks. Result: 22%."
+      ],
+      "changes": [
+        "− Prototype",
+        "+ Fake door: a menu item for a feature not built yet",
+        "~ Lena active; Omar back to normal",
+        "~ Team days 2 → 3; Answered 1 → 2"
+      ],
+      "metrics": {
+        "days": 3,
+        "answered": 2
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Staff tap a door that leads to an honest \"coming soon\".",
+        "remove": ["proto"],
+        "nodes": [
+          { "id": "omar", "status": "normal" },
+          { "id": "lena", "status": "active" },
+          { "id": "door", "x": 2.2, "y": 0.5, "label": "Fake door", "icon": "lock", "kind": "client", "pill": "22% tap" }
+        ],
+        "edges": [
+          { "from": "theo", "to": "door", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Concierge: do it by hand, openly",
+      "chapter": "how",
+      "body": [
+        "Will Rosa use a draft rota? In a <span class=\"term\">concierge test</span>, you deliver the service by hand and say so. On Friday you take her staff's availability, build a draft yourself and sit with her while she edits it.",
+        "She keeps most of it. You learn what a good draft is: fair weekend splits matter more than speed."
+      ],
+      "changes": [
+        "− Fake door",
+        "~ Rosa active; Theo and Lena dimmed",
+        "~ Arrow You ↔ Rosa: a hand-made draft, her edits back",
+        "~ Team days 3 → 5"
+      ],
+      "metrics": {
+        "days": 5
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "You deliver the draft yourself and watch what Rosa changes.",
+        "remove": ["door"],
+        "nodes": [
+          { "id": "lena", "status": "dim" },
+          { "id": "theo", "status": "dim" },
+          { "id": "rosa", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>theo", "status": "dim", "packet": false },
+          { "id": "you>rosa", "status": "normal", "packet": { "kind": "response", "direction": "both", "returns": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Wizard of Oz: a person behind the button",
+      "chapter": "how",
+      "body": [
+        "Concierge shows what Rosa values, but you were in the room. Next, five owners see a \"Draft my rota\" button. Behind it, Omar builds each draft by hand within two hours. That is a <span class=\"term\">Wizard of Oz</span> test.",
+        "Four of five owners publish the draft with small edits, without anyone beside them."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "It is a mocked service behind a real endpoint. The client makes a real call and gets a real response; a human, not code, produced it."
+      },
+      "changes": [
+        "+ Draft button: looks automatic, Omar works behind it",
+        "~ Omar active; your arrow to Rosa dimmed",
+        "~ Team days 5 → 7; Answered 2 → 3"
+      ],
+      "metrics": {
+        "days": 7,
+        "answered": { "value": 3, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Rosa presses a button; Omar quietly does the work behind it.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "omar", "status": "active" },
+          { "id": "wizard", "x": 9.8, "y": 0.5, "label": "Draft button", "icon": "sparkle", "kind": "client" }
+        ],
+        "edges": [
+          { "id": "you>rosa", "status": "dim", "packet": false },
+          { "from": "rosa", "to": "wizard", "packet": { "kind": "request", "direction": "both" } },
+          { "from": "omar", "to": "wizard", "style": "dashed", "route": "y-first", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Seven days instead of forty-five",
+      "chapter": "example",
+      "body": [
+        "Here is the plan the trio ran, one line per question. Each test has a cost, a pass mark set before it ran, and a result.",
+        "All three questions are answered in 7 team days. Lena now builds a smaller first version, already shaped by what Theo and Rosa did."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "availability-tests.md",
+        "code": "Q1 Can staff set availability easily? (usability)\n   Test: paper, then clickable; 5 staff, 1 task\n   Pass: 4 of 5 finish in under 2 min\n   Result: round 1 fail (repeat weekly hidden);\n           round 2 pass, 5 of 5. Cost: 2 days\n\nQ2 How many staff want it? (desirability)\n   Test: fake door, 10% of staff, 2 weeks\n   Pass: 15% tap. Result: 22%. Cost: 1 day\n\nQ3 Will owners use a draft? (desirability)\n   Test: concierge x1, then Wizard of Oz x5\n   Pass: 3 of 5 publish it. Result: 4 of 5\n   Cost: 4 days",
+        "caption": "Three questions, three cheap tests, every pass mark decided in advance."
+      },
+      "changes": [
+        "~ Theo, Rosa and Omar: done",
+        "~ Lena back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Both sides of the product have given real answers.",
+        "nodes": [
+          { "id": "theo", "status": "ok" },
+          { "id": "rosa", "status": "ok" },
+          { "id": "lena", "status": "normal" },
+          { "id": "omar", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "omar>wizard", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Fake doors spend customer trust",
+      "chapter": "watch-out",
+      "body": [
+        "Every fake door disappoints someone. Run it badly, with a vague \"error\", for weeks, or on a paid upgrade, and you teach staff that Shiftly's buttons lie.",
+        "So keep it small and short, say plainly it is not built yet, never take money or sensitive data, and follow up with everyone who tapped. In Wizard of Oz, tell owners afterwards."
+      ],
+      "changes": [
+        "− Draft button",
+        "+ Fake door: back, now left up too long",
+        "~ Theo: trust at risk; Rosa dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A fake door left up too long turns curiosity into distrust.",
+        "remove": ["wizard"],
+        "nodes": [
+          { "id": "theo", "status": "warn" },
+          { "id": "rosa", "status": "dim" },
+          { "id": "door", "x": 2.2, "y": 0.5, "label": "Fake door", "icon": "lock", "kind": "client", "status": "error" }
+        ],
+        "edges": [
+          { "from": "theo", "to": "door", "packet": { "kind": "error", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: fake the product, not the evidence",
+      "chapter": "recap",
+      "body": [
+        "Name the question first, then pick the cheapest test that gets real behavior. Prototypes test usability. Fake doors test demand. Concierge and Wizard of Oz test value before anything is automated.",
+        "Set pass marks in advance, and treat customers' trust as a cost you are spending."
+      ],
+      "changes": [
+        "− Fake door: switched off, tappers contacted",
+        "~ Theo and Rosa back to normal; You active"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Questions go out, real behavior comes back, and nobody was misled for long.",
+        "remove": ["door"],
+        "nodes": [
+          { "id": "theo", "status": "normal" },
+          { "id": "rosa", "status": "normal" },
+          { "id": "you", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>theo", "status": "normal", "packet": { "kind": "request", "direction": "both", "returns": "data", "speed": "slow" } },
+          { "id": "you>rosa", "status": "normal", "packet": { "kind": "request", "direction": "both", "returns": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "You want to know whether owners would use a payroll export at all, before Lena designs it. Which test fits best?",
+      "options": [
+        { "text": "A clickable prototype with five owners.", "why": "Prototypes are best at \"can they use it\". Five owners clicking through screens says little about how many want it." },
+        { "text": "A small, honest fake door: an \"Export to payroll\" button for some owners that explains it is coming, with a pass mark set first.", "correct": true, "why": "A fake door measures real interest in the real product, cheaply. Keep it short and follow up with those who click." },
+        { "text": "Build a basic export and see who uses it.", "why": "That answers the question after the build. The test should cost much less than being wrong." }
+      ]
+    },
+    {
+      "question": "What is the difference between a concierge test and a Wizard of Oz test?",
+      "options": [
+        { "text": "In concierge the customer knows a person is doing the work; in Wizard of Oz it looks automatic.", "correct": true, "why": "Concierge teaches you what customers value, side by side. Wizard of Oz checks whether they use it as if it were the real product." },
+        { "text": "Concierge is for owners and Wizard of Oz is for staff.", "why": "Both methods work with any customer. The difference is whether the human is visible." },
+        { "text": "Wizard of Oz uses AI; concierge does not.", "why": "In Wizard of Oz a human does the work. Nothing needs to be automated yet." }
+      ]
+    },
+    {
+      "question": "Your fake door has run for six weeks. Support gets complaints that \"the availability button is broken\". What do you do?",
+      "options": [
+        { "text": "Leave it up; more data makes the result more reliable.", "why": "You already have your answer. Each extra week spends trust and earns little." },
+        { "text": "Change the message to a generic error so it looks like a bug.", "why": "That is deceiving users. It damages trust in every other button in the app." },
+        { "text": "Switch it off, reply to the people who tapped, and next time set an end date before launch.", "correct": true, "why": "Fake doors must be short, honest and followed up. The end date belongs in the plan." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Name the question first, then pick the <b>cheapest test</b> that shows real behavior.",
+    "<b>Prototypes</b> answer \"can they use it\"; test with about five people, fix, repeat.",
+    "A <b>fake door</b> measures demand. Keep it small, short and honest, and follow up with everyone who tapped.",
+    "<b>Concierge</b>: you do it by hand, openly. <b>Wizard of Oz</b>: it looks automatic, a person does it behind the scenes.",
+    "Fake the product, never the evidence: pass marks are set before the test."
+  ]
+}

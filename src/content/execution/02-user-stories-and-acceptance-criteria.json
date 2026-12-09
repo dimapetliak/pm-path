@@ -1,0 +1,319 @@
+{
+  "id": "user-stories-and-acceptance-criteria",
+  "title": "User stories and acceptance criteria",
+  "summary": "Payroll export ships to the letter of the ticket and still pays Theo wrong. You learn to write stories that start a conversation and criteria that catch the edge cases first.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "How to write a <b>user story</b>: who, what and why",
+    "Why a story is a reminder to talk, not a contract (Ron Jeffries' three Cs)",
+    "How to write <b>acceptance criteria</b> in Given / When / Then, and hunt edge cases",
+    "Bill Wake's <b>INVEST</b> checklist for a good story"
+  ],
+  "glossary": {
+    "user story": "A short description of a change from the user's side: who wants it, what they want to do, and why.",
+    "acceptance criteria": "The conditions a story must meet to count as done, written so anyone can check them.",
+    "Given / When / Then": "A way to write one acceptance criterion as a small scenario: the starting situation, the action, and the expected result.",
+    "edge case": "An unusual but real situation, like a shift that crosses midnight, where the normal rule might break.",
+    "INVEST": "Bill Wake's checklist for a good story: Independent, Negotiable, Valuable, Estimable, Small and Testable.",
+    "pay period": "The stretch of days, often one or two weeks, whose hours are paid together on one payday."
+  },
+  "metrics": [
+    { "id": "ready", "label": "Stories ready", "icon": "check" },
+    { "id": "edges", "label": "Edge cases", "icon": "search" },
+    { "id": "late", "label": "Late surprises", "icon": "bug" }
+  ],
+  "steps": [
+    {
+      "title": "From one page to sprint-sized work",
+      "chapter": "setup",
+      "body": [
+        "The payroll export PRD is agreed. Now it has to become work the team can pick up. It goes into the Backlog (the list of ideas and work waiting for the team).",
+        "Lena (your engineering lead) builds it; Omar (your product designer) shapes the screen. Rosa (owner of Rosa's Café, 14 staff) will try it first."
+      ],
+      "metrics": {
+        "ready": 0,
+        "edges": 0,
+        "late": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "caption": "Work flows from you through the Backlog to Lena; Rosa waits to try it.",
+        "nodes": [
+          { "id": "you", "x": 1.8, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "backlog", "x": 5.6, "y": 4.0, "label": "Backlog", "icon": "list", "kind": "data" },
+          { "id": "lena", "x": 9.4, "y": 4.0, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "omar", "x": 9.4, "y": 0.6, "label": "Omar", "icon": "pencil", "kind": "client" },
+          { "id": "rosa", "x": 1.8, "y": 7.4, "label": "Rosa", "icon": "user", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "you", "to": "backlog", "packet": { "kind": "job", "speed": "slow" } },
+          { "from": "backlog", "to": "lena", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Built to the ticket, and still wrong",
+      "chapter": "problem",
+      "body": [
+        "Your ticket said \"Export hours as CSV.\" Lena's team builds exactly that. Rosa tries it and the file includes hours she never approved. Barista Theo's Sunday shift, 6 p.m. to 1 a.m., lands in the wrong <span class=\"term\">pay period</span>.",
+        "Nobody did anything wrong. The ticket never said what \"right\" looked like, so two surprises arrive after the work is done."
+      ],
+      "changes": [
+        "~ Rosa error: her file is wrong",
+        "+ Arrow Rosa → You: a complaint",
+        "~ Late surprises 0 → 2"
+      ],
+      "metrics": {
+        "late": { "value": 2, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The work flowed fine; the result comes back as a complaint.",
+        "nodes": [
+          { "id": "rosa", "status": "error" }
+        ],
+        "edges": [
+          { "from": "rosa", "to": "you", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "A user story: who, what and why",
+      "chapter": "idea",
+      "body": [
+        "A <span class=\"term\">user story</span> describes the change from the user's side. Its common template comes from the Connextra team; Mike Cohn spread it in <em>User Stories Applied</em>.",
+        "\"As a café owner, I want to download a pay period's approved hours, so that I can run payroll without retyping.\" The <b>so that</b> is what tickets drop, and what guides choices."
+      ],
+      "changes": [
+        "~ Backlog active: tickets become stories",
+        "~ Rosa back to normal; her arrow dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Each item in the Backlog now says who it is for and why.",
+        "nodes": [
+          { "id": "backlog", "status": "active" },
+          { "id": "rosa", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "rosa>you", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "A story is a reminder to talk",
+      "chapter": "how",
+      "body": [
+        "Ron Jeffries describes a story as three Cs. The <b>Card</b>: a sentence, too short to be a spec. The <b>Conversation</b>: you, Lena and Omar talk it through. The <b>Confirmation</b>: the checks that prove it is done.",
+        "The card is cheap on purpose. Most of the understanding lives in the conversation."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: ask for a complete ticket so nothing is left to interpret. PM instinct: keep the card short and book the conversation, because the team spots gaps you cannot."
+      },
+      "changes": [
+        "+ Arrow You ↔ Omar; the path to Lena now runs both ways",
+        "~ Backlog back to normal; Lena and Omar active"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The story is the card; the real work is the talk around it.",
+        "nodes": [
+          { "id": "backlog", "status": "normal" },
+          { "id": "lena", "status": "active" },
+          { "id": "omar", "status": "active" }
+        ],
+        "edges": [
+          { "from": "you", "to": "omar", "route": "y-first", "packet": { "kind": "request", "direction": "both" } },
+          { "id": "you>backlog", "packet": { "kind": "request", "direction": "both" } },
+          { "id": "backlog>lena", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Acceptance criteria in Given, When, Then",
+      "chapter": "how",
+      "body": [
+        "The confirmation is the <span class=\"term\">acceptance criteria</span>: what must be true to call the story done. A clear format is <span class=\"term\">Given / When / Then</span>, from Dan North's behavior-driven development: a starting situation, an action, a result.",
+        "Each line is a test anyone can check, Rosa included."
+      ],
+      "code": {
+        "language": "text",
+        "code": "Given Rosa approved hours for 1-14 March\n  and one shift is still waiting for approval\nWhen she downloads the export for 1-14 March\nThen the file has the approved hours only\n  and she sees \"1 shift not approved yet\"",
+        "caption": "One criterion: a situation, an action, a result."
+      },
+      "changes": [
+        "~ Lena and Omar back to normal; Backlog active",
+        "~ The story gains its confirmation"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Criteria travel with the story into the Backlog.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "omar", "status": "normal" },
+          { "id": "backlog", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "Hunt the edge cases before the sprint",
+      "chapter": "how",
+      "body": [
+        "An <span class=\"term\">edge case</span> is a rare but real situation where the normal rule breaks. Ask the team, \"What would make this wrong?\" Lena names shifts that cross midnight and staff who left mid-period. Omar names chains exporting many cafés at once.",
+        "Each one becomes a criterion, or a deliberate \"not in this story\"."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Ask Support for their oldest payroll complaints. Real tickets surface edge cases faster than brainstorming."
+      },
+      "changes": [
+        "~ Backlog back to normal; Lena and Omar active",
+        "~ Edge cases 0 → 5"
+      ],
+      "metrics": {
+        "edges": { "value": 5, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Lena and Omar bring the cases you would not have thought of.",
+        "nodes": [
+          { "id": "backlog", "status": "normal" },
+          { "id": "lena", "status": "active" },
+          { "id": "omar", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "INVEST: is this a good story?",
+      "chapter": "how",
+      "body": [
+        "Bill Wake's <span class=\"term\">INVEST</span> checklist says a good story is <b>Independent</b>, <b>Negotiable</b>, <b>Valuable</b> to a user, <b>Estimable</b>, <b>Small</b> enough for a sprint, and <b>Testable</b>.",
+        "\"Payroll export\" fails Small. So you split it: download one café's period, flag unapproved shifts, export many cafés for a chain. Each one still helps someone on its own."
+      ],
+      "changes": [
+        "~ Lena and Omar back to normal",
+        "~ Backlog: one big item split into three stories"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One big item becomes three small stories in the Backlog.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "omar", "status": "normal" },
+          { "id": "backlog", "pill": "3 stories" }
+        ]
+      }
+    },
+    {
+      "title": "The payroll story, ready for the sprint",
+      "chapter": "example",
+      "body": [
+        "Here is the first story as it goes into the sprint. The card is short, the criteria are testable, and the edge cases are either covered or named as out of scope.",
+        "You wrote the draft; Lena and Omar changed it in a 25-minute conversation. All three stories reach that state."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "PAY-12-download-period.md",
+        "code": "As a café owner, I want to download a pay period's\napproved hours, so that I can run payroll without retyping.\n\nAcceptance criteria\n1. Given approved shifts in 1-14 Mar, when I export\n   1-14 Mar, then I get one row per person with hours.\n2. Given a shift is not approved, then it is left out\n   and I see how many shifts are missing.\n3. Given a shift from 6pm on the 14th to 1am on the\n   15th, then it counts in the period it started.\n4. Given someone left on the 9th, then their hours\n   up to the 9th are included.\n\nOut of scope: many cafés at once (PAY-14).",
+        "caption": "Criteria 2-4 are the surprises from last time, now caught before the build."
+      },
+      "changes": [
+        "~ Backlog ok: three stories ready",
+        "~ Stories ready 0 → 3"
+      ],
+      "metrics": {
+        "ready": { "value": 3, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Three ready stories move from the Backlog to Lena's team.",
+        "nodes": [
+          { "id": "backlog", "status": "ok" }
+        ]
+      }
+    },
+    {
+      "title": "Criteria about behavior, not pixels",
+      "chapter": "watch-out",
+      "body": [
+        "A common slip: criteria like \"a blue Export button in the top right\" or \"use a CSV library\". Those decide Omar's design and Lena's build, and they say nothing about what the owner needs.",
+        "Write what must be true for the user. If the button moves and the criteria still pass, they were good criteria."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Criteria that describe screens break every time the design changes, so people stop trusting them. Criteria that describe behavior stay true."
+      },
+      "changes": [
+        "~ Backlog warn: criteria describing the screen",
+        "~ Omar warn: his design decided for him"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Pixel-level criteria put the design inside the Backlog.",
+        "nodes": [
+          { "id": "backlog", "status": "warn" },
+          { "id": "omar", "status": "warn" }
+        ]
+      }
+    },
+    {
+      "title": "Recap: short card, real conversation",
+      "chapter": "recap",
+      "body": [
+        "A ticket built to the letter still paid Theo wrong. A user story says who, what and why; the conversation fills in the rest; acceptance criteria in Given / When / Then confirm it.",
+        "Hunt edge cases with the team before the sprint, check stories against INVEST, and write criteria about behavior, never pixels."
+      ],
+      "changes": [
+        "~ Backlog and Omar back to normal",
+        "~ Rosa ok: her next export is right"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Stories flow to the team; the right file flows back to Rosa.",
+        "nodes": [
+          { "id": "backlog", "status": "normal" },
+          { "id": "omar", "status": "normal" },
+          { "id": "rosa", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "rosa>you", "status": "normal", "packet": { "kind": "response", "direction": "backward", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Lena reads your story and asks: \"What happens to a shift that starts on Sunday night and ends after midnight?\" You had not thought of it. What do you do?",
+      "options": [
+        { "text": "Decide together, then add it as a Given / When / Then criterion.", "correct": true, "why": "This is the conversation doing its job. The answer becomes a testable criterion so nobody has to remember it." },
+        { "text": "Tell her to use her judgment; it is an engineering detail.", "why": "Which pay period a shift belongs to changes people's pay. That is a product decision, and it needs to be written down." },
+        { "text": "Pull the story from the sprint until you have listed every possible edge case.", "why": "You will never list every case alone. Decide this one, keep the story moving, and keep talking." }
+      ]
+    },
+    {
+      "question": "Which acceptance criterion is best for the payroll export story?",
+      "options": [
+        { "text": "The Export button is blue and sits in the top right of the Hours page.", "why": "That describes the design, not what the owner needs. It breaks when Omar moves the button." },
+        { "text": "The export works correctly.", "why": "Nobody can check \"correctly\". A criterion needs a situation, an action and a visible result." },
+        { "text": "Given one shift is not approved, when I export the period, then it is left out and I see how many shifts are missing.", "correct": true, "why": "It is specific, testable by anyone, and describes behavior, not screens." }
+      ]
+    },
+    {
+      "question": "A story reads: \"Payroll export for all cafés, all providers, with per-café totals.\" Lena says it is at least five weeks. Which INVEST letter does it fail most, and what do you do?",
+      "options": [
+        { "text": "Valuable; drop it from the Backlog.", "why": "It is clearly valuable: owners and Bean & Co asked for it. Size is the problem, not value." },
+        { "text": "Small; split it into stories that each help a user on their own.", "correct": true, "why": "A story should fit in a sprint. Splitting by user value (one café's period first) keeps every piece useful." },
+        { "text": "Testable; add more acceptance criteria.", "why": "More criteria make a big story bigger. It needs to be split, not lengthened." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A <b>user story</b> says who wants what and why: \"As a café owner, I want..., so that...\". The <b>so that</b> guides decisions.",
+    "A story is a reminder to talk (Ron Jeffries' <b>Card, Conversation, Confirmation</b>), not a contract to hand over.",
+    "Write <b>acceptance criteria</b> as <b>Given / When / Then</b> scenarios anyone can check.",
+    "Hunt <b>edge cases</b> with engineering and design before the sprint; each becomes a criterion or a named non-goal.",
+    "Check stories with Bill Wake's <b>INVEST</b>, and write criteria about behavior, not pixels."
+  ]
+}

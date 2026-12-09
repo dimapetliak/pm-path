@@ -1,0 +1,661 @@
+{
+  "id": "metric-traps",
+  "title": "Metric traps: reading numbers wrong",
+  "summary": "Six good-news claims are headed for the board. You catch peeking, the novelty effect, Simpson's paradox, misleading averages, survivorship bias and Goodhart's law before they get there.",
+  "minutes": 11,
+  "level": "intermediate",
+  "youWillLearn": [
+    "Why <b>peeking</b> at an A/B test inflates false wins",
+    "How the <b>novelty effect</b> and <b>survivorship bias</b> flatter a result",
+    "How <b>Simpson's paradox</b> and averages hide what segments are doing",
+    "Why <b>Goodhart's law</b> means every target needs a guardrail"
+  ],
+  "glossary": {
+    "peeking": "Checking an A/B test's result again and again and stopping as soon as it looks significant. It makes false wins far more likely.",
+    "novelty effect": "A burst of use that happens because something is new, and fades once people are used to it.",
+    "Simpson's paradox": "When a trend in every group reverses in the combined total, because the groups are mixed in different proportions.",
+    "survivorship bias": "Drawing conclusions only from the people or things that made it through, while the ones that dropped out go unseen.",
+    "Goodhart's law": "When a measure becomes a target, people find ways to hit the number that no longer reflect what it was meant to measure."
+  },
+  "metrics": [
+    {
+      "id": "traps",
+      "label": "Traps found",
+      "icon": "search",
+      "unit": "of 6"
+    },
+    {
+      "id": "slide",
+      "label": "Slide says",
+      "icon": "file"
+    },
+    {
+      "id": "check",
+      "label": "After checking",
+      "icon": "check"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Six wins on Priya's board slide",
+      "chapter": "setup",
+      "body": [
+        "Next week Priya (Head of Product, your manager) presents the quarter to Shiftly's board. Analytics (Shiftly's usage dashboards) fed a Wins slide with six good-news claims.",
+        "Priya asks you, the PM, to check the slide before it goes out. Every number on it came from a real query."
+      ],
+      "metrics": {
+        "traps": 0
+      },
+      "scene": {
+        "caption": "Six claims flow from Analytics onto the slide Priya will present.",
+        "nodes": [
+          {
+            "id": "analytics",
+            "x": 2.2,
+            "y": 4.0,
+            "label": "Analytics",
+            "icon": "chart",
+            "kind": "data"
+          },
+          {
+            "id": "wins",
+            "x": 6.0,
+            "y": 4.0,
+            "label": "Wins slide",
+            "icon": "file",
+            "kind": "data",
+            "shape": "stack",
+            "pill": "6 claims"
+          },
+          {
+            "id": "priya",
+            "x": 9.8,
+            "y": 4.0,
+            "label": "Priya",
+            "icon": "graduation-cap",
+            "kind": "neutral"
+          },
+          {
+            "id": "you",
+            "x": 6.0,
+            "y": 0.6,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "from": "analytics",
+            "to": "wins",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "wins",
+            "to": "priya",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          },
+          {
+            "from": "you",
+            "to": "wins",
+            "style": "dashed",
+            "packet": {
+              "kind": "request",
+              "direction": "both"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A true number can tell a false story",
+      "chapter": "idea",
+      "body": [
+        "The queries are right. The danger is the story told with them. For every claim, ask four questions: who was counted, when, compared with what, and was anyone chasing this number?",
+        "Most misleading numbers fail one of these. The next six steps are the classic traps, one claim each."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: check the SQL; if the query is right, the number is right. PM instinct: a perfect query can still back a wrong conclusion. Check what the number is being used to claim."
+      },
+      "changes": [
+        "~ Wins slide under review",
+        "~ Priya and Analytics dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "You question the slide before it reaches the board.",
+        "nodes": [
+          {
+            "id": "wins",
+            "status": "warn"
+          },
+          {
+            "id": "priya",
+            "status": "dim"
+          },
+          {
+            "id": "analytics",
+            "status": "dim"
+          }
+        ],
+        "edges": [
+          {
+            "id": "analytics>wins",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "wins>priya",
+            "status": "dim",
+            "packet": false
+          }
+        ]
+      }
+    },
+    {
+      "title": "Peeking: stopping when it looks good",
+      "chapter": "how",
+      "body": [
+        "Claim 1: \"The reminder test won, p = 0.03.\" It was read on day 10 of a 400-café test. That is <span class=\"term\">peeking</span>: each look is another roll of the dice.",
+        "Look daily, stop at the first p under 0.05, and false wins near one in four, not one in twenty. At 400 cafés: 37% vs 41%, p = 0.41."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Decide the sample size up front and wait for it. If you must look early, use a method built for it, such as a sequential test, which raises the bar for early stops."
+      },
+      "changes": [
+        "+ Test: the reminder email A/B test, read on day 10",
+        "~ Slide says – → p = 0.03; After checking – → p = 0.41",
+        "~ Traps found 0 → 1"
+      ],
+      "metrics": {
+        "traps": 1,
+        "slide": "p = 0.03",
+        "check": {
+          "value": "p = 0.41",
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A result read too early made it onto the slide.",
+        "remove": [],
+        "nodes": [
+          {
+            "id": "test",
+            "x": 4.2,
+            "y": 7.4,
+            "label": "Test",
+            "icon": "flask",
+            "kind": "data",
+            "status": "active",
+            "pill": {
+              "text": "day 10",
+              "tone": "warn"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "test",
+            "to": "wins",
+            "status": "warn",
+            "packet": {
+              "kind": "data",
+              "speed": "fast"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Novelty: new things get clicked",
+      "chapter": "how",
+      "body": [
+        "Claim 2: \"80% of AI beta owners use Suggest a rota.\" That was week one,, when the button was new. By week six, 30% still use it.",
+        "That is the <span class=\"term\">novelty effect</span>: a change draws use because it is new. Chart use by weeks since each café got it, and wait for the line to settle."
+      ],
+      "changes": [
+        "− Test",
+        "+ AI beta: the 50-café Suggest a rota beta",
+        "~ Slide says 80% use; After checking 30% use",
+        "~ Traps found 1 → 2"
+      ],
+      "metrics": {
+        "traps": 2,
+        "slide": "80% use",
+        "check": {
+          "value": "30% use",
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Week-one excitement is not week-six habit.",
+        "remove": [
+          "test"
+        ],
+        "nodes": [
+          {
+            "id": "beta",
+            "x": 4.2,
+            "y": 7.4,
+            "label": "AI beta",
+            "icon": "sparkle",
+            "kind": "ai",
+            "status": "active",
+            "pill": {
+              "text": "week 6",
+              "tone": "warn"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "beta",
+            "to": "wins",
+            "status": "warn",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Simpson's paradox: the mix flips it",
+      "chapter": "how",
+      "body": [
+        "Claim 3: \"Beta cafés spend longer on the rota: 2.9 hours vs 2.8.\" But 40 of the 50 beta cafés are large, and large cafés take longer anyway.",
+        "Split by size. Small: 1.6 hours in the beta vs 2.0 outside. Large: 3.2 vs 3.6. The beta is faster in both groups. A different mix reversed the total: <span class=\"term\">Simpson's paradox</span>."
+      ],
+      "changes": [
+        "+ Small and Large: cafés split by staff size",
+        "− AI beta: we split its cafés by size",
+        "~ Slide says +0.1 h; After checking −0.4 h",
+        "~ Traps found 2 → 3"
+      ],
+      "metrics": {
+        "traps": 3,
+        "slide": "+0.1 h",
+        "check": {
+          "value": "−0.4 h",
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Faster in each group, slower in the total.",
+        "remove": [
+          "beta"
+        ],
+        "nodes": [
+          {
+            "id": "small",
+            "x": 4.2,
+            "y": 7.4,
+            "label": "Small",
+            "icon": "user",
+            "kind": "person",
+            "status": "ok",
+            "pill": {
+              "text": "−0.4 h",
+              "tone": "good"
+            }
+          },
+          {
+            "id": "large",
+            "x": 7.8,
+            "y": 7.4,
+            "label": "Large",
+            "icon": "users",
+            "kind": "person",
+            "status": "ok",
+            "pill": {
+              "text": "−0.4 h",
+              "tone": "good"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "small",
+            "to": "wins",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "large",
+            "to": "wins",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Averages hide the segment that slipped",
+      "chapter": "how",
+      "body": [
+        "Claim 4: \"Swap adoption rose from 28% to 31%.\" True on average. Split by size: cafés with 10 or more staff went from 40% to 47%. Smaller cafés slipped from 16% to 15%.",
+        "The whole gain sits in one segment. An average can rise while a group you care about falls, so you ask Omar (the designer) why."
+      ],
+      "changes": [
+        "~ Large up; Small slipped",
+        "~ Slide says +3 pts; After checking small −1",
+        "~ Traps found 3 → 4"
+      ],
+      "metrics": {
+        "traps": 4,
+        "slide": "+3 pts",
+        "check": {
+          "value": "small −1",
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "One segment carries the average; the other slips.",
+        "nodes": [
+          {
+            "id": "small",
+            "status": "error",
+            "pill": {
+              "text": "16→15%",
+              "tone": "bad"
+            }
+          },
+          {
+            "id": "large",
+            "status": "ok",
+            "pill": {
+              "text": "40→47%",
+              "tone": "good"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "id": "small>wins",
+            "status": "error",
+            "packet": {
+              "kind": "error"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Survivorship: you only hear who stayed",
+      "chapter": "how",
+      "body": [
+        "Claim 5: \"9 in 10 owners are satisfied.\" The survey went to current customers. The roughly 48 cafés that leave each month were never asked, and they had the complaints.",
+        "That is <span class=\"term\">survivorship bias</span>: looking only at who made it through. Survey churned cafés too, and read the answers as one group's view."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "In World War II, statistician Abraham Wald looked at bullet holes on returning bombers. The planes hit elsewhere never came back, so the unmarked areas were the ones that most needed armor."
+      },
+      "changes": [
+        "− Small and Large",
+        "+ Survey: sent only to current customers",
+        "~ Slide says 9 in 10; After checking: who left?",
+        "~ Traps found 4 → 5"
+      ],
+      "metrics": {
+        "traps": 5,
+        "slide": "9 in 10",
+        "check": {
+          "value": "who left?",
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Only the cafés that stayed got to answer.",
+        "remove": [
+          "small",
+          "large"
+        ],
+        "nodes": [
+          {
+            "id": "survey",
+            "x": 4.2,
+            "y": 7.4,
+            "label": "Survey",
+            "icon": "list",
+            "kind": "data",
+            "status": "active",
+            "pill": {
+              "text": "stayers",
+              "tone": "warn"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "survey",
+            "to": "wins",
+            "status": "warn",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Goodhart's law: targets bend numbers",
+      "chapter": "watch-out",
+      "body": [
+        "Claim 6: \"Support answers 95% of tickets within an hour.\" Since that became Support's target, agents send a quick template first. Reopened tickets doubled.",
+        "Economist Charles Goodhart noticed this; anthropologist Marilyn Strathern put it best: when a measure becomes a target, it ceases to be a good measure. That is <span class=\"term\">Goodhart's law</span>. Pair every target with a guardrail."
+      ],
+      "changes": [
+        "− Survey",
+        "+ Support: the team that answers customers, hitting its target",
+        "~ Slide says 95% &lt;1h; After checking: reopens x2",
+        "~ Traps found 5 → 6"
+      ],
+      "metrics": {
+        "traps": {
+          "value": 6,
+          "tone": "good"
+        },
+        "slide": "95% <1h",
+        "check": {
+          "value": "reopens x2",
+          "tone": "bad"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The target was hit; the thing it stood for got worse.",
+        "remove": [
+          "survey"
+        ],
+        "nodes": [
+          {
+            "id": "support",
+            "x": 4.2,
+            "y": 7.4,
+            "label": "Support",
+            "icon": "chat",
+            "kind": "external",
+            "status": "warn",
+            "pill": {
+              "text": "95% <1h",
+              "tone": "warn"
+            }
+          }
+        ],
+        "edges": [
+          {
+            "from": "support",
+            "to": "wins",
+            "status": "warn",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A six-question check before any slide",
+      "chapter": "example",
+      "body": [
+        "You turn the review into a short checklist and pin it next to the Analytics dashboards. It takes ten minutes per claim.",
+        "The slide that reaches Priya has two claims fewer, and four reworded to show the segment or the week. It is less exciting and much harder to embarrass."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "number-check.md",
+        "code": "Before a number goes on a slide: six questions\n\n1 Peeking   Was the test stopped at its planned size?\n2 Novelty   Does the effect hold weeks after first use?\n3 Mix       Do the groups differ in size, type or age?\n            Split by segment: does the result flip?\n4 Average   Which segment drives it? Is any getting worse?\n5 Survivors Who is missing: churned, silent, never active?\n6 Target    Is someone rewarded for this number?\n            Which guardrail would show gaming?\n\nWins slide after review:\n  Dropped: reminder test, satisfaction survey\n  Reworded with segment or week: AI beta use, beta\n  rota time, swap adoption, Support reply time",
+        "caption": "One question per trap, then what happened to the slide."
+      },
+      "changes": [
+        "− Support",
+        "~ Wins slide: 4 reworded claims",
+        "~ Priya back in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A checked slide goes to Priya.",
+        "remove": [
+          "support"
+        ],
+        "nodes": [
+          {
+            "id": "wins",
+            "status": "ok",
+            "pill": "4 claims"
+          },
+          {
+            "id": "priya",
+            "status": "active"
+          },
+          {
+            "id": "analytics",
+            "status": "normal"
+          }
+        ],
+        "edges": [
+          {
+            "id": "analytics>wins",
+            "status": "normal",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "id": "wins>priya",
+            "status": "normal",
+            "packet": {
+              "kind": "response"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: ask how the number was made",
+      "chapter": "recap",
+      "body": [
+        "Numbers mislead through the story, not the arithmetic. Do not stop tests early, wait out novelty, split by segment when mixes differ or averages move, ask who is missing, and guard every target.",
+        "Four questions catch most traps: who was counted, when, compared with what, and who was chasing the number."
+      ],
+      "changes": [
+        "~ Wins slide: checked and sent",
+        "~ Priya presents claims that hold up"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Fewer claims, all of them true in the way they are told.",
+        "nodes": [
+          {
+            "id": "priya",
+            "status": "ok"
+          },
+          {
+            "id": "you",
+            "status": "normal"
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Mixed beta: Marco hand-picked cafés for a new onboarding flow. Group B's overall activation is lower than A's, yet B is higher for both small and large cafés. What is going on?",
+      "options": [
+        {
+          "text": "The groups have different mixes of café sizes. Compare within each size, and next time assign cafés at random.",
+          "correct": true,
+          "why": "That is Simpson's paradox. Hand-picking gave B more of the segment that activates less, which flipped the total. Random assignment keeps the mix the same."
+        },
+        {
+          "text": "B is worse; the overall number is what matters.",
+          "why": "The total is pulled down by the mix, not by the flow. Within every size, B does better."
+        },
+        {
+          "text": "The data must be wrong, because a total cannot go against all its parts.",
+          "why": "It can, and it is a known effect. When groups are mixed in different proportions, the totals can reverse the trend in every group."
+        }
+      ]
+    },
+    {
+      "question": "An A/B test is planned for six weeks. At week two Lena shows p = 0.02 and wants to ship B now. What do you do?",
+      "options": [
+        {
+          "text": "Ship it: p = 0.02 is well under 0.05.",
+          "why": "That threshold only holds if you look once, at the planned size. Each early look adds another chance of a false win."
+        },
+        {
+          "text": "Keep the test running to its planned size, unless you planned a sequential test with early-stop rules.",
+          "correct": true,
+          "why": "Peeking and stopping at the first good result inflates false wins. The sample size was set so the 0.05 bar means what it says."
+        },
+        {
+          "text": "Stop it and run a new, longer test from scratch.",
+          "why": "There is nothing wrong with the test itself. Letting it finish as planned is cheaper and gives an honest answer."
+        }
+      ]
+    },
+    {
+      "question": "Priya wants to make \"60% of swaps done in the app\" a target for your team, with a bonus attached. What do you add?",
+      "options": [
+        {
+          "text": "Nothing; a clear target is all the team needs.",
+          "why": "A target with a reward invites ways to hit the number that do not help owners, such as forcing every change through the swap flow."
+        },
+        {
+          "text": "A rule that the number is only checked once a quarter.",
+          "why": "Checking less often does not stop gaming; it just finds it later."
+        },
+        {
+          "text": "A guardrail next to it, such as owner hours on the rota or no-shows, and a regular look at how the number is being reached.",
+          "correct": true,
+          "why": "Goodhart's law: a target bends the measure. A guardrail shows whether hitting it still means owners and staff are better off."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Most misleading numbers are computed correctly. Ask who was counted, when, compared with what, and who was chasing the number.",
+    "Do not <b>peek</b> and stop a test early. Wait for the planned size, or use a sequential test.",
+    "Wait out the <b>novelty effect</b>: chart use by weeks since first exposure.",
+    "When groups differ in mix, or an average moves, <b>split by segment</b>. Simpson's paradox can flip the total.",
+    "Ask who is missing (<b>survivorship bias</b>), and pair every target with a guardrail (<b>Goodhart's law</b>)."
+  ]
+}

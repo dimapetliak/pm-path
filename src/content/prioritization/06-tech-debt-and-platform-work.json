@@ -1,0 +1,304 @@
+{
+  "id": "tech-debt-and-platform-work",
+  "title": "Tech debt and platform work",
+  "summary": "Features, tech debt and platform work all compete for the same team. Learn to set a capacity split, make the business case with your eng lead, and catch your own ex-engineer bias.",
+  "minutes": 10,
+  "level": "intermediate",
+  "youWillLearn": [
+    "What <b>tech debt</b> and <b>platform work</b> are, in business terms",
+    "How to make the business case for them together with your eng lead",
+    "Why a standing <b>capacity split</b> beats fighting over every item",
+    "How the ex-engineer bias pulls you both ways"
+  ],
+  "glossary": {
+    "tech debt": "Shortcuts in the code that make every later change slower or riskier, like interest on a loan.",
+    "platform work": "Shared foundations, such as data models, tooling or infrastructure, that make future features possible or cheaper.",
+    "capacity split": "A standing agreement on what share of the team's time goes to features, and what share to debt and platform work.",
+    "hotfix": "An urgent fix shipped right after a release because the release broke something."
+  },
+  "metrics": [
+    { "id": "features", "label": "Features", "icon": "rocket", "unit": "%" },
+    { "id": "platform", "label": "Debt & platform", "icon": "gear", "unit": "%" },
+    { "id": "hotfix", "label": "Hotfix releases", "icon": "bug", "unit": "%" }
+  ],
+  "steps": [
+    {
+      "title": "A year of features, nothing else",
+      "chapter": "setup",
+      "body": [
+        "For the past year, almost all of the team's time went to features. You, the PM, and Lena (the engineering lead) built what the Roadmap (the plan of what comes next) asked for, on Shiftly (the product itself).",
+        "About 1 in 12 releases needed a <span class=\"term\">hotfix</span> (an urgent repair right after release)."
+      ],
+      "metrics": {
+        "features": 95,
+        "platform": 5,
+        "hotfix": 8
+      },
+      "scene": {
+        "caption": "Work flows from the Roadmap, through you and Lena, into Shiftly.",
+        "nodes": [
+          { "id": "roadmap", "x": 2.2, "y": 4.0, "label": "Roadmap", "icon": "calendar", "kind": "data" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "lena", "x": 6.0, "y": 7.5, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "shiftly", "x": 10.0, "y": 7.5, "label": "Shiftly", "icon": "calendar", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "roadmap", "to": "you", "packet": { "kind": "job", "speed": "slow" } },
+          { "from": "you", "to": "lena", "packet": { "kind": "job", "speed": "slow" } },
+          { "from": "lena", "to": "shiftly", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Everything gets slower",
+      "chapter": "problem",
+      "body": [
+        "Now 1 in 4 releases needs a hotfix. The rota page takes 8 seconds to load for big cafés. Every estimate has grown.",
+        "Lena comes to you: \"We need a full quarter to rewrite the scheduling engine.\" You know she is not wrong. You also know a quarter with no features will not survive the next planning meeting."
+      ],
+      "changes": [
+        "~ Shiftly error: slow pages, broken releases",
+        "~ Lena warn: asking for a full quarter",
+        "~ Hotfix releases 8% → 25%"
+      ],
+      "metrics": {
+        "hotfix": { "value": 25, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The product strains, and Lena asks for a quarter to fix it.",
+        "nodes": [
+          { "id": "shiftly", "status": "error", "pill": { "text": "8s load", "tone": "bad" } },
+          { "id": "lena", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "lena>shiftly", "status": "error", "packet": { "kind": "error" } },
+          { "id": "you>lena", "packet": { "kind": "request", "direction": "backward" } }
+        ]
+      }
+    },
+    {
+      "title": "Debt is a loan, and interest is due",
+      "chapter": "idea",
+      "body": [
+        "Ward Cunningham coined <span class=\"term\">tech debt</span>: a shortcut is borrowing time. The interest is the extra effort every later change costs. Some debt is a smart loan; unpaid, it compounds.",
+        "<span class=\"term\">Platform work</span> is related: shared foundations that make future features possible. Both compete with features for the same team."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "A café that never cleans its espresso machine serves faster this week. Within months every coffee takes longer, and one morning the machine stops."
+      },
+      "changes": [
+        "~ Lena back to normal; You active",
+        "~ Shiftly warn: the interest keeps growing"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Every shortcut in Shiftly charges interest on future work.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "you", "status": "active" },
+          { "id": "shiftly", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "lena>shiftly", "status": "warn", "packet": { "kind": "job" } },
+          { "id": "you>lena", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Translate the debt into business terms",
+      "chapter": "how",
+      "body": [
+        "\"Rewrite the engine\" will not win over Priya (Head of Product, your manager). So you and Lena find the cost in her language.",
+        "The payroll link took 3 weeks; 1 was spent working around old code. Harbor Bakery, your largest customer, complains about the 8-second page. And Bean & Co's 30 cafés cannot share one account today."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Lena owns which debt matters technically. You own turning it into customer and money terms. Write the case together; neither of you can do it alone."
+      },
+      "changes": [
+        "+ Priya: Head of Product, decides on the trade-off",
+        "~ You and Lena: building one case together",
+        "~ Roadmap dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "You and Lena turn code problems into business costs for Priya.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "lena", "status": "active" },
+          { "id": "roadmap", "status": "dim" },
+          { "id": "priya", "x": 6.0, "y": 0.5, "label": "Priya", "icon": "graduation-cap", "kind": "neutral", "status": "active" }
+        ],
+        "edges": [
+          { "id": "roadmap>you", "status": "dim", "packet": false },
+          { "id": "you>lena", "packet": { "kind": "data", "direction": "both" } },
+          { "from": "you", "to": "priya", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Agree a split, not a fight per item",
+      "chapter": "how",
+      "body": [
+        "Rather than argue over each ticket, agree a standing <span class=\"term\">capacity split</span>. Shiftly picks 80% features, 20% debt and platform work, every quarter.",
+        "Inside the 20%, Lena's team chooses what to fix. Splits like 70/20/10 or 80/20 are common starting points, not laws; revisit when the hotfix rate moves."
+      ],
+      "changes": [
+        "~ Features 95% → 80%",
+        "~ Debt & platform 5% → 20%; Lena's pill shows it",
+        "~ Priya ok: the split is agreed"
+      ],
+      "metrics": {
+        "features": 80,
+        "platform": { "value": 20, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A fixed share of every quarter now goes to paying down debt.",
+        "nodes": [
+          { "id": "priya", "status": "ok" },
+          { "id": "lena", "pill": "20% debt" }
+        ],
+        "edges": [
+          { "id": "you>priya", "packet": { "kind": "response", "direction": "backward" } }
+        ]
+      }
+    },
+    {
+      "title": "Big platform bets earn a roadmap slot",
+      "chapter": "how",
+      "body": [
+        "Multi-café accounts are too big for the 20%. They are platform work that unlocks chains like Bean & Co, so they go on the Roadmap and compete like any feature, with a cost of delay.",
+        "And no big-bang rewrite. Lena replaces the old engine piece by piece, Martin Fowler's \"strangler fig\" approach, so features keep shipping alongside."
+      ],
+      "changes": [
+        "~ Roadmap active: multi-café accounts added",
+        "~ Priya dimmed; Lena back in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The big platform bet joins the Roadmap and competes on value.",
+        "nodes": [
+          { "id": "roadmap", "status": "active", "pill": "+ multi-café" },
+          { "id": "priya", "status": "dim" },
+          { "id": "lena", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "roadmap>you", "status": "normal", "packet": { "kind": "job" } },
+          { "id": "you>priya", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "The case you and Lena wrote",
+      "chapter": "example",
+      "body": [
+        "Here is the one-pager you and Lena took to Priya. No code words in the headline: every line is a cost to cafés, to Shiftly, or to the team's speed.",
+        "It also says how you will know it worked, so the 20% is a bet you can check."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "debt-case-q3.md",
+        "code": "Ask: 20% of team time on debt + platform, ongoing\n\nWhat the debt costs today\n  - 1 in 4 releases needs a hotfix (was 1 in 12)\n  - Rota page 8s for cafés with 25+ staff;\n    Harbor Bakery has complained twice\n  - ~1 week of every 3-week feature is spent\n    working around the old scheduling engine\nWhat platform work unlocks\n  - Multi-café accounts: needed for Bean & Co\n    (30 cafés) and any future chain\nHow we will know (end of Q3)\n  - Hotfix releases under 10%\n  - Rota page under 2s for big cafés\nPlan: strangler-fig rewrite, no feature freeze",
+        "caption": "Costs and checks in business terms; the technical detail stays with Lena."
+      },
+      "changes": [
+        "~ Roadmap back to normal",
+        "~ Shiftly active: the target is the product's health"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The case is about Shiftly's health, measured in customer terms.",
+        "nodes": [
+          { "id": "roadmap", "status": "normal" },
+          { "id": "shiftly", "status": "active" }
+        ]
+      }
+    },
+    {
+      "title": "The ex-engineer bias cuts both ways",
+      "chapter": "watch-out",
+      "body": [
+        "Bias one: you love the clean rewrite, side with Lena on every refactor, and features starve. Bias two: to prove you are \"product now\", you wave off debt until the hotfixes pile up.",
+        "Both skip the same step: weighing debt against customer value, with evidence."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: judge debt by how ugly the code is. PM instinct: judge it by what it costs customers and the team's speed. Ugly code nobody touches can wait; slow code on the busiest path cannot."
+      },
+      "changes": [
+        "~ You warn: your own bias is the risk",
+        "~ Shiftly back to warn"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Your instincts can tilt the split either way.",
+        "nodes": [
+          { "id": "you", "status": "warn" },
+          { "id": "shiftly", "status": "warn" }
+        ]
+      }
+    },
+    {
+      "title": "Recap: pay the interest on purpose",
+      "chapter": "recap",
+      "body": [
+        "Tech debt is a loan whose interest slows every change; platform work builds what future features stand on. Translate both into business terms with your eng lead.",
+        "Agree a standing capacity split, put big platform bets on the Roadmap, rewrite piece by piece, and watch your own bias."
+      ],
+      "changes": [
+        "~ You back to normal; Priya back in focus",
+        "~ Shiftly ok: debt paid down on purpose"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "A steady share of every quarter keeps Shiftly healthy.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "priya", "status": "normal" },
+          { "id": "shiftly", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "lena>shiftly", "status": "normal", "packet": { "kind": "job", "speed": "slow" } },
+          { "id": "you>priya", "status": "normal", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Lena wants to refactor a messy reporting module that only a few cafés use and that nobody has changed in a year. Within your 20% split, what is the best response?",
+      "options": [
+        { "text": "Approve it: messy code is debt, and debt is bad.", "why": "Debt only costs interest when you touch it. Code nobody changes may be cheap to leave alone." },
+        { "text": "Ask what it costs today and what it would speed up, compared with other debt on busy paths.", "correct": true, "why": "Debt should be prioritized by its cost to customers and team speed, not by how ugly it is. Lena decides within the 20%, with that question in mind." },
+        { "text": "Refuse: the 20% is for things Priya approved.", "why": "The point of a standing split is that Lena's team chooses inside it, without a fight per item." }
+      ]
+    },
+    {
+      "question": "Lena asks for a full quarter with no features to rewrite the scheduling engine. What is the strongest path?",
+      "options": [
+        { "text": "Reject it. Features pay the bills.", "why": "The hotfix rate and slow pages are already costing customers and speed. Ignoring that lets the interest compound." },
+        { "text": "Approve the full quarter; she knows the code best.", "why": "A long freeze carries big risk and delays all customer value. There is usually an incremental path." },
+        { "text": "Build the business case together, set a standing split, and replace the engine piece by piece.", "correct": true, "why": "This pays the debt down steadily, keeps features shipping, and frames the work in terms leadership can weigh." }
+      ]
+    },
+    {
+      "question": "As an ex-backend engineer, you notice you side with every refactor request. What is the best correction?",
+      "options": [
+        { "text": "Judge each by its cost to customers and team speed, and keep the split you agreed.", "correct": true, "why": "Evidence and a standing split protect against your bias in either direction." },
+        { "text": "Stop approving refactors to prove you think like a PM now.", "why": "That is the opposite bias. Waving off debt lets it pile up until releases break." },
+        { "text": "Let engineers decide all priorities, since you cannot be neutral.", "why": "Weighing debt against features is part of your job. Handing it off entirely leaves nobody owning the trade-off." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Tech debt</b> (Ward Cunningham's metaphor) is a loan: the interest is extra effort on every later change.",
+    "<b>Platform work</b> builds foundations that make future features possible; big platform bets go on the roadmap and compete on value.",
+    "Make the case <b>with</b> your eng lead, in business terms: hotfixes, page speed, slower features, deals it unlocks.",
+    "A standing <b>capacity split</b> (for example 80/20) beats arguing over every ticket. The engineers choose what to fix inside it.",
+    "The ex-engineer bias cuts both ways: over-favoring refactors, or overcorrecting by ignoring debt. Use evidence."
+  ]
+}

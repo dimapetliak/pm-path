@@ -1,0 +1,619 @@
+{
+  "id": "evals-for-pms",
+  "title": "Evals: the spec for an AI feature",
+  "summary": "A prompt change fixes one problem and quietly breaks another. You build an eval, the test suite that tells the team whether a change made the AI draft rota better.",
+  "minutes": 11,
+  "level": "intermediate",
+  "youWillLearn": [
+    "What an <b>eval</b> is and why it is the real spec for an AI feature",
+    "How to write a <b>rubric</b>: must-pass rules and quality scores",
+    "How to build a <b>golden dataset</b> from real, hard cases",
+    "When to use code checks, human review and an <b>LLM as judge</b>"
+  ],
+  "glossary": {
+    "prompt": "The instructions and data Shiftly sends to the model with each request.",
+    "vibe check": "Judging an AI change by trying a few examples and seeing if it feels better.",
+    "eval": "Short for evaluation: a fixed set of test inputs plus a way to score the outputs, run before every change.",
+    "rubric": "A written scoring guide that says what a good output must do and how to grade its quality.",
+    "golden dataset": "A fixed collection of real example inputs, often with a known good answer, that every version is tested against.",
+    "LLM as judge": "Using a language model, given the rubric, to grade another model's outputs at scale.",
+    "overfitting": "Tuning something so closely to the test cases that it scores well on them but worse on new, real cases."
+  },
+  "metrics": [
+    {
+      "id": "cases",
+      "label": "Test cases",
+      "icon": "list"
+    },
+    {
+      "id": "pass",
+      "label": "Eval pass rate",
+      "icon": "check",
+      "unit": "%"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Week five of the AI beta",
+      "chapter": "setup",
+      "body": [
+        "The AI draft rota runs for 50 beta cafés. Once, by hand, you scored 100 drafts: 85 were usable. Nobody has measured since.",
+        "Lena (the engineering lead on your team) wants to change the <span class=\"term\">prompt</span> sent to the AI Model, the language model that writes drafts, so shifts stop landing on staff days off. You, the PM, agree."
+      ],
+      "metrics": {
+        "cases": 0,
+        "pass": "not known"
+      },
+      "scene": {
+        "caption": "Lena is about to change what Shiftly tells the AI Model.",
+        "nodes": [
+          {
+            "id": "model",
+            "x": 4.8,
+            "y": 0.6,
+            "label": "AI Model",
+            "icon": "sparkle",
+            "kind": "ai"
+          },
+          {
+            "id": "lena",
+            "x": 4.8,
+            "y": 4.2,
+            "label": "Lena",
+            "icon": "code",
+            "kind": "server"
+          },
+          {
+            "id": "you",
+            "x": 8.6,
+            "y": 4.2,
+            "label": "You",
+            "icon": "id-card",
+            "kind": "person"
+          }
+        ],
+        "edges": [
+          {
+            "from": "lena",
+            "to": "model",
+            "label": "prompt",
+            "packet": {
+              "kind": "request",
+              "direction": "both"
+            }
+          },
+          {
+            "from": "lena",
+            "to": "you",
+            "arrow": "both"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Better? Nobody can say",
+      "chapter": "problem",
+      "body": [
+        "Lena edits the prompt, tries it on three cafés, and the days-off problem looks fixed. It ships on a <span class=\"term\">vibe check</span>.",
+        "Two days later, beta owners report Sunday rotas with nobody who holds the keys to close. The change fixed one thing and broke another, and nothing told you."
+      ],
+      "changes": [
+        "~ AI Model error: a new mistake on Sundays",
+        "~ Arrow back to You: complaints, not answers"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Three examples looked fine, so a new failure slipped through.",
+        "nodes": [
+          {
+            "id": "model",
+            "status": "error"
+          }
+        ],
+        "edges": [
+          {
+            "id": "lena>you",
+            "arrow": "end",
+            "status": "error",
+            "packet": {
+              "kind": "error"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "An eval is a test suite for fuzzy output",
+      "chapter": "idea",
+      "body": [
+        "An <span class=\"term\">eval</span> is a fixed set of real inputs plus a written way to score each output. You run it before every prompt or model change, and it gives you a pass rate.",
+        "For an AI feature, the eval <b>is the spec</b>. \"Good drafts\" means nothing until it says which cases, which rules and which score."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "It is a regression suite that returns a percentage instead of green or red. You compare the new percentage with the old one before anything ships."
+      },
+      "changes": [
+        "~ AI Model back to normal",
+        "~ You active: you own what good means",
+        "~ Arrow Lena ↔ You: the eval sits between change and ship"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Before anything ships, a change goes through a check you both agreed on.",
+        "nodes": [
+          {
+            "id": "model",
+            "status": "normal"
+          },
+          {
+            "id": "you",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "lena>you",
+            "arrow": "both",
+            "status": "normal",
+            "packet": {
+              "kind": "request",
+              "direction": "both"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Write down what good looks like",
+      "chapter": "how",
+      "body": [
+        "With Omar (the product designer on your team) and three beta owners, you write a <span class=\"term\">rubric</span>. Must-pass rules: every shift covered, availability respected, a keyholder on every close, a rest gap between shifts.",
+        "Then quality scores from 1 to 3: hours spread fairly, preferences met, few edits needed."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: write the one expected output and diff against it. But many rotas are good. PM instinct: describe the properties of a good rota, so any draft that has them passes."
+      },
+      "changes": [
+        "+ Omar: the product designer on your team",
+        "~ You back to normal; Omar active",
+        "~ Lena dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "You and Omar turn \"a good rota\" into rules and scores.",
+        "nodes": [
+          {
+            "id": "you",
+            "status": "normal"
+          },
+          {
+            "id": "lena",
+            "status": "dim"
+          },
+          {
+            "id": "omar",
+            "x": 8.6,
+            "y": 7.6,
+            "label": "Omar",
+            "icon": "pencil",
+            "kind": "client",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "lena>model",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "lena>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "omar",
+            "to": "you",
+            "arrow": "both",
+            "packet": {
+              "kind": "data",
+              "direction": "both"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A test set of real, hard weeks",
+      "chapter": "how",
+      "body": [
+        "Next, the Test Set: a <span class=\"term\">golden dataset</span> of 60 past weeks from 20 beta cafés, with their consent and staff names replaced. Each comes with the rota the owner actually published.",
+        "You pick hard weeks on purpose: a holiday, two staff off sick, a new hire, a café closed on Mondays. Easy weeks teach you nothing."
+      ],
+      "changes": [
+        "+ Test Set: 60 real past weeks, names replaced",
+        "~ Test cases 0 → 60",
+        "~ Omar back to normal"
+      ],
+      "metrics": {
+        "cases": {
+          "value": 60,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The same 60 weeks go into the model for every version.",
+        "nodes": [
+          {
+            "id": "omar",
+            "status": "normal"
+          },
+          {
+            "id": "golden",
+            "x": 1.0,
+            "y": 0.6,
+            "label": "Test Set",
+            "icon": "database",
+            "kind": "data",
+            "shape": "stack",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "omar>you",
+            "packet": false
+          },
+          {
+            "from": "golden",
+            "to": "model",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Code checks rules; people check quality",
+      "chapter": "how",
+      "body": [
+        "The must-pass rules are code: exact, free and instant. Lena writes them in a day. Quality needs judgment, so each week you and Omar score 30 drafts by hand.",
+        "The first run sets the bar: 72% of drafts pass every rule and score 2 or more. Lower than 85% usable, because the test weeks are hard on purpose."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Anything you can check with plain code, check with plain code. Save human time for what only judgment can grade."
+      },
+      "changes": [
+        "~ Lena back in focus: she codes the rule checks",
+        "~ Omar active: he scores drafts with you",
+        "~ Eval pass rate not known → 72%",
+        "~ Test Set back to normal"
+      ],
+      "metrics": {
+        "pass": {
+          "value": 72,
+          "tone": "warn"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Rules are checked by code; quality is scored by people.",
+        "nodes": [
+          {
+            "id": "golden",
+            "status": "normal"
+          },
+          {
+            "id": "lena",
+            "status": "normal"
+          },
+          {
+            "id": "omar",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "lena>you",
+            "status": "normal",
+            "arrow": "end",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "id": "omar>you",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "A model as judge, checked by people",
+      "chapter": "how",
+      "body": [
+        "Scoring 60 drafts by hand for every change is slow. So the AI Judge, a second model given your rubric, grades them all. That is <span class=\"term\">LLM as judge</span>.",
+        "Judges make mistakes too. You compare its scores with yours and Omar's on the same 30 drafts. They agree on 27, so you trust it, and keep checking a weekly sample."
+      ],
+      "changes": [
+        "+ AI Judge: a second model that grades drafts",
+        "~ Lena and Omar dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Drafts flow from the model to the judge, and scores flow to you.",
+        "nodes": [
+          {
+            "id": "lena",
+            "status": "dim"
+          },
+          {
+            "id": "omar",
+            "status": "dim"
+          },
+          {
+            "id": "judge",
+            "x": 8.6,
+            "y": 0.6,
+            "label": "AI Judge",
+            "icon": "brain",
+            "kind": "ai",
+            "status": "active"
+          }
+        ],
+        "edges": [
+          {
+            "id": "lena>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "id": "omar>you",
+            "status": "dim",
+            "packet": false
+          },
+          {
+            "from": "model",
+            "to": "judge",
+            "packet": {
+              "kind": "data"
+            }
+          },
+          {
+            "from": "judge",
+            "to": "you",
+            "packet": {
+              "kind": "data"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "The eval spec for the draft rota",
+      "chapter": "example",
+      "body": [
+        "Here is the eval written as a spec. Lena reruns it with her new prompt: the pass rate climbs from 72% to 81%, with no new rule failures. Now \"better\" is a number, and it ships.",
+        "The ship rule is decided in advance, so nobody argues about it after the results come in."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "eval-draft-rota.md",
+        "code": "Eval: AI draft rota          Owner: PM   Run: every change\n\nInputs: 60 past weeks, 20 cafés, names replaced\nMust pass (code):\n  every shift covered      availability respected\n  keyholder on each close  11 h rest between shifts\nQuality, 1-3 (AI Judge, 30/week also by humans):\n  hours spread fairly, preferences met, few edits\nPass = all must-pass rules + every quality score 2+\n\nShip rule: pass rate >= current, and no must-pass\n  rule fails more often than before.\nToday: 72%  ->  81% with Lena's prompt v2",
+        "caption": "Inputs, rules, scores and the ship rule: the whole AI spec on one screen."
+      },
+      "changes": [
+        "~ Eval pass rate 72% → 81%",
+        "~ Lena back in focus; AI Model ok",
+        "~ AI Judge back to normal"
+      ],
+      "metrics": {
+        "pass": {
+          "value": 81,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Lena's change goes through the eval, and the number says it is better.",
+        "nodes": [
+          {
+            "id": "lena",
+            "status": "normal"
+          },
+          {
+            "id": "model",
+            "status": "ok"
+          },
+          {
+            "id": "judge",
+            "status": "normal"
+          }
+        ],
+        "edges": [
+          {
+            "id": "lena>model",
+            "status": "normal",
+            "packet": {
+              "kind": "request",
+              "direction": "both"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Teaching to the test",
+      "chapter": "watch-out",
+      "body": [
+        "Weeks later the pass rate hits 96%, yet beta owners edit drafts as much as before. Lena tuned the prompt to these exact 60 weeks. That is <span class=\"term\">overfitting</span>.",
+        "Keep the eval alive: add new hard cases from owner feedback every week, hold back some cases nobody tunes against, and watch live edits too."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "An eval only measures what you wrote down. If the pass rate rises and real owners are not happier, the eval is stale, not the owners wrong."
+      },
+      "changes": [
+        "~ Eval pass rate 81% → 96%, but owners see no change",
+        "~ Test Set warn: tuned against too closely",
+        "~ AI Model warn"
+      ],
+      "metrics": {
+        "pass": {
+          "value": 96,
+          "tone": "warn"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The score climbs while the real product stands still.",
+        "nodes": [
+          {
+            "id": "golden",
+            "status": "warn"
+          },
+          {
+            "id": "model",
+            "status": "warn"
+          }
+        ],
+        "edges": [
+          {
+            "id": "golden>model",
+            "status": "warn",
+            "packet": {
+              "kind": "data",
+              "speed": "fast"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "Recap: evals are the AI spec",
+      "chapter": "recap",
+      "body": [
+        "An eval is fixed real inputs plus a rubric, run before every change. Code checks the rules; people and an AI judge score quality, and people check the judge.",
+        "You own what good means. Keep the test set fresh, decide the ship rule in advance, and never ship on a vibe check."
+      ],
+      "changes": [
+        "~ Test Set and AI Model back to normal",
+        "~ Omar back in focus",
+        "~ Test cases 60 → 80: fresh hard weeks added"
+      ],
+      "metrics": {
+        "cases": {
+          "value": 80,
+          "tone": "good"
+        }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Real weeks in, scores out, and you decide what ships.",
+        "nodes": [
+          {
+            "id": "golden",
+            "status": "normal"
+          },
+          {
+            "id": "model",
+            "status": "normal"
+          },
+          {
+            "id": "omar",
+            "status": "normal"
+          }
+        ],
+        "edges": [
+          {
+            "id": "golden>model",
+            "status": "normal",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          },
+          {
+            "id": "omar>you",
+            "status": "normal",
+            "packet": {
+              "kind": "data",
+              "speed": "slow"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Lena has a new prompt and says, \"I tried it on five cafés and it is clearly better.\" What do you ask for before it ships?",
+      "options": [
+        {
+          "text": "Five more cafés, to be sure.",
+          "why": "Ten examples are still a vibe check. They will not catch a new failure on a kind of week you did not try."
+        },
+        {
+          "text": "Nothing. Lena knows the system best.",
+          "why": "Lena owns the how, but \"better\" for owners is defined by the rubric you own. Trust is not a measurement."
+        },
+        {
+          "text": "A run of the full eval, compared with the current pass rate and must-pass failures.",
+          "correct": true,
+          "why": "The same hard cases and rubric for every change make \"better\" a number, and catch a fix that breaks something else."
+        }
+      ]
+    },
+    {
+      "question": "You are building the golden dataset. Which set of weeks is most useful?",
+      "options": [
+        {
+          "text": "A mix of real weeks, with hard ones on purpose: holidays, sickness, new hires, odd opening hours.",
+          "correct": true,
+          "why": "Hard cases are where models fail and where changes break things. Real data keeps the test honest."
+        },
+        {
+          "text": "The 60 most typical weeks, so the score reflects normal use.",
+          "why": "Typical weeks mostly pass. The eval would stay green while the cases that hurt owners go untested."
+        },
+        {
+          "text": "Weeks Lena writes by hand to cover the rules.",
+          "why": "Invented weeks miss the messiness of real cafés. Use real weeks, with consent and names removed, and add made-up ones only to fill gaps."
+        }
+      ]
+    },
+    {
+      "question": "Lena proposes letting the AI Judge grade everything so nobody scores by hand again. What do you say?",
+      "options": [
+        {
+          "text": "Yes. A model grades faster and never gets tired.",
+          "why": "Fast and wrong is still wrong. A judge can share blind spots with the model it grades."
+        },
+        {
+          "text": "Use it for scale, but keep scoring a weekly sample by hand and compare.",
+          "correct": true,
+          "why": "An AI judge is only useful while its scores match human ones. A small weekly human sample tells you when it drifts."
+        },
+        {
+          "text": "No. Only humans can grade quality.",
+          "why": "Hand-scoring every change is too slow to run often. A judge checked against people gives you both speed and trust."
+        }
+      ]
+    }
+  ],
+  "takeaways": [
+    "An <b>eval</b> is fixed real inputs plus a written way to score outputs, run before every change. For an AI feature it is the spec.",
+    "A <b>rubric</b> has must-pass rules (check them with code) and quality scores (graded by people or a judge).",
+    "Build the <b>golden dataset</b> from real cases, with consent and names removed, and include hard ones on purpose.",
+    "An <b>LLM as judge</b> gives you scale, but only while you keep checking its scores against human ones.",
+    "Decide the ship rule before the results, keep adding fresh cases, and watch live behavior so the eval does not go stale."
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "id": "positioning",
+  "title": "Positioning",
+  "summary": "Shiftly tries to be for every restaurant and wins none of the arguments. Use April Dunford's five parts of positioning to make it obvious why small cafés should pick it.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "What <b>positioning</b> is, and why it is a product decision, not a slogan",
+    "April Dunford's five parts: <b>competitive alternatives</b>, <b>unique attributes</b>, <b>value</b>, <b>best-fit customers</b> and <b>market category</b>",
+    "Why you start from your happiest customers, not from the whole market",
+    "Why one big deal should not rewrite who you are for"
+  ],
+  "glossary": {
+    "positioning": "How a product is the best in the world at something that a clearly defined set of customers cares a lot about.",
+    "trial": "A free period in which a café uses Shiftly before it decides to pay.",
+    "competitive alternatives": "Whatever customers would use if your product did not exist, including spreadsheets, paper and doing nothing.",
+    "unique attributes": "The things your product has or does that the competitive alternatives do not.",
+    "best-fit customers": "The customers who care most about your unique value: they buy fastest, stay longest and tell their friends.",
+    "market category": "The kind of product you say you are, which tells buyers who to compare you with and what to expect."
+  },
+  "metrics": [
+    { "id": "trial", "label": "Trial to paid", "icon": "check", "unit": "%" },
+    { "id": "chain", "label": "Chain deals won", "icon": "handshake" }
+  ],
+  "steps": [
+    {
+      "title": "Shiftly is for every restaurant",
+      "chapter": "setup",
+      "body": [
+        "Shiftly's Homepage (the public website) says: \"Smart scheduling for restaurants of every size.\" Cafés (its 1,200 paying customers) mostly found it there. Marco (the sales lead) pitches the same line to bigger chains.",
+        "You, the new PM, own the product, so how it is described is partly yours."
+      ],
+      "metrics": {
+        "trial": 18,
+        "chain": "–"
+      },
+      "scene": {
+        "caption": "One message, aimed at everyone, from the homepage and from sales.",
+        "nodes": [
+          { "id": "cafes", "x": 2.2, "y": 4.0, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "marco", "x": 6.0, "y": 0.6, "label": "Marco", "icon": "handshake", "kind": "external" },
+          { "id": "home", "x": 2.2, "y": 7.4, "label": "Homepage", "icon": "browser", "kind": "client" }
+        ],
+        "edges": [
+          { "from": "home", "to": "cafes", "packet": { "kind": "request", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Losing chains, confusing cafés",
+      "chapter": "problem",
+      "body": [
+        "Marco has lost 7 of his last 9 chain deals to the Competitor (a rival app with AI auto-scheduling). Chains compare features, and Shiftly loses.",
+        "Small cafés are confused too. Only 18% of <span class=\"term\" data-term=\"trial\">trials</span> turn into paying cafés. On calls, owners say: \"I thought this was for big restaurant groups.\" The message fits nobody."
+      ],
+      "changes": [
+        "+ Competitor: a rival app, sells AI scheduling to chains",
+        "~ Marco losing chain deals; Homepage confusing",
+        "~ Chain deals won – → 2 of 9; Trial to paid shown in red"
+      ],
+      "metrics": {
+        "trial": { "value": 18, "tone": "bad" },
+        "chain": { "value": "2 of 9", "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Chains pick the rival; cafés do not see themselves on the homepage.",
+        "nodes": [
+          { "id": "marco", "status": "error" },
+          { "id": "home", "status": "warn" },
+          { "id": "rival", "x": 9.8, "y": 0.6, "label": "Competitor", "icon": "incognito", "kind": "threat", "status": "active" }
+        ],
+        "edges": [
+          { "from": "rival", "to": "marco", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Positioning: best at something, for someone",
+      "chapter": "idea",
+      "body": [
+        "April Dunford (author of <em>Obviously Awesome</em>) defines <span class=\"term\">positioning</span> as how a product is the best at something a defined set of customers cares a lot about.",
+        "It is the context that makes your value obvious. She splits it into five parts. You write them down in one Positioning doc, and you fill it in as a team."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "A café sells the same coffee as the chain next door. Call it \"the neighborhood café that knows your order\" and a different crowd picks it, for a different reason."
+      },
+      "changes": [
+        "+ Positioning: a one-page doc with Dunford's five parts",
+        "~ Marco, Competitor and Homepage dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Positioning becomes a written decision, owned by the team.",
+        "nodes": [
+          { "id": "marco", "status": "dim" },
+          { "id": "home", "status": "dim" },
+          { "id": "rival", "status": "dim" },
+          { "id": "you", "status": "active" },
+          { "id": "pos", "x": 9.8, "y": 4.0, "label": "Positioning", "icon": "file", "kind": "data" }
+        ],
+        "edges": [
+          { "id": "rival>marco", "status": "dim", "packet": false },
+          { "id": "home>cafes", "status": "dim", "packet": false },
+          { "from": "you", "to": "pos", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Alternatives: what they would do without us",
+      "chapter": "how",
+      "body": [
+        "Dunford starts with your happiest customers, not the whole market. Ask cafés like Rosa's: if Shiftly vanished, what would you use? These are the <span class=\"term\">competitive alternatives</span>.",
+        "Almost nobody names the rival app. They name a Spreadsheet, a paper rota on the wall and group texts for swaps. That is what Shiftly must beat."
+      ],
+      "changes": [
+        "− Homepage: it returns in the example",
+        "+ Spreadsheet: what most cafés would go back to",
+        "~ Cafés active"
+      ],
+      "scene": {
+        "extends": "previous",
+        "remove": ["home"],
+        "caption": "The real alternative sits next to the cafés, not across the market.",
+        "nodes": [
+          { "id": "cafes", "status": "active" },
+          { "id": "sheet", "x": 2.2, "y": 7.4, "label": "Spreadsheet", "icon": "table", "kind": "neutral", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "you>pos", "packet": false },
+          { "from": "cafes", "to": "sheet", "style": "dashed", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Attributes, then the value they create",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Unique attributes</span>: what Shiftly has that a spreadsheet lacks. Swap requests with one-tap owner approval. A phone app staff actually open. A rota copied from last week in one click.",
+        "Then ask \"so what?\" until you reach value. Swaps without texts mean owners get about an hour a week back, and fewer no-shows."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: list what is clever, like real-time sync. PM instinct: translate each attribute into a result a café owner feels, and keep only the ones customers confirm."
+      },
+      "changes": [
+        "~ Cafés and Spreadsheet dimmed; Positioning active",
+        "~ Arrow You → Positioning: attributes and value"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Attributes only count once they turn into value for the owner.",
+        "nodes": [
+          { "id": "cafes", "status": "dim" },
+          { "id": "sheet", "status": "dim" },
+          { "id": "pos", "status": "active" }
+        ],
+        "edges": [
+          { "id": "cafes>sheet", "status": "dim", "packet": false },
+          { "id": "you>pos", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "Best-fit: who cares most about that value",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Best-fit customers</span> care most about that value. You look at who converts fastest and churns least. A clear pattern: independent cafés with 5 to 30 staff, where the owner builds the rota and staff swap often.",
+        "Chains with a head-office planner care about different things. They are not Shiftly's best fit today."
+      ],
+      "changes": [
+        "~ Cafés active again, pill: 5-30 staff",
+        "~ Positioning back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The best-fit customers are a slice of the cafés, described precisely.",
+        "nodes": [
+          { "id": "cafes", "status": "active", "pill": "5-30 staff" },
+          { "id": "pos", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>pos", "packet": false },
+          { "from": "cafes", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Category: who buyers compare you with",
+      "chapter": "how",
+      "body": [
+        "The <span class=\"term\">market category</span> is the kind of product you say you are. It tells buyers who to compare you with. \"Workforce management\" invites a comparison with enterprise suites and the rival's AI.",
+        "\"The scheduling app for small cafés\" invites a comparison with the spreadsheet, which Shiftly wins."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Pick the category last. It should make your strengths look obvious and your gaps look irrelevant to your best-fit customers."
+      },
+      "changes": [
+        "~ Cafés back to normal; Competitor and Spreadsheet in view",
+        "~ Positioning active, pill: category set"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The category decides who stands next to Shiftly in a buyer's head.",
+        "nodes": [
+          { "id": "cafes", "status": "normal" },
+          { "id": "rival", "status": "normal" },
+          { "id": "sheet", "status": "normal" },
+          { "id": "pos", "status": "active", "pill": "category set" }
+        ],
+        "edges": [
+          { "id": "cafes>you", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "The positioning doc, and a homepage test",
+      "chapter": "example",
+      "body": [
+        "Your trio, with Marco and Priya (Head of Product), agrees the doc. Omar (your designer) rewrites the Homepage from it, and you test it for four weeks.",
+        "Trial to paid rises from 18% to 24%. The product did not change. The context around it did."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "positioning-v2.md",
+        "code": "Shiftly positioning (v2)\n\nAlternatives: spreadsheet or paper rota + group texts\nUnique attributes:\n  - swap requests, one-tap owner approval\n  - staff phone app with shift reminders\n  - copy last week's rota in one click\nValue: owners get ~1 hour a week back;\n  fewer no-shows from missed swap texts\nProof: Rosa's Café, rota time 3.1 → 2 hours\nBest fit: independent cafés, 5-30 staff,\n  owner builds the rota, staff swap often\nCategory: the scheduling app for small cafés\nNot for (yet): chains with central planners",
+        "caption": "Each line can be checked against customers. Note the \"not for\" line."
+      },
+      "changes": [
+        "− Spreadsheet",
+        "+ Homepage returns, rewritten from the doc",
+        "~ Competitor dimmed; Positioning back to normal",
+        "~ Trial to paid 18% → 24%"
+      ],
+      "metrics": {
+        "trial": { "value": 24, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "remove": ["sheet"],
+        "caption": "The doc feeds the homepage, and the right cafés recognize themselves.",
+        "nodes": [
+          { "id": "rival", "status": "dim" },
+          { "id": "pos", "status": "normal", "pill": null },
+          { "id": "home", "x": 2.2, "y": 7.4, "label": "Homepage", "icon": "browser", "kind": "client", "status": "ok" }
+        ],
+        "edges": [
+          { "from": "home", "to": "cafes", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "The trap: one deal rewrites who you are",
+      "chapter": "watch-out",
+      "body": [
+        "Marco pushes back: Bean & Co, a 30-café chain, wants Shiftly. \"Can we say we are a workforce platform for chains?\"",
+        "Changing positioning for one deal pulls the roadmap toward a buyer you are not best for, and blurs the message for 1,200 cafés. Sell to Bean & Co if it fits; do not rewrite the homepage for them."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Positioning for everyone is positioning for no one. If you widen it, do it on purpose, with Priya, as a strategy decision, not to close a deal."
+      },
+      "changes": [
+        "~ Marco active: wants a chain-wide pitch",
+        "+ Arrow Marco → You: a request to reposition",
+        "~ Homepage back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One loud deal pulls on the whole positioning.",
+        "nodes": [
+          { "id": "marco", "status": "warn" },
+          { "id": "home", "status": "normal" }
+        ],
+        "edges": [
+          { "from": "marco", "to": "you", "packet": { "kind": "request", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: make the value obvious",
+      "chapter": "recap",
+      "body": [
+        "Positioning is the context that makes your value obvious to the right customers. Start with happy customers and their competitive alternatives, then unique attributes, value, best fit and, last, the category.",
+        "Write it down, test it, and change it on purpose, not one deal at a time."
+      ],
+      "changes": [
+        "~ Marco back to normal; arrow from Marco quiet",
+        "~ Positioning active: the source for every message"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One written position feeds the homepage, sales and the roadmap.",
+        "nodes": [
+          { "id": "marco", "status": "normal" },
+          { "id": "pos", "status": "active" }
+        ],
+        "edges": [
+          { "id": "marco>you", "packet": false },
+          { "id": "you>pos", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "You ask best-fit cafés what they would use if Shiftly disappeared. Most say \"a spreadsheet and group texts.\" Marco says the real competitor is the AI rival. What do you write under competitive alternatives?",
+      "options": [
+        { "text": "The AI rival, since it gets the most press.", "why": "Press is not what your best customers would switch to. Positioning starts from their real alternative." },
+        { "text": "Spreadsheets and group texts, with the AI rival noted for chains.", "correct": true, "why": "The alternatives come from what best-fit customers actually say. The rival matters for a different segment." },
+        { "text": "Leave it blank. Shiftly is unique, so it has no alternatives.", "why": "Every customer has an alternative, even if it is doing nothing. Without one, your value has nothing to be measured against." }
+      ]
+    },
+    {
+      "question": "Lena proposes this line for the homepage: \"Built on a real-time event-sourced engine.\" How do you respond?",
+      "options": [
+        { "text": "Ship it. Technical depth builds trust.", "why": "Café owners do not buy architecture. An attribute only helps positioning once it becomes value they feel." },
+        { "text": "Drop it. Technical facts never belong in positioning.", "why": "Attributes are part of positioning; they need translating, not deleting." },
+        { "text": "Ask what it lets owners do, like see swaps approved instantly on staff phones, and lead with that.", "correct": true, "why": "Keep asking \"so what?\" until you reach a result the owner cares about. That is value." }
+      ]
+    },
+    {
+      "question": "After the new homepage, small-café trials convert better, but Marco loses another chain deal. He asks to change the category to \"workforce management.\" What is the best move?",
+      "options": [
+        { "text": "Keep the positioning for now, and bring chains to Priya as a separate strategy question with evidence.", "correct": true, "why": "Widening your position is a big decision. It deserves a deliberate choice, not a quick edit to win one deal." },
+        { "text": "Change the category. Chains are bigger deals.", "why": "That invites enterprise comparisons Shiftly loses, and blurs the message that is working for 1,200 cafés." },
+        { "text": "Tell Marco to stop selling to chains.", "why": "Some chains may fit. Positioning guides who you aim at; it does not forbid every other sale." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Positioning</b> is how your product is the best at something a defined set of customers cares a lot about (April Dunford).",
+    "Five parts: <b>competitive alternatives</b>, <b>unique attributes</b>, <b>value</b>, <b>best-fit customers</b>, <b>market category</b>. Pick the category last.",
+    "Start from your happiest customers and what they would do without you. Often the real alternative is a spreadsheet.",
+    "Translate every attribute into value with \"so what?\" until an owner would care.",
+    "Change positioning on purpose, as a strategy decision, never to close one deal."
+  ]
+}

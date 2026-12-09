@@ -1,0 +1,350 @@
+{
+  "id": "cost-of-delay-and-kano",
+  "title": "Cost of delay and the Kano model",
+  "summary": "Two more lenses on what comes first: what each week of waiting costs (cost of delay and CD3), and how different features make customers feel (Kano).",
+  "minutes": 11,
+  "level": "intermediate",
+  "youWillLearn": [
+    "What <b>cost of delay</b> is, and why Don Reinertsen says to quantify it first",
+    "How <b>CD3</b> (cost of delay divided by duration) orders the work",
+    "Why a deadline changes the math",
+    "The <b>Kano model</b>: basic needs, performance needs and delighters"
+  ],
+  "glossary": {
+    "cost of delay": "How much value you lose for each week an item is not yet in customers' hands.",
+    "CD3": "Cost of delay divided by duration: a ranking that puts short, valuable work first.",
+    "Kano model": "Noriaki Kano's way of sorting features by how their presence or absence makes customers feel.",
+    "basic need": "A feature customers expect. Missing, it angers them; present, nobody notices.",
+    "performance need": "A feature where more is better: each improvement makes customers a bit happier.",
+    "delighter": "A feature customers do not expect. Missing, nobody minds; present, it delights."
+  },
+  "metrics": [
+    { "id": "delay", "label": "Delay cost", "icon": "money", "unit": "$" },
+    { "id": "deal", "label": "Bean & Co deal", "icon": "handshake" }
+  ],
+  "steps": [
+    {
+      "title": "Same three items, a new question",
+      "chapter": "setup",
+      "body": [
+        "Your three items are in the plan: the copy-last-week fix, the payroll link and the AI beta. RICE (the score from the last lesson) said what is worth doing.",
+        "Now Lena (the engineering lead) asks which goes first. Together they take 10 team-weeks. Marco's prospect Bean & Co is still open."
+      ],
+      "metrics": {
+        "delay": "–",
+        "deal": "open"
+      },
+      "scene": {
+        "caption": "Three planned items wait for an order; you decide it.",
+        "nodes": [
+          { "id": "copy", "x": 2.0, "y": 1.0, "label": "Copy fix", "icon": "refresh", "kind": "data", "shape": "tile" },
+          { "id": "payroll", "x": 2.0, "y": 3.6, "label": "Payroll link", "icon": "money", "kind": "data", "shape": "tile" },
+          { "id": "ai", "x": 2.0, "y": 6.2, "label": "AI beta", "icon": "sparkle", "kind": "data", "shape": "tile" },
+          { "id": "you", "x": 6.0, "y": 3.6, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "lena", "x": 6.0, "y": 7.4, "label": "Lena", "icon": "code", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "copy", "to": "you" },
+          { "from": "payroll", "to": "you" },
+          { "from": "ai", "to": "you" },
+          { "from": "you", "to": "lena" }
+        ]
+      }
+    },
+    {
+      "title": "Biggest first costs the most",
+      "chapter": "problem",
+      "body": [
+        "The first draft starts with the biggest bet: AI beta (6 weeks), then payroll (3), then the copy fix (1). It feels bold.",
+        "But while AI is built, the two other items sit finished-in-theory and earn nothing. Over the 10 weeks, the waiting adds up to about $9,300 in lost value."
+      ],
+      "changes": [
+        "~ AI beta active: first in line",
+        "~ Copy fix and Payroll link warn: waiting",
+        "~ Delay cost – → $9,300"
+      ],
+      "metrics": {
+        "delay": { "value": 9300, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The biggest item goes first; the quick wins wait.",
+        "nodes": [
+          { "id": "ai", "status": "active", "pill": "1st" },
+          { "id": "payroll", "status": "warn", "pill": "2nd" },
+          { "id": "copy", "status": "warn", "pill": "3rd" }
+        ],
+        "edges": [
+          { "id": "ai>you", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "Waiting has a price per week",
+      "chapter": "idea",
+      "body": [
+        "<span class=\"term\">Cost of delay</span> is the value you lose for each week an item is not yet live. Don Reinertsen (<em>The Principles of Product Development Flow</em>) argues it is the one number to quantify if you quantify only one.",
+        "It turns \"this is urgent\" into \"this costs $600 a week to postpone\", which people can compare."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "A finished feature sitting on a branch is like inventory in a warehouse. It cost money to make, and it earns nothing until it ships."
+      },
+      "changes": [
+        "~ Items back to normal: order pending",
+        "~ You active"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Each item loses value every week it waits.",
+        "nodes": [
+          { "id": "ai", "status": "normal", "pill": null },
+          { "id": "payroll", "status": "normal", "pill": null },
+          { "id": "copy", "status": "normal", "pill": null },
+          { "id": "you", "status": "active" }
+        ],
+        "edges": [
+          { "id": "ai>you", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Put a weekly price on each item",
+      "chapter": "how",
+      "body": [
+        "You estimate each one. Copy fix: about $300 a week in cancellations and Support time. Payroll link: about $600 a week, from Bean & Co ($1,470 a month) and fewer cancellations.",
+        "AI beta: about $150 a week. Its value is learning how owners react before the rival pulls ahead, which is real but hard to price."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Rough is fine. Reinertsen's point is that even a crude dollar estimate beats \"high, medium, low\", because people stop arguing about adjectives."
+      },
+      "changes": [
+        "~ Pills: cost of delay per week on each item",
+        "~ You back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Each item now shows what one week of waiting costs.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "copy", "pill": "$300/wk" },
+          { "id": "payroll", "pill": "$600/wk" },
+          { "id": "ai", "pill": "$150/wk" }
+        ]
+      }
+    },
+    {
+      "title": "CD3: divide by how long it takes",
+      "chapter": "how",
+      "body": [
+        "Now divide cost of delay by duration. Reinertsen calls the rule weighted shortest job first; many teams call the number <span class=\"term\">CD3</span>.",
+        "Copy fix: 300 ÷ 1 = 300. Payroll: 600 ÷ 3 = 200. AI beta: 150 ÷ 6 = 25. Highest first. The same 10 weeks of work now cost about $4,200 in waiting, not $9,300."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: start with the hardest, most interesting problem. PM instinct: start where each week of work stops the most loss. It is the scheduler you know: weighted shortest job first."
+      },
+      "changes": [
+        "~ Order: Copy fix, then Payroll link, then AI beta",
+        "~ Copy fix active",
+        "~ Delay cost $9,300 → $4,200"
+      ],
+      "metrics": {
+        "delay": { "value": 4200, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Short, valuable work goes first; the long bet goes last.",
+        "nodes": [
+          { "id": "copy", "status": "active", "pill": "CD3 300" },
+          { "id": "payroll", "pill": "CD3 200" },
+          { "id": "ai", "pill": "CD3 25" }
+        ],
+        "edges": [
+          { "id": "copy>you", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "A deadline changes the shape",
+      "chapter": "how",
+      "body": [
+        "Some costs are not steady. Marco (the sales lead) learns Bean & Co picks a vendor in five weeks. After that, most of the payroll link's value is gone.",
+        "Biggest-first landed payroll in week 9: too late. CD3 lands it in week 4. Ask: does this cost tick steadily, or fall off a cliff on a date?"
+      ],
+      "changes": [
+        "+ Marco: the sales lead, brings Bean & Co's deadline",
+        "~ Payroll link active; Copy fix back to normal",
+        "~ Bean & Co deal open → on track"
+      ],
+      "metrics": {
+        "deal": { "value": "on track", "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A fixed date makes the payroll link's cost jump after week 5.",
+        "nodes": [
+          { "id": "copy", "status": "normal" },
+          { "id": "payroll", "status": "active" },
+          { "id": "marco", "x": 10.0, "y": 3.6, "label": "Marco", "icon": "handshake", "kind": "external", "status": "active" }
+        ],
+        "edges": [
+          { "id": "copy>you", "packet": false },
+          { "from": "marco", "to": "you", "label": "deadline", "packet": { "kind": "secret" } }
+        ]
+      }
+    },
+    {
+      "title": "Kano: features feel different",
+      "chapter": "idea",
+      "body": [
+        "A second lens: the <span class=\"term\">Kano model</span>. Noriaki Kano, a quality researcher, showed in the 1980s that features change customer happiness in different ways. We zoom out to the Cafés (all paying customers).",
+        "<span class=\"term\" data-term=\"basic need\">Basic needs</span> only hurt when missing. <span class=\"term\" data-term=\"performance need\">Performance needs</span>: more is better. <span class=\"term\" data-term=\"delighter\">Delighters</span> surprise; nobody misses them."
+      ],
+      "changes": [
+        "− Copy fix, Payroll link, AI beta, Marco and Lena: we zoom out",
+        "+ Cafés: all 1,200 paying customers",
+        "+ Basic, Performance and Delighter: Kano's three kinds"
+      ],
+      "scene": {
+        "caption": "Three kinds of feature, three different effects on the cafés.",
+        "nodes": [
+          { "id": "cafes", "x": 2.2, "y": 3.8, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd" },
+          { "id": "basic", "x": 7.0, "y": 1.0, "label": "Basic", "icon": "check", "kind": "data", "shape": "tile" },
+          { "id": "perf", "x": 7.0, "y": 3.8, "label": "Performance", "icon": "chart", "kind": "data", "shape": "tile" },
+          { "id": "delight", "x": 7.0, "y": 6.6, "label": "Delighter", "icon": "sparkle", "kind": "data", "shape": "tile" },
+          { "id": "you", "x": 10.6, "y": 3.8, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "basic", "to": "cafes" },
+          { "from": "perf", "to": "cafes" },
+          { "from": "delight", "to": "cafes" }
+        ]
+      }
+    },
+    {
+      "title": "Shiftly's features, sorted by Kano",
+      "chapter": "example",
+      "body": [
+        "Basic: shifts appear correctly on Theo's phone, and copy-last-week works. Performance: how fast Rosa builds the rota. Delighter, for now: AI suggesting a whole rota.",
+        "To sort them with evidence, not gut feel, Kano used a paired question: how would you feel if it were there, and if it were not?"
+      ],
+      "code": {
+        "language": "text",
+        "filename": "kano-survey-ai.md",
+        "code": "Kano survey: AI rota suggestions (20 owners)\n\nQ1 If Shiftly suggested next week's rota,\n   how would you feel?\nQ2 If Shiftly did NOT suggest a rota,\n   how would you feel?\n   Answers: I like it / I expect it /\n   I'm neutral / I can live with it / I dislike it\n\nResults\n  Like it + neutral if absent .. 11  delighter\n  Like it + dislike absent ..... 4  performance\n  Expect it + dislike absent ... 2  basic\n  Neutral both ways ............ 3  indifferent\n\nRead: a delighter today; ask again in 6 months.",
+        "caption": "Each owner's pair of answers puts the feature in one Kano category."
+      },
+      "changes": [
+        "~ Basic ok, Performance active, Delighter active",
+        "~ Arrows to Cafés: each kind lands differently"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Shiftly's features land in different Kano categories.",
+        "nodes": [
+          { "id": "basic", "status": "ok" },
+          { "id": "perf", "status": "active" },
+          { "id": "delight", "status": "active" }
+        ],
+        "edges": [
+          { "id": "basic>cafes", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "perf>cafes", "packet": { "kind": "data" } },
+          { "id": "delight>cafes", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Today's delighter is tomorrow's basic",
+      "chapter": "watch-out",
+      "body": [
+        "Kano categories drift. Once rivals offer AI scheduling, owners will start to expect it, and missing it will hurt. That is the real reason the AI beta exists.",
+        "And a broken basic hurts more than its score shows. Owners failing to find copy-last-week do not praise the rest; they leave. Fix basics before you chase delighters."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Every number in this lesson is an estimate. Write down how you got each cost of delay, and re-run the Kano survey as the market moves."
+      },
+      "changes": [
+        "~ Delighter warn: drifting toward basic",
+        "~ Basic error: copy-last-week is hard to find",
+        "~ Performance dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Delighters fade into expectations; broken basics drive cafés away.",
+        "nodes": [
+          { "id": "delight", "status": "warn" },
+          { "id": "basic", "status": "error" },
+          { "id": "perf", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "basic>cafes", "status": "error", "packet": { "kind": "error" } },
+          { "id": "perf>cafes", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Recap: when, and how it will feel",
+      "chapter": "recap",
+      "body": [
+        "Cost of delay prices each week of waiting; CD3 divides it by duration and puts short, valuable work first. Watch for deadlines that make costs jump.",
+        "Kano sorts features into basics, performance needs and delighters. Fix broken basics first, and expect delighters to become basics."
+      ],
+      "changes": [
+        "~ Basic, Performance and Delighter back in focus",
+        "~ You active: two lenses, one decision"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Two lenses feed your decision: what waiting costs, and what customers feel.",
+        "nodes": [
+          { "id": "basic", "status": "normal" },
+          { "id": "perf", "status": "normal" },
+          { "id": "delight", "status": "normal" },
+          { "id": "you", "status": "active" }
+        ],
+        "edges": [
+          { "id": "basic>cafes", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "perf>cafes", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "delight>cafes", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Item A costs $1,000 a week to delay and takes 5 weeks. Item B costs $400 a week and takes 1 week. Using CD3, which goes first?",
+      "options": [
+        { "text": "A, because it loses more value per week.", "why": "That ignores duration. While A is built for 5 weeks, B waits and loses $2,000; doing B first costs A only one week of delay ($1,000)." },
+        { "text": "B, because 400 ÷ 1 = 400 beats 1,000 ÷ 5 = 200.", "correct": true, "why": "CD3 divides cost of delay by duration. Short, valuable work first loses the least in total." },
+        { "text": "It does not matter; both get done eventually.", "why": "The order changes how much value you lose while waiting, even if both ship in the end." }
+      ]
+    },
+    {
+      "question": "Owners never mention reliable shift notifications in interviews, but they churn when notifications fail. In Kano terms, what are notifications?",
+      "options": [
+        { "text": "A delighter: nobody asks for them.", "why": "Delighters do not cause anger when missing. Failing notifications do, so they are not delighters." },
+        { "text": "Not worth building, since nobody asks.", "why": "People rarely ask for basics because they assume them. Silence is not the same as not caring." },
+        { "text": "A basic need: expected, unnoticed when working, painful when missing.", "correct": true, "why": "That is the definition of a basic need. Keeping basics working comes before chasing delighters." }
+      ]
+    },
+    {
+      "question": "Marco says a prospect will choose a vendor in 4 weeks, and the feature they need is 3 weeks of work but ranks third on CD3. What do you do?",
+      "options": [
+        { "text": "Re-check its cost of delay with the deadline in mind; after the date, most of its value is gone.", "correct": true, "why": "CD3 assumes a steady cost. A fixed date makes the cost fall off a cliff, which can move the item up." },
+        { "text": "Keep the CD3 order. The method is the method.", "why": "Methods serve the decision. Ignoring a known deadline means the score is wrong, not that the deadline is." },
+        { "text": "Promise Marco a date before checking with Lena.", "why": "The deadline is a reason to re-rank, not to commit the team to a date nobody has checked." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Cost of delay</b> = value lost per week an item is not live. Don Reinertsen: if you quantify one thing, quantify this.",
+    "<b>CD3</b> = cost of delay ÷ duration. Highest first: short, valuable work beats big bets on total loss.",
+    "Ask whether a cost ticks steadily or falls off a cliff on a date. Deadlines change the order.",
+    "<b>Kano</b>: basics only hurt when missing, performance needs scale with quality, delighters surprise.",
+    "Fix broken basics before chasing delighters, and expect today's delighter to become tomorrow's basic."
+  ]
+}

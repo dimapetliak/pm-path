@@ -1,0 +1,347 @@
+{
+  "id": "influence-without-authority",
+  "title": "Influence without authority",
+  "summary": "Nobody reports to you, yet you need another team's help. Learn to lead through trust, trades, evidence and talking to people before the meeting.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "Why a PM leads through <b>influence</b>, not authority",
+    "Finding what the other side values, and offering a fair <b>trade</b>",
+    "Building <b>credibility</b> with data and a customer story together",
+    "<b>Pre-wiring</b>: settling a decision one person at a time before the meeting"
+  ],
+  "glossary": {
+    "influence without authority": "Getting people to act when you are not their manager, by earning their trust and giving them good reasons.",
+    "currencies": "Allan Cohen and David Bradford's word for the things people value and will trade for, like time saved, recognition, or help with their own goals.",
+    "reciprocity": "The habit of returning a favor. People help those who have helped them, or who offer something in return.",
+    "credibility": "How far people trust your judgment, built from being right, being honest about what you do not know, and doing what you said.",
+    "pre-wiring": "Talking a decision through with each key person, one at a time, before the meeting where it is made."
+  },
+  "metrics": [
+    { "id": "allies", "label": "Allies", "icon": "users" },
+    { "id": "answer", "label": "Platform answer", "icon": "check" }
+  ],
+  "steps": [
+    {
+      "title": "Payroll export needs another team",
+      "chapter": "setup",
+      "body": [
+        "You (Shiftly's PM) and Lena (your engineering lead) are building payroll export. It needs clocked hours with break times. Those live in the time-clock service owned by Platform, a separate team led by Kenji.",
+        "Kenji does not report to you. Neither does Lena. Right now Lena is your only ally."
+      ],
+      "metrics": {
+        "allies": 1,
+        "answer": "not asked"
+      },
+      "scene": {
+        "caption": "You, Lena, and Platform: the team whose data you need.",
+        "nodes": [
+          { "id": "lena", "x": 2.2, "y": 4.0, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "platform", "x": 9.8, "y": 4.0, "label": "Platform", "icon": "layers", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "lena", "to": "you", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "A ticket in their queue gets a no",
+      "chapter": "problem",
+      "body": [
+        "You file a ticket in Platform's queue: \"Add break times to the hours API by March. Blocking payroll export.\" Two days later Kenji closes it. His quarter is full, and this is the fourth urgent ask this month.",
+        "Your first thought is to ask Priya to make him do it. Hold that thought."
+      ],
+      "changes": [
+        "+ Arrow You → Platform: a ticket with a deadline",
+        "~ Platform blocked",
+        "~ Platform answer not asked → no"
+      ],
+      "metrics": {
+        "answer": { "value": "no", "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A request with no reason attached comes straight back as a no.",
+        "nodes": [
+          { "id": "platform", "status": "error" }
+        ],
+        "edges": [
+          { "from": "you", "to": "platform", "packet": { "kind": "request", "direction": "both", "returns": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "You lead through trust, not rank",
+      "chapter": "idea",
+      "body": [
+        "A PM is rarely anyone's boss. You get work done through <span class=\"term\">influence without authority</span>, the title of Allan Cohen and David Bradford's book on exactly this.",
+        "Influence rests on <b>trust</b>: people believe your judgment and believe you will treat them fairly. Rank gets compliance once. Trust gets help again and again."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: file a clear ticket and expect the queue to work. PM instinct: a ticket is a request from a stranger. Talk to the person first, then the ticket is a formality."
+      },
+      "changes": [
+        "~ You active: no authority over Platform",
+        "~ Ticket arrow dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Nothing links you to Platform except the trust you build.",
+        "nodes": [
+          { "id": "you", "status": "active" },
+          { "id": "platform", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>platform", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Learn what the other side values",
+      "chapter": "how",
+      "body": [
+        "Cohen and Bradford call what people value their <span class=\"term\">currencies</span>. So you skip the ticket and book thirty minutes with Kenji to ask about his goals, not yours.",
+        "His goal this quarter: fewer bugs from teams reading time-clock data in odd ways. Your team reads it in odd ways too. That is your opening."
+      ],
+      "changes": [
+        "~ Arrow You ↔ Platform: a conversation, not a ticket",
+        "~ You back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "You ask about Kenji's goals before you talk about yours.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "platform", "status": "active" }
+        ],
+        "edges": [
+          { "id": "you>platform", "status": "normal", "packet": { "kind": "request", "direction": "both", "returns": "data", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Offer a fair trade",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Reciprocity</span>: people help those who help them. Lena offers one of her engineers to build the break-times field, with Platform reviewing the code. In return your team moves its own reports onto Platform's official API.",
+        "Kenji gets fewer odd readers of his data. You get your field. Both sides win something real."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Offer the trade before you need it. Help another team when it costs you little, and the favor is there when you need one."
+      },
+      "changes": [
+        "~ Lena active: offers an engineer",
+        "~ Platform answer no → maybe",
+        "~ Allies 1 → 2"
+      ],
+      "metrics": {
+        "allies": 2,
+        "answer": { "value": "maybe", "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Lena's offer travels to Platform with yours: a trade, not a demand.",
+        "nodes": [
+          { "id": "lena", "status": "active" },
+          { "id": "platform", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "lena>you", "packet": { "kind": "job" } },
+          { "id": "you>platform", "packet": { "kind": "job", "direction": "both", "returns": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Back the ask with data and a story",
+      "chapter": "how",
+      "body": [
+        "<span class=\"term\">Credibility</span> comes from evidence. From Analytics (Shiftly's usage dashboards): 4 in 10 owners export hours by hand each payday. And one story: Rosa (owner of Rosa's Café) loses a Sunday evening every month retyping hours.",
+        "Numbers show it is big. The story makes people care. Bring both."
+      ],
+      "changes": [
+        "+ Analytics: Shiftly's usage data and dashboards",
+        "+ Rosa: owner of Rosa's Café, a typical customer",
+        "~ Lena back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Data and a customer's story flow into your case.",
+        "nodes": [
+          { "id": "lena", "status": "normal" },
+          { "id": "analytics", "x": 6.0, "y": 0.6, "label": "Analytics", "icon": "chart", "kind": "data", "status": "active" },
+          { "id": "rosa", "x": 9.8, "y": 0.6, "label": "Rosa", "icon": "user", "kind": "person", "status": "active" }
+        ],
+        "edges": [
+          { "id": "lena>you", "packet": false },
+          { "id": "you>platform", "packet": false },
+          { "from": "analytics", "to": "you", "packet": { "kind": "data" } },
+          { "from": "rosa", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Pre-wire before the planning meeting",
+      "chapter": "how",
+      "body": [
+        "Platform plans its quarter on Thursday. Do not walk in cold. <span class=\"term\">Pre-wiring</span> means talking the ask through with each key person beforehand, so the meeting confirms a decision instead of starting a debate.",
+        "You send Kenji a short note, then meet his two senior engineers. One worries about API versioning. You fix that in the proposal before Thursday."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Like getting review comments on a design doc before the architecture meeting. Objections are cheap one-on-one and expensive in front of a room."
+      },
+      "changes": [
+        "~ Analytics and Rosa dimmed",
+        "~ Arrow You ↔ Platform: one-on-one chats",
+        "~ Platform answer maybe → yes",
+        "~ Allies 2 → 4"
+      ],
+      "metrics": {
+        "allies": { "value": 4, "tone": "good" },
+        "answer": { "value": "yes", "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "By Thursday, every key person on Platform has heard the ask.",
+        "nodes": [
+          { "id": "analytics", "status": "dim" },
+          { "id": "rosa", "status": "dim" },
+          { "id": "platform", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "analytics>you", "status": "dim", "packet": false },
+          { "id": "rosa>you", "status": "dim", "packet": false },
+          { "id": "you>platform", "packet": { "kind": "request", "direction": "both", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "The pre-wire note to Kenji",
+      "chapter": "example",
+      "body": [
+        "Here is the note you send Kenji on Monday. It starts with his goal, shows the evidence, offers the trade, and asks for his worries before Thursday.",
+        "It is short on purpose: he can read it in a minute and reply with one line."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "note-to-kenji.txt",
+        "code": "Kenji, ahead of Thursday's planning:\n\nYour goal: fewer teams reading time-clock data\nin odd ways. Payroll export is one of them today.\n\nThe ask: a break-times field on the hours API.\nWhy: 4 in 10 owners copy hours by hand each\npayday. Rosa loses a Sunday a month to it.\n\nThe offer: Lena's engineer builds it, your team\nreviews. We then move our reports to your API.\n\nWhat would make this a bad idea for you?\nHappy to change it before Thursday.",
+        "caption": "His goal first, then evidence, a trade and an open question."
+      },
+      "changes": [
+        "~ You active: the note goes out Monday",
+        "~ Platform back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One short note does most of the work before the meeting.",
+        "nodes": [
+          { "id": "you", "status": "active" },
+          { "id": "platform", "status": "normal" }
+        ]
+      }
+    },
+    {
+      "title": "Borrowed authority runs out",
+      "chapter": "watch-out",
+      "body": [
+        "The tempting shortcut: \"Priya says this is top priority.\" Or asking Priya (Head of Product, your manager) to lean on Kenji's boss. It may work once.",
+        "But Kenji learns that you go over his head. Next time he gives you the minimum, in writing. Escalate only after a real conversation fails, and tell him first."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Every borrowed \"the CEO wants this\" spends trust you have not earned. Use it rarely and never as an opening move."
+      },
+      "changes": [
+        "+ Priya: Head of Product, your manager",
+        "~ Arrow Priya → Platform: pressure from above",
+        "~ Platform answer yes → reluctant"
+      ],
+      "metrics": {
+        "answer": { "value": "reluctant", "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Pressure from above gets a yes today and a cold shoulder tomorrow.",
+        "nodes": [
+          { "id": "you", "status": "normal" },
+          { "id": "priya", "x": 2.2, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral", "status": "warn" },
+          { "id": "platform", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "you>platform", "status": "warn", "packet": false },
+          { "from": "priya", "to": "platform", "route": "x-first", "status": "warn", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: earn the yes",
+      "chapter": "recap",
+      "body": [
+        "Kenji said no to a ticket and yes to a person. You learned his currencies, offered a fair trade, backed the ask with data and Rosa's story, and pre-wired Thursday's meeting.",
+        "No authority was needed. Each honest trade makes the next ask easier."
+      ],
+      "changes": [
+        "− Priya: no escalation needed",
+        "~ Platform answer reluctant → yes",
+        "~ Everyone back in focus"
+      ],
+      "metrics": {
+        "answer": { "value": "yes", "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "remove": ["priya"],
+        "caption": "Trust, trades and evidence connect you to a team you do not manage.",
+        "nodes": [
+          { "id": "platform", "status": "ok" },
+          { "id": "analytics", "status": "normal" },
+          { "id": "rosa", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "you>platform", "status": "ok", "packet": { "kind": "request", "direction": "both", "speed": "slow" } },
+          { "id": "lena>you", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "analytics>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } },
+          { "id": "rosa>you", "status": "normal", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Another team says no to your request because their quarter is full. What is the best first move?",
+      "options": [
+        { "text": "Ask Priya to escalate to their manager so it gets prioritized.", "why": "Escalating first spends trust you have not built. You may win this time and lose their help for the next year." },
+        { "text": "Meet their lead, learn their goals, and look for a trade that helps both teams.", "correct": true, "why": "Their no is about their priorities. Finding what they value turns a demand into a deal they can say yes to." },
+        { "text": "Have your own engineers quietly build it inside their service.", "why": "Changing another team's system without them breaks trust and leaves them owning code they never agreed to." }
+      ]
+    },
+    {
+      "question": "You want Sam, the CEO, to back payroll export as a paid add-on. Which case is most convincing?",
+      "options": [
+        { "text": "\"Several owners have told me they want this.\"", "why": "Vague and anecdotal. Sam cannot tell if it is three owners or three hundred." },
+        { "text": "A dashboard showing 4 in 10 owners export hours by hand.", "why": "Strong data, but numbers alone rarely move people. Without a story it is easy to nod and move on." },
+        { "text": "The 4-in-10 number, plus Rosa's story of losing a Sunday evening a month to retyping hours.", "correct": true, "why": "Data shows the size of the problem; a real customer story makes it felt. Together they build credibility." }
+      ]
+    },
+    {
+      "question": "Friday you present a pricing change to Priya, Marco and Sam. Marco hates surprises and tends to push back in meetings. What do you do?",
+      "options": [
+        { "text": "Present it Friday and handle his objections live.", "why": "Objections in front of a room harden into positions. People defend what they said in public." },
+        { "text": "Leave Marco out of the meeting.", "why": "He is a key stakeholder. Leaving him out guarantees a worse fight later." },
+        { "text": "Walk Marco through it one-on-one on Wednesday and adjust for his concerns.", "correct": true, "why": "That is pre-wiring. His concern gets handled cheaply, and Friday becomes a confirmation, not a debate." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A PM leads through <b>influence without authority</b>: trust gets lasting help, rank gets compliance once.",
+    "Find each person's <b>currencies</b>, what they value, and offer a fair trade.",
+    "Build <b>credibility</b> with data and a real customer story together.",
+    "<b>Pre-wire</b> decisions: talk to each key person before the meeting so the meeting confirms rather than debates.",
+    "Escalation is a last resort. Use it after a real conversation fails, and tell the other person first."
+  ]
+}

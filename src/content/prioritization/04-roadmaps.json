@@ -1,0 +1,331 @@
+{
+  "id": "roadmaps",
+  "title": "Roadmaps that communicate, not promise",
+  "summary": "Why a timeline of features turns into broken promises, and how now-next-later and outcome-based roadmaps tell people where you are going without lying about dates.",
+  "minutes": 10,
+  "level": "beginner",
+  "youWillLearn": [
+    "Why a roadmap is a <b>communication tool</b>, not a delivery schedule",
+    "Janna Bastow's <b>now / next / later</b> format",
+    "How an <b>outcome-based roadmap</b> names problems instead of features",
+    "Why different audiences need different views of the same plan"
+  ],
+  "glossary": {
+    "roadmap": "A shared picture of where the product is heading and in what order, used to align people.",
+    "timeline roadmap": "A roadmap that puts each feature on a calendar, usually as bars across months.",
+    "now / next / later": "A roadmap format with three columns instead of dates: what we are doing, what comes after, and what we believe matters further out.",
+    "outcome-based roadmap": "A roadmap whose items are problems to solve or results to reach, not features to ship.",
+    "theme": "A group of related problems on a roadmap, such as \"faster rota building\"."
+  },
+  "metrics": [
+    { "id": "dated", "label": "Dated items", "icon": "calendar" },
+    { "id": "slipped", "label": "Slipped", "icon": "alert" }
+  ],
+  "steps": [
+    {
+      "title": "The roadmap you inherited",
+      "chapter": "setup",
+      "body": [
+        "Shiftly's <span class=\"term\">Roadmap</span> (the plan of what comes next) is a <span class=\"term\">timeline roadmap</span>: nine features, each a bar on a month. You inherited it.",
+        "Lena (engineering lead) plans from it, Priya (Head of Product, your manager) shows it to leadership, and Marco (sales lead) shows it to prospects."
+      ],
+      "metrics": {
+        "dated": 9,
+        "slipped": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "caption": "One roadmap, read by your team, your manager and sales.",
+        "nodes": [
+          { "id": "you", "x": 2.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "roadmap", "x": 6.0, "y": 4.0, "label": "Roadmap", "icon": "calendar", "kind": "data" },
+          { "id": "marco", "x": 6.0, "y": 0.5, "label": "Marco", "icon": "handshake", "kind": "external" },
+          { "id": "priya", "x": 10.0, "y": 4.0, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" },
+          { "id": "lena", "x": 6.0, "y": 7.5, "label": "Lena", "icon": "code", "kind": "server" }
+        ],
+        "edges": [
+          { "from": "you", "to": "roadmap", "packet": { "kind": "job", "speed": "slow" } },
+          { "from": "roadmap", "to": "marco" },
+          { "from": "roadmap", "to": "priya" },
+          { "from": "roadmap", "to": "lena" }
+        ]
+      }
+    },
+    {
+      "title": "Every date became a promise",
+      "chapter": "problem",
+      "body": [
+        "Three months in, five of the nine bars have slipped. Nobody was lazy: discovery changed two features, and a payroll edge case ate three weeks.",
+        "But Marco had told prospects \"March\", and Priya had told leadership the same. Each slip now needs an apology, and trust in the whole Roadmap drops."
+      ],
+      "changes": [
+        "~ Roadmap error: dates missed",
+        "~ Marco and Priya warn: they passed the dates on",
+        "~ Slipped 0 → 5"
+      ],
+      "metrics": {
+        "slipped": { "value": 5, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Missed dates flow out to everyone who repeated them.",
+        "nodes": [
+          { "id": "roadmap", "status": "error", "pill": { "text": "5 slipped", "tone": "bad" } },
+          { "id": "marco", "status": "warn" },
+          { "id": "priya", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "roadmap>marco", "status": "error", "packet": { "kind": "error" } },
+          { "id": "roadmap>priya", "status": "error", "packet": { "kind": "error" } }
+        ]
+      }
+    },
+    {
+      "title": "A roadmap is a message, not a contract",
+      "chapter": "idea",
+      "body": [
+        "A roadmap's job is to tell people <b>where we are going and why, in what order</b>, so they can plan and push back. It is not a release schedule.",
+        "Certainty falls with distance. This month's work is well understood; work six months out is a guess. A calendar draws both with the same confident bars."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: a roadmap is a project plan, so add dates and dependencies and track variance. PM instinct: it is a message to people. Show direction and confidence; keep delivery dates in the team's own planning."
+      },
+      "changes": [
+        "~ Roadmap active: its job is to communicate",
+        "~ Marco and Priya back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The Roadmap carries direction and reasons out to people.",
+        "nodes": [
+          { "id": "roadmap", "status": "active", "pill": null },
+          { "id": "marco", "status": "normal" },
+          { "id": "priya", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "roadmap>marco", "status": "normal", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "roadmap>priya", "status": "normal", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "roadmap>lena", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Now, next, later: three columns, no dates",
+      "chapter": "how",
+      "body": [
+        "We zoom inside the Roadmap. Janna Bastow, co-founder of ProdPad, popularized <span class=\"term\">now / next / later</span>. Now: in progress, well understood. Next: being shaped. Later: problems we believe matter, still fuzzy.",
+        "Each column is less certain than the one before, and the format says so plainly. Only Now items carry dates."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "It is like a weather forecast. Tomorrow is specific, next week is a trend, next month is a season. Nobody calls a forecast a lie for being vaguer further out."
+      },
+      "changes": [
+        "− You, Marco, Priya and Lena: we zoom inside the Roadmap",
+        "+ Now, Next and Later: the roadmap's three columns",
+        "~ Dated items 9 → 2: only Now has dates",
+        "~ Slipped 5 → 0: a fresh start"
+      ],
+      "metrics": {
+        "dated": { "value": 2, "tone": "good" },
+        "slipped": { "value": 0, "tone": "good" }
+      },
+      "scene": {
+        "caption": "Three columns, from sure to fuzzy, with no calendar.",
+        "zones": [
+          { "id": "zone", "x": 0.6, "y": 2.2, "w": 10.8, "h": 3.4, "label": "Roadmap" }
+        ],
+        "nodes": [
+          { "id": "now", "x": 2.2, "y": 3.8, "label": "Now", "icon": "check", "kind": "data", "shape": "tile", "status": "ok", "pill": "2 items" },
+          { "id": "next", "x": 6.0, "y": 3.8, "label": "Next", "icon": "pencil", "kind": "data", "shape": "tile", "pill": "3 items" },
+          { "id": "later", "x": 9.8, "y": 3.8, "label": "Later", "icon": "search", "kind": "data", "shape": "tile", "status": "dim", "pill": "4 items" }
+        ],
+        "edges": [
+          { "from": "later", "to": "next", "style": "dashed" },
+          { "from": "next", "to": "now", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Rows are problems, not features",
+      "chapter": "how",
+      "body": [
+        "Next, change what each item says. An <span class=\"term\">outcome-based roadmap</span> lists problems and results: \"owners build the rota in under an hour\", not \"AI auto-scheduling\".",
+        "That leaves room for the trio to find the best solution, and it does not break when discovery changes the feature. (Foundations covered outcomes; this is where they live.)"
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Group related problems into a <span class=\"term\">theme</span>, like \"faster rota building\". Themes are what leadership and sales remember."
+      },
+      "changes": [
+        "~ Now, Next and Later: items rewritten as problems",
+        "~ Next active: room to find the solution",
+        "~ Later back in focus"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Each column now holds problems to solve, not features to ship.",
+        "nodes": [
+          { "id": "now", "pill": "2 problems" },
+          { "id": "next", "status": "active", "pill": "3 problems" },
+          { "id": "later", "status": "normal", "pill": "4 problems" }
+        ]
+      }
+    },
+    {
+      "title": "One plan, four views",
+      "chapter": "how",
+      "body": [
+        "We zoom back out. One source, cut for each reader. Lena's team sees Now in detail. Priya sees outcomes and bets. Marco sees themes he can safely repeat.",
+        "The Cafés (all 1,200 customers) see a short public version: the problems you are working on, never dates for Later."
+      ],
+      "changes": [
+        "− Now, Next and Later: we zoom back out",
+        "+ Roadmap, Lena, Priya and Marco back on the map",
+        "+ Cafés: all 1,200 customers, see a public view"
+      ],
+      "scene": {
+        "caption": "One Roadmap, a different cut for each audience.",
+        "nodes": [
+          { "id": "roadmap", "x": 6.0, "y": 4.0, "label": "Roadmap", "icon": "calendar", "kind": "data", "status": "active" },
+          { "id": "marco", "x": 6.0, "y": 0.5, "label": "Marco", "icon": "handshake", "kind": "external" },
+          { "id": "priya", "x": 10.0, "y": 4.0, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" },
+          { "id": "lena", "x": 6.0, "y": 7.5, "label": "Lena", "icon": "code", "kind": "server" },
+          { "id": "cafes", "x": 2.0, "y": 4.0, "label": "Cafés", "icon": "users", "kind": "person", "shape": "crowd" }
+        ],
+        "edges": [
+          { "from": "roadmap", "to": "lena", "label": "detail", "packet": { "kind": "job" } },
+          { "from": "roadmap", "to": "priya", "packet": { "kind": "response", "speed": "slow" } },
+          { "from": "roadmap", "to": "marco", "label": "themes", "packet": { "kind": "response", "speed": "slow" } },
+          { "from": "roadmap", "to": "cafes", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Shiftly's roadmap, sales view",
+      "chapter": "example",
+      "body": [
+        "Here is the version Marco gets. Every line is a problem a café owner would recognize. Only Now has a time frame, and the footer tells him what he may promise.",
+        "Same plan Lena sees, minus the detail and the guesses that would turn into promises."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "roadmap-sales-view.md",
+        "code": "Shiftly roadmap (sales view), updated monthly\n\nNOW (this quarter)\n  Owners find copy-last-week in one tap\n  Owners export hours to their payroll\n    provider without retyping\nNEXT (being shaped)\n  Fewer shift swaps handled by text\n  Chains manage many cafés from one login\nLATER (we believe it matters)\n  Owners build the rota in under an hour\n  Staff pick up open shifts themselves\n\nSafe to tell prospects: the problems above.\nNot safe: dates for Next or Later, or\nspecific features. Ask PM first.",
+        "caption": "Problems, not features; time frames only where you are sure."
+      },
+      "changes": [
+        "~ Marco active: his view of the Roadmap",
+        "~ Lena, Priya and Cafés dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Marco's view: themes he can repeat without making promises.",
+        "nodes": [
+          { "id": "roadmap", "status": "normal" },
+          { "id": "marco", "status": "active" },
+          { "id": "lena", "status": "dim" },
+          { "id": "priya", "status": "dim" },
+          { "id": "cafes", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "roadmap>lena", "status": "dim", "packet": false },
+          { "id": "roadmap>priya", "status": "dim", "packet": false },
+          { "id": "roadmap>cafes", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Some dates are real",
+      "chapter": "watch-out",
+      "body": [
+        "No-dates is not no-accountability. Some dates are real: Bean & Co choosing a vendor, a new labor law, a trade show. Put those on the Roadmap, with how sure you are.",
+        "The other trap is a roadmap nobody updates. Review it monthly, and tell people what moved and why before they discover it."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Hiding behind \"we don't do dates\" loses trust as fast as missed dates do. Give a date when the business truly needs one, and give it with a confidence level."
+      },
+      "changes": [
+        "~ Priya active: she needs real dates for the board",
+        "~ Marco back to normal",
+        "~ Dated items 2 → 3: one real deadline added"
+      ],
+      "metrics": {
+        "dated": 3
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "A real deadline goes on the Roadmap, with its confidence.",
+        "nodes": [
+          { "id": "marco", "status": "normal" },
+          { "id": "priya", "status": "active" }
+        ],
+        "edges": [
+          { "id": "roadmap>priya", "status": "normal", "packet": { "kind": "secret" } }
+        ]
+      }
+    },
+    {
+      "title": "Recap: direction, not delivery dates",
+      "chapter": "recap",
+      "body": [
+        "A roadmap communicates direction and order; it is not a schedule. Now / next / later shows falling certainty without fake dates, and outcome items survive discovery.",
+        "Cut one plan into views for each audience, date only what is truly fixed, and update it before people find out on their own."
+      ],
+      "changes": [
+        "~ Everyone back in focus",
+        "~ Roadmap ok: trusted again"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "One trusted Roadmap, a clear view for each reader.",
+        "nodes": [
+          { "id": "roadmap", "status": "ok" },
+          { "id": "priya", "status": "normal" },
+          { "id": "lena", "status": "normal" },
+          { "id": "cafes", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "roadmap>lena", "status": "normal", "packet": { "kind": "job", "speed": "slow" } },
+          { "id": "roadmap>priya", "packet": { "kind": "response", "speed": "slow" } },
+          { "id": "roadmap>cafes", "status": "normal", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "A prospect asks Marco when AI auto-scheduling will ship. It sits in Later on your roadmap. What should Marco say?",
+      "options": [
+        { "text": "\"Probably by summer.\" A rough date keeps the deal warm.", "why": "A rough date becomes a promise the moment the prospect hears it. Later items are not understood well enough to date." },
+        { "text": "\"Faster rota building is a problem we're committed to; we can't give a date yet. What would it change for you?\"", "correct": true, "why": "He shares the direction honestly, makes no promise, and learns something useful about the prospect's need." },
+        { "text": "\"It's not on our roadmap.\"", "why": "That is not true, and it may lose the deal for no reason. The theme is on the roadmap; only the date is not." }
+      ]
+    },
+    {
+      "question": "Discovery shows that owners do not want AI to build the rota, but they want a faster way to fill gaps. Your roadmap item says \"Owners build the rota in under an hour\". What changes?",
+      "options": [
+        { "text": "Rewrite the whole roadmap and announce a change of strategy.", "why": "The outcome did not change, only the solution. Overreacting signals chaos." },
+        { "text": "Nothing on the roadmap: the outcome still stands. The trio picks a new solution.", "correct": true, "why": "This is why outcome-based items exist: they survive discovery, because they name the problem, not the feature." },
+        { "text": "Keep building the AI version, since it is what the roadmap promised.", "why": "The roadmap promised a result, not a feature. Building what owners do not want misses the result." }
+      ]
+    },
+    {
+      "question": "Priya needs to tell the board when multi-café accounts will be ready, because a 30-café prospect depends on it. Your team uses now / next / later. What do you do?",
+      "options": [
+        { "text": "Refuse: the team does not do dates.", "why": "Some dates are real business needs. Refusing them loses trust as fast as missing them." },
+        { "text": "Give the earliest date Lena thinks is possible.", "why": "The best case becomes the promise, and the slip becomes the story. Give a range with how sure you are." },
+        { "text": "Work out a date range with Lena, share it with a confidence level, and update it as you learn.", "correct": true, "why": "A real deadline deserves a real answer: a range, a confidence level, and early warning if it moves." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "A <b>roadmap</b> communicates direction and order. It is not a delivery schedule.",
+    "<b>Now / next / later</b> (Janna Bastow) shows falling certainty without inventing dates for far-off work.",
+    "<b>Outcome-based</b> items name problems, not features, so they survive what discovery teaches you.",
+    "One plan, different views: detail for the team, outcomes for leadership, themes for sales, problems for customers.",
+    "Date only what is truly fixed, give it a confidence level, and tell people when things move."
+  ]
+}

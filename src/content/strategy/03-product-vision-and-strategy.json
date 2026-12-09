@@ -1,0 +1,338 @@
+{
+  "id": "product-vision-and-strategy",
+  "title": "Product vision and strategy",
+  "summary": "Your first strategy draft is a wish list. Learn how vision, strategy and roadmap differ, and use Richard Rumelt's kernel to write a strategy that makes real choices.",
+  "minutes": 11,
+  "level": "beginner",
+  "youWillLearn": [
+    "How a <b>vision</b>, a <b>strategy</b> and a <b>roadmap</b> differ, and how they connect",
+    "Richard Rumelt's <b>kernel</b> of good strategy: diagnosis, guiding policy, coherent actions",
+    "How to spot <b>bad strategy</b>: fluff, goals posing as strategy, and laundry lists",
+    "Why a strategy that says no to nothing is not a strategy"
+  ],
+  "glossary": {
+    "product vision": "The future you want to create for your customers, described in a sentence or two and meant to hold for years.",
+    "product strategy": "Your plan for reaching the vision: the main obstacle, your chosen way past it, and what you will not do.",
+    "roadmap": "The order in which you plan to tackle problems and bets over the next few quarters.",
+    "kernel": "Richard Rumelt's three parts of any good strategy: a diagnosis, a guiding policy and coherent actions.",
+    "diagnosis": "A plain statement of what is really going on: the critical challenge you must get past.",
+    "guiding policy": "The overall approach you choose for the challenge, which also rules out other approaches.",
+    "coherent actions": "A few concrete steps that carry out the guiding policy and reinforce each other.",
+    "bad strategy": "Rumelt's term for plans that skip the hard choices: fluff, goals passed off as strategy, or long lists of priorities."
+  },
+  "metrics": [
+    { "id": "churn", "label": "Churn", "icon": "alert", "unit": "%/mo" },
+    { "id": "items", "label": "Roadmap items", "icon": "list" },
+    { "id": "noes", "label": "Said no to", "icon": "ban" }
+  ],
+  "steps": [
+    {
+      "title": "Priya asks for a one-page strategy",
+      "chapter": "setup",
+      "body": [
+        "Priya (Head of Product, your manager) asks each PM for a one-page strategy for the next year. You, the new PM, own the scheduling area.",
+        "Shiftly has a Backlog (the list of ideas and requests) and a Roadmap (the plan of what comes next). Churn sits at 4% of cafés a month."
+      ],
+      "metrics": {
+        "churn": 4,
+        "items": 6,
+        "noes": 0
+      },
+      "scene": {
+        "caption": "Priya's request lands with you; the backlog feeds the roadmap.",
+        "nodes": [
+          { "id": "priya", "x": 6.0, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral" },
+          { "id": "you", "x": 6.0, "y": 4.0, "label": "You", "icon": "id-card", "kind": "person" },
+          { "id": "roadmap", "x": 9.8, "y": 4.0, "label": "Roadmap", "icon": "calendar", "kind": "data" },
+          { "id": "backlog", "x": 9.8, "y": 7.4, "label": "Backlog", "icon": "list", "kind": "data" }
+        ],
+        "edges": [
+          { "from": "priya", "to": "you", "packet": { "kind": "request", "speed": "slow" } },
+          { "from": "backlog", "to": "roadmap", "packet": { "kind": "job", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Your first draft: a wish list",
+      "chapter": "problem",
+      "body": [
+        "Your draft says: \"Vision: be the number one scheduling platform. Strategy: grow 50%. Ship AI scheduling, payroll export, chain features, integrations and a new mobile app.\"",
+        "The roadmap swells to 14 items. Priya asks one question: \"What will you not do?\" You have no answer. Lena (your engineering lead) cannot tell which item matters most."
+      ],
+      "changes": [
+        "~ Backlog pours into the Roadmap",
+        "~ Roadmap items 6 → 14"
+      ],
+      "metrics": {
+        "items": { "value": 14, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Everything from the backlog goes onto the roadmap at once.",
+        "nodes": [
+          { "id": "roadmap", "status": "error" },
+          { "id": "backlog", "status": "active" }
+        ],
+        "edges": [
+          { "id": "backlog>roadmap", "status": "error", "packet": { "kind": "job", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Vision, strategy, roadmap: three layers",
+      "chapter": "idea",
+      "body": [
+        "A <span class=\"term\">product vision</span> is the destination: the future you want for customers, for years. A <span class=\"term\">product strategy</span> is how you will get there past the main obstacle, and what you will not do.",
+        "The <span class=\"term\">roadmap</span> is the order of bets for the next quarters. Each layer answers to the one before it."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Vision is the city you are driving to. Strategy is the route you pick, and the roads you rule out. The roadmap is the next few turns."
+      },
+      "changes": [
+        "− You and Backlog: we zoom into the strategy page",
+        "+ Vision: the future you want for cafés",
+        "+ Strategy: how you get there, and what you skip",
+        "~ Priya dimmed; Roadmap back to normal"
+      ],
+      "scene": {
+        "caption": "Vision feeds strategy, and strategy decides the roadmap.",
+        "nodes": [
+          { "id": "priya", "x": 6.0, "y": 0.6, "label": "Priya", "icon": "graduation-cap", "kind": "neutral", "status": "dim" },
+          { "id": "vision", "x": 2.2, "y": 4.0, "label": "Vision", "icon": "eye", "kind": "data" },
+          { "id": "strategy", "x": 6.0, "y": 4.0, "label": "Strategy", "icon": "file", "kind": "data" },
+          { "id": "roadmap", "x": 9.8, "y": 4.0, "label": "Roadmap", "icon": "calendar", "kind": "data" }
+        ],
+        "edges": [
+          { "from": "vision", "to": "strategy", "packet": { "kind": "response", "speed": "slow" } },
+          { "from": "strategy", "to": "roadmap", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "A vision describes a better week",
+      "chapter": "how",
+      "body": [
+        "A good vision is about the customer, not about Shiftly. It is vivid, lasts years and names no feature. \"Be number one\" fails all three.",
+        "You rewrite it: \"Every small café runs its week without a single text to the owner.\" Rosa can picture it. So can Lena's team."
+      ],
+      "changes": [
+        "~ Vision active: rewritten around the café's week",
+        "~ Strategy and Roadmap dimmed"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The vision is a picture of the customer's future, not of the product.",
+        "nodes": [
+          { "id": "vision", "status": "active" },
+          { "id": "strategy", "status": "dim" },
+          { "id": "roadmap", "status": "dim" }
+        ],
+        "edges": [
+          { "id": "strategy>roadmap", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Diagnosis: name the real challenge",
+      "chapter": "how",
+      "body": [
+        "Richard Rumelt (<em>Good Strategy Bad Strategy</em>) says every good strategy has a <span class=\"term\">kernel</span> of three parts. First, a <span class=\"term\">diagnosis</span>: what is really going on?",
+        "Analytics (Shiftly's usage data) shows it: cafés where under half the staff join the phone app in month one churn three times as often. Shiftly stays the owner's tool, easy to drop."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "A diagnosis is a root-cause analysis, like a good postmortem. Skip it and every action treats a symptom."
+      },
+      "changes": [
+        "+ Analytics: Shiftly's usage data and dashboards",
+        "~ Vision back to normal; Strategy active",
+        "~ Churn shown red: the challenge behind it"
+      ],
+      "metrics": {
+        "churn": { "value": 4, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Evidence from Analytics gives the strategy its diagnosis.",
+        "nodes": [
+          { "id": "vision", "status": "normal" },
+          { "id": "strategy", "status": "active" },
+          { "id": "analytics", "x": 6.0, "y": 7.4, "label": "Analytics", "icon": "chart", "kind": "data" }
+        ],
+        "edges": [
+          { "from": "analytics", "to": "strategy", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Guiding policy: choose a road, close others",
+      "chapter": "how",
+      "body": [
+        "Second, a <span class=\"term\">guiding policy</span>: your overall approach to the challenge. Yours: make Shiftly the app the <b>whole team</b> runs the week in, for small independent cafés.",
+        "A policy works by ruling things out. No chain-specific features this year. No AI rebuild beyond the small beta. No new mobile app."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: keep every option open and build something general. PM instinct: a strategy is a commitment, like an architecture choice. It is useful because of what it rules out."
+      },
+      "changes": [
+        "~ Analytics dimmed; Strategy pill: whole team",
+        "~ Said no to 0 → 3"
+      ],
+      "metrics": {
+        "noes": { "value": 3, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The guiding policy sets a direction and closes three doors.",
+        "nodes": [
+          { "id": "analytics", "status": "dim" },
+          { "id": "strategy", "pill": "whole team" }
+        ],
+        "edges": [
+          { "id": "analytics>strategy", "status": "dim", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Coherent actions: a few that add up",
+      "chapter": "how",
+      "body": [
+        "Third, <span class=\"term\">coherent actions</span>: a few steps that carry out the policy and reinforce each other. Staff invites during onboarding. Swap adoption from 31% to 60%. Payroll export as a simple hours file.",
+        "Each one pulls staff into the app. The roadmap drops from 14 items to 4, and Lena can see why each is there."
+      ],
+      "changes": [
+        "~ Strategy back to normal; Roadmap active",
+        "~ Roadmap items 14 → 4"
+      ],
+      "metrics": {
+        "items": { "value": 4, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The strategy now decides what reaches the roadmap.",
+        "nodes": [
+          { "id": "strategy", "status": "normal" },
+          { "id": "roadmap", "status": "active" }
+        ],
+        "edges": [
+          { "id": "strategy>roadmap", "status": "normal", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "The page you send Priya",
+      "chapter": "example",
+      "body": [
+        "Your second draft fits on one page. Each part points at the one before it, so anyone can trace a roadmap item back to the diagnosis.",
+        "Priya pushes on one line: is payroll export coherent, or a favor to sales? You show that best-fit cafés ask for it too. It stays."
+      ],
+      "code": {
+        "language": "text",
+        "filename": "scheduling-strategy-2027.md",
+        "code": "Vision: every small café runs its week without\n  a single text to the owner.\n\nDiagnosis: Shiftly is the owner's tool, not the\n  team's. Cafés with <50% staff on the app in month 1\n  churn 3x as often. Staff stay on texts.\n\nGuiding policy: make Shiftly the app the whole team\n  runs the week in, for small independent cafés.\n  Not this year: chain features, AI rebuild, new app.\n\nCoherent actions (next two quarters):\n  1. Invite staff during onboarding\n  2. Swap adoption 31% → 60%\n  3. Payroll export as an hours file\n  4. Keep the AI beta small; review at 3 weeks",
+        "caption": "Diagnosis, guiding policy, coherent actions: Rumelt's kernel on one page."
+      },
+      "changes": [
+        "~ Roadmap back to normal; Priya active",
+        "+ Arrow Strategy → Priya: the one-page strategy"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The one-page strategy goes up to Priya for challenge.",
+        "nodes": [
+          { "id": "roadmap", "status": "normal" },
+          { "id": "priya", "status": "active" }
+        ],
+        "edges": [
+          { "from": "strategy", "to": "priya", "packet": { "kind": "response" } }
+        ]
+      }
+    },
+    {
+      "title": "Smells of bad strategy",
+      "chapter": "watch-out",
+      "body": [
+        "Rumelt lists the smells of <span class=\"term\">bad strategy</span>. <b>Fluff</b>: big words, no content (\"best-in-class platform\"). <b>Goals posing as strategy</b>: \"grow 50%\" is a wish. <b>A laundry list</b>: 14 priorities. <b>Not facing the challenge</b>: no diagnosis at all.",
+        "Your first draft had all four."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Quick test: could the rival's PM sign your strategy unchanged? Does it say no to anything? If yes to the first or no to the second, it is a wish list."
+      },
+      "changes": [
+        "~ Strategy warn: checked against the four smells",
+        "~ Priya back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Hold every strategy draft up to the smells before you share it.",
+        "nodes": [
+          { "id": "strategy", "status": "warn" },
+          { "id": "priya", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "strategy>priya", "packet": false }
+        ]
+      }
+    },
+    {
+      "title": "Recap: diagnose, choose, act",
+      "chapter": "recap",
+      "body": [
+        "Vision is the destination, strategy is the route past the main obstacle, and the roadmap is the next few turns.",
+        "Rumelt's kernel keeps strategy honest: a diagnosis of the real challenge, a guiding policy that rules things out, and a few coherent actions that add up. If it says no to nothing, rewrite it."
+      ],
+      "changes": [
+        "~ Strategy ok: it passes the smell test",
+        "~ Analytics back in view: evidence keeps it honest"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Evidence feeds the strategy, the vision steers it, and the roadmap follows.",
+        "nodes": [
+          { "id": "strategy", "status": "ok" },
+          { "id": "analytics", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "analytics>strategy", "status": "normal", "packet": { "kind": "data", "speed": "slow" } }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "A teammate's strategy reads: \"Become the most loved scheduling app. Grow revenue 40%. Improve onboarding, add AI, launch chains, expand to Canada.\" What is the biggest problem?",
+      "options": [
+        { "text": "It has goals and a list of initiatives, but no diagnosis and no choices.", "correct": true, "why": "Goals and a laundry list are Rumelt's classic bad strategy. Without a named challenge, nothing ties the actions together." },
+        { "text": "The revenue target is too low.", "why": "The size of the goal is not the issue. A goal is not a strategy at any size." },
+        { "text": "It is too short. A strategy needs a full document with every feature planned.", "why": "Length does not make a strategy. One clear page beats twenty pages of features." }
+      ]
+    },
+    {
+      "question": "Marco asks for a chain-only reporting feature to close Bean & Co. Your strategy says \"small independent cafés; no chain features this year.\" What do you do?",
+      "options": [
+        { "text": "Build it quietly. One feature will not change the strategy.", "why": "Exceptions are how a guiding policy dies. Each one is small; together they rebuild the wish list." },
+        { "text": "Tell Marco it is off-strategy, and offer what fits: the hours file export may cover much of what they need.", "correct": true, "why": "The policy guides the answer, and you still look for a way to help that fits the strategy." },
+        { "text": "Rewrite the strategy to include chains, since the deal is big.", "why": "A strategy can change, but on new evidence and with Priya, not to win one deal." }
+      ]
+    },
+    {
+      "question": "Which line is the best <b>diagnosis</b> for Shiftly's strategy?",
+      "options": [
+        { "text": "\"We need to grow faster than the rival.\"", "why": "That is a goal. It does not say what is in the way." },
+        { "text": "\"We will ship AI scheduling and payroll export.\"", "why": "Those are actions. Without a diagnosis you cannot tell if they are the right ones." },
+        { "text": "\"Cafés where few staff use the app churn three times as often; Shiftly stays the owner's tool.\"", "correct": true, "why": "It names the critical challenge, backed by evidence, so a guiding policy can answer it." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "<b>Vision</b> is the destination for the customer, <b>strategy</b> is the route past the main obstacle, <b>roadmap</b> is the next few turns.",
+    "Richard Rumelt's <b>kernel</b>: a diagnosis of the real challenge, a guiding policy, and a few coherent actions.",
+    "A guiding policy is useful because of what it <b>rules out</b>. Write down what you will not do.",
+    "Bad strategy smells: fluff, goals posing as strategy, laundry lists, and no diagnosis.",
+    "If a rival's PM could sign your strategy unchanged, it is not a strategy yet."
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "id": "ai-ux-and-trust",
+  "title": "Designing AI people can trust",
+  "summary": "Some owners publish AI drafts without reading them; others quit after one bad draft. You and Omar redesign the screen so trust matches how good the drafts really are.",
+  "minutes": 10,
+  "level": "intermediate",
+  "youWillLearn": [
+    "Why the goal is <b>calibrated trust</b>, not maximum trust",
+    "How to show a <b>draft, not a decision</b>, with reasons and flags",
+    "Why cheap edits, undo and feedback buttons make AI features better over time",
+    "How to set expectations and avoid <b>over-reliance</b>"
+  ],
+  "glossary": {
+    "calibrated trust": "Trusting a tool exactly as much as it deserves: checking where it is often wrong, relying on it where it is usually right.",
+    "implicit feedback": "What users show by their actions, like edits and undos, rather than by rating something.",
+    "over-reliance": "Accepting a tool's output without checking it, because it is usually right, so its rare mistakes slip through."
+  },
+  "metrics": [
+    { "id": "kept", "label": "Drafts kept", "icon": "check", "unit": "%" },
+    { "id": "wrong", "label": "Wrong shifts", "icon": "alert", "unit": "/ week" }
+  ],
+  "steps": [
+    {
+      "title": "The first beta screen",
+      "chapter": "setup",
+      "body": [
+        "For the beta, Omar (the product designer on your team) built a quick screen. Rosa (a café owner) clicks Suggest a rota, the AI Model (the language model) writes a Draft Rota, and a big green Publish button sends it to staff.",
+        "Theo (a barista at Rosa's) gets his shifts on his phone. You, the PM, read the beta numbers."
+      ],
+      "metrics": {
+        "kept": 36,
+        "wrong": 6
+      },
+      "scene": {
+        "caption": "The model writes a draft; one click sends it from Rosa to Theo.",
+        "nodes": [
+          { "id": "model", "x": 4.8, "y": 0.4, "label": "AI Model", "icon": "sparkle", "kind": "ai" },
+          { "id": "rosa", "x": 1.0, "y": 3.6, "label": "Rosa", "icon": "user", "kind": "person" },
+          { "id": "draft", "x": 4.8, "y": 3.6, "label": "Draft Rota", "icon": "file", "kind": "data", "shape": "stack" },
+          { "id": "theo", "x": 8.6, "y": 3.6, "label": "Theo", "icon": "phone", "kind": "person" },
+          { "id": "omar", "x": 4.8, "y": 7.2, "label": "Omar", "icon": "pencil", "kind": "client" },
+          { "id": "you", "x": 1.0, "y": 7.2, "label": "You", "icon": "id-card", "kind": "person" }
+        ],
+        "edges": [
+          { "from": "model", "to": "draft", "packet": { "kind": "response" } },
+          { "from": "rosa", "to": "draft", "packet": { "kind": "request" } },
+          { "from": "draft", "to": "theo", "label": "publish", "packet": { "kind": "response" } },
+          { "from": "you", "to": "omar" }
+        ]
+      }
+    },
+    {
+      "title": "Trusted too much, and too little",
+      "chapter": "problem",
+      "body": [
+        "The beta data shows two failures. Some owners press Publish without reading. Six wrong shifts a week reach staff, and Theo turns up on his day off.",
+        "Other owners got one bad draft and never clicked it again. Only 36% of drafts are kept, barely above the one-in-three line where the beta stops."
+      ],
+      "changes": [
+        "~ Theo error: a wrong shift reached his phone",
+        "~ Rosa warn: published without reading",
+        "~ Drafts kept and Wrong shifts turn red"
+      ],
+      "metrics": {
+        "kept": { "value": 36, "tone": "bad" },
+        "wrong": { "value": 6, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Mistakes flow straight through the draft to staff.",
+        "nodes": [
+          { "id": "theo", "status": "error" },
+          { "id": "rosa", "status": "warn" }
+        ],
+        "edges": [
+          { "id": "draft>theo", "status": "error", "packet": { "kind": "error", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Show a draft, not a decision",
+      "chapter": "idea",
+      "body": [
+        "The goal is not maximum trust. It is <span class=\"term\">calibrated trust</span>: owners trust drafts as much as they deserve, about 85% of the time, and check the rest.",
+        "So the screen must say \"draft\" everywhere. AI-written shifts look different from Rosa's own, and Publish comes after review, not instead of it."
+      ],
+      "callout": {
+        "type": "analogy",
+        "text": "Think of a new assistant manager leaving a rota on Rosa's desk with sticky notes on the shifts they were unsure about. Rosa reads it, fixes two things and signs it. That is the experience to design."
+      },
+      "changes": [
+        "~ Draft Rota active: it is clearly a draft now",
+        "~ Theo dimmed; publish arrow dashed until review",
+        "~ Rosa back to normal"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "The draft stops at Rosa; publishing waits for her review.",
+        "nodes": [
+          { "id": "draft", "status": "active" },
+          { "id": "theo", "status": "dim" },
+          { "id": "rosa", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "draft>theo", "style": "dashed", "status": "dim", "packet": false },
+          { "id": "rosa>draft", "arrow": "both", "packet": { "kind": "request", "direction": "both" } }
+        ]
+      }
+    },
+    {
+      "title": "Explain shifts, flag the doubtful ones",
+      "chapter": "how",
+      "body": [
+        "Omar adds a short reason to each AI shift: \"Theo: worked 3 of the last 4 Tuesdays.\" Rules the code can check become flags: \"Check: Sunday close has no keyholder.\"",
+        "Now Rosa knows where to look. She checks the flags first instead of rereading 60 shifts. Wrong shifts drop from six a week to two."
+      ],
+      "callout": {
+        "type": "engineer",
+        "title": "Engineer instinct vs PM instinct",
+        "text": "Engineer instinct: show a confidence score, \"87% sure\". A model's own confidence is often poorly calibrated, and owners cannot act on a number. PM instinct: show the specific reason and the specific thing to check."
+      },
+      "changes": [
+        "~ Omar active: reasons and flags on the draft",
+        "+ Arrow Omar → Draft Rota",
+        "~ Wrong shifts 6 → 2 a week"
+      ],
+      "metrics": {
+        "wrong": { "value": 2, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Omar's reasons and flags point Rosa at what to check.",
+        "nodes": [
+          { "id": "omar", "status": "active" },
+          { "id": "draft", "status": "normal" }
+        ],
+        "edges": [
+          { "from": "omar", "to": "draft", "packet": { "kind": "job" } }
+        ]
+      }
+    },
+    {
+      "title": "Make edits and undo cheap",
+      "chapter": "how",
+      "body": [
+        "When a draft is 85% right, fixing the rest must be faster than starting over. Rosa drags a shift to swap people, asks to redo Sunday only, and undoes any change.",
+        "Nothing reaches staff until she publishes. Cheap fixes turn a flawed draft into a kept one: drafts kept rise to 52%."
+      ],
+      "changes": [
+        "~ Rosa active: drag, redo one day, undo",
+        "~ Omar back to normal",
+        "~ Drafts kept 36% → 52%"
+      ],
+      "metrics": {
+        "kept": { "value": 52, "tone": "warn" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Rosa and the draft go back and forth until it is right.",
+        "nodes": [
+          { "id": "rosa", "status": "active" },
+          { "id": "omar", "status": "normal" }
+        ],
+        "edges": [
+          { "id": "omar>draft", "packet": false },
+          { "id": "rosa>draft", "packet": { "kind": "request", "direction": "both", "speed": "fast" } }
+        ]
+      }
+    },
+    {
+      "title": "Feedback buttons that teach you",
+      "chapter": "how",
+      "body": [
+        "Each draft gets a thumbs up and down, with quick reasons: wrong availability, unfair hours, other. Most owners never tap it, so you also log edits as <span class=\"term\">implicit feedback</span>: every moved shift is a small vote.",
+        "Both flow to you. Bad drafts become new hard cases in the eval's test set."
+      ],
+      "callout": {
+        "type": "tip",
+        "text": "Ask for feedback at the moment of the mistake, with one tap and preset reasons. A long form after the fact gets ignored."
+      },
+      "changes": [
+        "+ Arrow Rosa → You: ratings and edits",
+        "~ Rosa back to normal; You active"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Every rating and edit flows back to you as evidence.",
+        "nodes": [
+          { "id": "rosa", "status": "normal" },
+          { "id": "you", "status": "active" }
+        ],
+        "edges": [
+          { "id": "rosa>draft", "packet": { "kind": "request", "direction": "both" } },
+          { "from": "rosa", "to": "you", "packet": { "kind": "data" } }
+        ]
+      }
+    },
+    {
+      "title": "Set expectations before the first draft",
+      "chapter": "how",
+      "body": [
+        "Owners who quit after one bad draft expected perfection. So the first time, the screen says what drafts use (the last 8 weeks and staff availability), what they miss (holidays you have not entered), and that a \"Beta\" draft needs a check.",
+        "Owners who know the limits forgive them. Drafts kept rise to 61%."
+      ],
+      "changes": [
+        "~ Drafts kept 52% → 61%",
+        "~ Draft Rota active: now with a first-run message",
+        "~ You back to normal"
+      ],
+      "metrics": {
+        "kept": { "value": 61, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "The draft now arrives with honest expectations attached.",
+        "nodes": [
+          { "id": "draft", "status": "active" },
+          { "id": "you", "status": "normal" }
+        ]
+      }
+    },
+    {
+      "title": "Omar's spec for the draft screen",
+      "chapter": "example",
+      "body": [
+        "You and Omar write the trust rules down, so the next AI feature, the availability reader, starts from them. Theo's phone gets only reviewed shifts now.",
+        "Each rule answers one question: does the owner know what to check, and can they fix it fast?"
+      ],
+      "code": {
+        "language": "text",
+        "filename": "draft-screen-trust-rules.md",
+        "code": "AI draft rota: trust rules for the screen\n\n1. Label: \"Draft (beta)\" on the page and each AI shift.\n2. Reason on every AI shift, one line, from real data.\n3. Flags for rule problems; Publish disabled until\n   each flag is fixed or dismissed.\n4. Edits: drag to swap, \"Redo this day\", full undo.\n5. Feedback: thumbs + 3 preset reasons; log edits.\n6. First run: what drafts use, what they miss.\n7. Never: confidence percentages, auto-publish,\n   \"Accept all and publish\" in one tap.",
+        "caption": "Seven rules, each tied to over-trust or under-trust."
+      },
+      "changes": [
+        "~ Theo back in focus; publish arrow solid again",
+        "~ Draft Rota ok: reviewed before it goes out"
+      ],
+      "scene": {
+        "extends": "previous",
+        "caption": "Only reviewed drafts reach Theo.",
+        "nodes": [
+          { "id": "theo", "status": "normal" },
+          { "id": "draft", "status": "ok" }
+        ],
+        "edges": [
+          { "id": "draft>theo", "style": "solid", "status": "normal", "packet": { "kind": "response", "speed": "slow" } }
+        ]
+      }
+    },
+    {
+      "title": "Good drafts make careless owners",
+      "chapter": "watch-out",
+      "body": [
+        "As drafts improve, owners stop reading them. This <span class=\"term\">over-reliance</span> is the quiet failure: review turns into a rubber stamp, and the rare mistake reaches staff again.",
+        "Keep the check meaningful. Show what changed from last week, keep flags impossible to skip, and resist pressure for a one-tap \"accept and publish\"."
+      ],
+      "callout": {
+        "type": "warn",
+        "text": "Better accuracy does not mean less design work. The better the tool, the less people check it, so the remaining mistakes need to be the easiest ones to see."
+      },
+      "changes": [
+        "~ Rosa warn: skimming instead of checking",
+        "~ Wrong shifts 2 → 3 a week"
+      ],
+      "metrics": {
+        "wrong": { "value": 3, "tone": "bad" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Fewer mistakes, but each one is more likely to slip past Rosa.",
+        "nodes": [
+          { "id": "rosa", "status": "warn" },
+          { "id": "draft", "status": "normal" }
+        ]
+      }
+    },
+    {
+      "title": "Recap: design for calibrated trust",
+      "chapter": "recap",
+      "body": [
+        "Show a draft, not a decision. Give reasons and flags so owners know where to look, make edits and undo cheap, and collect feedback from taps and edits.",
+        "Set honest expectations up front, and keep the check meaningful as quality rises, so trust always matches the truth."
+      ],
+      "changes": [
+        "~ Rosa back to normal",
+        "~ Wrong shifts 3 → 1 a week: flags stay unskippable"
+      ],
+      "metrics": {
+        "wrong": { "value": 1, "tone": "good" }
+      },
+      "scene": {
+        "extends": "previous",
+        "caption": "Draft in, review by Rosa, reviewed rota out, feedback back to you.",
+        "nodes": [
+          { "id": "rosa", "status": "normal" }
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Lena offers to show \"92% confident\" on each draft, using the model's own estimate. What do you prefer?",
+      "options": [
+        { "text": "Ship it. Numbers build trust.", "why": "A model's self-reported confidence is often poorly calibrated, and owners cannot act on it. It builds trust, but not calibrated trust." },
+        { "text": "A specific reason per shift, and flags on the shifts that break a checkable rule.", "correct": true, "why": "Reasons and flags tell Rosa exactly where to look and why, which is what makes her review fast and useful." },
+        { "text": "Nothing at all, to keep the screen clean.", "why": "With no cues, owners either read every shift or none. Both break trust in different ways." }
+      ]
+    },
+    {
+      "question": "Analytics shows that owners who get one bad first draft rarely try again. What is the best first fix?",
+      "options": [
+        { "text": "Set expectations at first use: what drafts use, what they miss, and that they are a starting point.", "correct": true, "why": "People who expect a draft forgive a flaw; people who expect perfection quit. Expectations are cheap to set and act on day one." },
+        { "text": "Hide the beta from new owners until quality reaches 100%.", "why": "Quality will not reach 100%. Waiting removes the learning without fixing the trust problem." },
+        { "text": "Send a survey asking why they stopped.", "why": "Useful later, but you already have a likely cause and a cheap fix to test." }
+      ]
+    },
+    {
+      "question": "Marco says beta owners love the drafts and asks for an \"Accept all and publish\" button to save a click. Drafts are now 90% usable. What do you do?",
+      "options": [
+        { "text": "Add it. 90% is high enough.", "why": "At 90%, a café of 60 shifts still has about six to fix. A one-tap publish sends them to staff unchecked." },
+        { "text": "Add it, but only for Marco's biggest prospects.", "why": "Bigger cafés have more shifts and more staff to let down. The risk grows with the size." },
+        { "text": "Keep review required; speed it up by showing only what changed and the flags.", "correct": true, "why": "This saves owners time without removing the check. Higher accuracy makes over-reliance more likely, not less." }
+      ]
+    }
+  ],
+  "takeaways": [
+    "Aim for <b>calibrated trust</b>: people trust the AI as much as it deserves and check the rest.",
+    "Show a <b>draft, not a decision</b>. Label AI output clearly and put publishing after review.",
+    "Give a reason per item and flag what code can check. Skip model confidence percentages.",
+    "Make edits, partial redo and undo cheap, and treat edits as <b>implicit feedback</b> alongside thumbs up and down.",
+    "As quality rises, <b>over-reliance</b> rises too. Keep the human check fast and impossible to skip."
+  ]
+}

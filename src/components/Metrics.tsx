@@ -3,6 +3,7 @@ import type { MetricDef, Tone } from '../../shared/schema.js';
 import { parseChange } from '../../shared/schema.js';
 import { UiIcon } from './UiIcon';
 import { Rich } from './Rich';
+import { locale, t } from '../i18n';
 
 export type MetricState = { def: MetricDef; value: number | string | null; tone: Tone; changed: boolean };
 
@@ -11,7 +12,7 @@ const decimals = (v: number) => {
   const i = s.indexOf('.');
   return i < 0 ? 0 : Math.min(3, s.length - i - 1);
 };
-const fmt = (v: number, d: number) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (v: number, d: number) => v.toLocaleString(locale, { minimumFractionDigits: d, maximumFractionDigits: d });
 
 /** A number that glides from its previous value to the new one. */
 function useCountUp(target: number | string | null, reduced: boolean) {
@@ -43,7 +44,7 @@ function Tile({ m, reduced, stepKey }: { m: MetricState; reduced: boolean; stepK
   const d = typeof m.value === 'number' ? decimals(m.value) : 0;
   const text = shown === null ? '–' : typeof shown === 'number' ? fmt(shown, d) : shown;
   const unit = m.def.unit;
-  const finalText = m.value === null ? 'not measured yet' : `${typeof m.value === 'number' ? fmt(m.value, d) : m.value}${unit ? ` ${unit}` : ''}`;
+  const finalText = m.value === null ? t('met.none') : `${typeof m.value === 'number' ? fmt(m.value, d) : m.value}${unit ? ` ${unit}` : ''}`;
   return (
     <li className={`metric tone-${m.value === null ? 'none' : m.tone}${m.changed ? ' changed' : ''}`} key={m.changed ? `c${stepKey}` : 'same'} aria-label={`${m.def.label}: ${finalText}`}>
       <span className="metric-label" aria-hidden="true">
@@ -62,7 +63,7 @@ function Tile({ m, reduced, stepKey }: { m: MetricState; reduced: boolean; stepK
 export function MetricTiles({ metrics, reduced, stepKey }: { metrics: MetricState[]; reduced: boolean; stepKey: number }) {
   if (!metrics.length) return null;
   return (
-    <ul className="metric-row" aria-label="Numbers in this step" style={{ ['--n' as string]: metrics.length }}>
+    <ul className="metric-row" aria-label={t('met.row')} style={{ ['--n' as string]: metrics.length }}>
       {metrics.map((m) => (
         <Tile key={m.def.id} m={m} reduced={reduced} stepKey={stepKey} />
       ))}
@@ -70,14 +71,14 @@ export function MetricTiles({ metrics, reduced, stepKey }: { metrics: MetricStat
   );
 }
 
-const OP_LABEL = { '+': 'Added', '~': 'Changed', '-': 'Removed' } as const;
+const OP_LABEL = { '+': t('chg.add'), '~': t('chg.mod'), '-': t('chg.del') } as const;
 
 /** "What changed" since the previous step: + added, ~ changed, − removed. */
 export function ChangeList({ changes }: { changes?: string[] }) {
   if (!changes?.length) return null;
   return (
-    <section className="changes" aria-label="What changed since the previous step">
-      <p className="changes-title">What changed</p>
+    <section className="changes" aria-label={t('chg.aria')}>
+      <p className="changes-title">{t('chg.title')}</p>
       <ul>
         {changes.map((c, i) => {
           const p = parseChange(c) ?? { op: '~' as const, text: c };

@@ -19,13 +19,22 @@ export interface ModuleEntry extends ModuleMeta {
   lessons: LessonMeta[];
 }
 
-const moduleFiles = import.meta.glob<ModuleMeta>('./content/*/module.json', { eager: true, import: 'default' });
-const metaFiles = import.meta.glob<Omit<LessonMeta, 'moduleId' | 'nn' | 'key'>>('./content/*/[0-9][0-9]-*.json', {
-  eager: true,
-  query: '?meta',
-  import: 'default',
-});
-const lessonLoaders = import.meta.glob<Lesson>('./content/*/[0-9][0-9]-*.json', { import: 'default' });
+import { lang } from './i18n';
+
+// English lives in ./content, the Russian translation in ./content-ru (same
+// folder and file names, same ids). The language is picked once per page load
+// (switching reloads the page); anything not yet translated falls back to English.
+const moduleFilesEn = import.meta.glob<ModuleMeta>('./content/*/module.json', { eager: true, import: 'default' });
+const moduleFilesRu = import.meta.glob<ModuleMeta>('./content-ru/*/module.json', { eager: true, import: 'default' });
+type Meta = Omit<LessonMeta, 'moduleId' | 'nn' | 'key'>;
+const metaFilesEn = import.meta.glob<Meta>('./content/*/[0-9][0-9]-*.json', { eager: true, query: '?meta', import: 'default' });
+const metaFilesRu = import.meta.glob<Meta>('./content-ru/*/[0-9][0-9]-*.json', { eager: true, query: '?meta', import: 'default' });
+const lessonLoadersEn = import.meta.glob<Lesson>('./content/*/[0-9][0-9]-*.json', { import: 'default' });
+const lessonLoadersRu = import.meta.glob<Lesson>('./content-ru/*/[0-9][0-9]-*.json', { import: 'default' });
+
+const RU = lang === 'ru';
+/** Path of the Russian twin of an English content file. */
+const ruPath = (path: string) => path.replace('./content/', './content-ru/');
 
 const pathParts = (path: string) => {
   const m = /\.\/content\/([^/]+)\/(\d{2})-([^/]+)\.json$/.exec(path);
@@ -34,22 +43,25 @@ const pathParts = (path: string) => {
 
 const loaderByKey = new Map<string, () => Promise<Lesson>>();
 
-export const modules: ModuleEntry[] = Object.entries(moduleFiles)
-  .map(([path, m]) => {
+export const modules: ModuleEntry[] = Object.entries(moduleFilesEn)
+  .map(([path, en]) => {
+    const m = (RU && moduleFilesRu[ruPath(path)]) || en;
     const folder = path.split('/')[2];
-    return { ...m, id: m.id ?? folder, lessons: [] as LessonMeta[] };
+    return { ...m, id: en.id ?? folder, order: en.order, lessons: [] as LessonMeta[] };
   })
   .sort((a, b) => a.order - b.order);
 
-for (const [path, meta] of Object.entries(metaFiles)) {
+for (const [path, metaEn] of Object.entries(metaFilesEn)) {
   const p = pathParts(path);
   if (!p) continue;
   const mod = modules.find((m) => m.id === p.moduleId);
   if (!mod) continue;
-  const id = meta.id || p.slug;
+  const ru = RU ? metaFilesRu[ruPath(path)] : undefined;
+  const meta = ru && !ru.broken && ru.id === metaEn.id ? ru : metaEn;
+  const id = metaEn.id || p.slug;
   const key = `${p.moduleId}/${id}`;
   mod.lessons.push({ ...meta, id, moduleId: p.moduleId, nn: p.nn, key });
-  const loader = lessonLoaders[path];
+  const loader = (meta === ru && lessonLoadersRu[ruPath(path)]) || lessonLoadersEn[path];
   if (loader) loaderByKey.set(key, loader);
 }
 for (const m of modules) m.lessons.sort((a, b) => a.nn - b.nn);

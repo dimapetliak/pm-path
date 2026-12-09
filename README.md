@@ -52,3 +52,7 @@ Not deployed yet. With Vercel: `vercel link`, then `npm run build` and `vercel d
 | `src/components/Metrics.tsx` | Metric tiles above the diagram and the "What changed" list |
 | `LESSON_SCHEMA.md` | The lesson format, annotated |
 | `WRITING_GUIDE.md` | Rules for content writers |
+
+## Languages
+
+English (`src/content/`) and Russian (`src/content-ru/`, same file names and ids). The EN / RU switch sits next to the theme toggle; the choice is saved in `localStorage` and the page reloads. Untranslated lessons fall back to English. UI strings live in `src/strings.ts`. Validate Russian with `npm run validate:ru` (or `npm run validate -- --lang=ru <module>`); `npm run build` validates both. Translation rules: `TRANSLATION_BRIEF.md`. Cyrillic text uses Onest as the fallback font.

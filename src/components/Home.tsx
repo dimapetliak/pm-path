@@ -8,15 +8,16 @@ import { href } from '../router';
 import { IsoBadge, LEVEL_LABEL, ProgressRing, useReducedMotion } from './bits';
 import { SceneView, sceneBounds } from './SceneView';
 import { UiIcon } from './UiIcon';
+import { count, num, plural, t } from '../i18n';
 
 // The home page hero diagram: evidence flows to you, decisions flow to the team.
 const HERO: ResolvedScene = {
   nodes: [
-    { id: 'cafes', x: 0.8, y: 3.2, label: '1,200 cafés', kind: 'person', icon: 'users', shape: 'crowd' },
-    { id: 'you', x: 4.4, y: 3.2, label: 'You', icon: 'id-card', kind: 'person', status: 'active' },
-    { id: 'lena', x: 8.0, y: 3.2, label: 'Your team', icon: 'code', kind: 'server' },
+    { id: 'cafes', x: 0.8, y: 3.2, label: t('hero.cafes', { n: 1200 }), kind: 'person', icon: 'users', shape: 'crowd' },
+    { id: 'you', x: 4.4, y: 3.2, label: t('hero.you'), icon: 'id-card', kind: 'person', status: 'active' },
+    { id: 'lena', x: 8.0, y: 3.2, label: t('hero.team'), icon: 'code', kind: 'server' },
     { id: 'app', x: 11.2, y: 3.2, label: 'Shiftly', icon: 'calendar', kind: 'server' },
-    { id: 'data', x: 4.4, y: 7.1, label: 'Analytics', icon: 'chart', kind: 'data' },
+    { id: 'data', x: 4.4, y: 7.1, label: t('hero.data'), icon: 'chart', kind: 'data' },
   ],
   edges: [
     { id: 'cafes>you', from: 'cafes', to: 'you', packet: { kind: 'data' } },
@@ -49,40 +50,39 @@ export function Home() {
         <div className="hero-text">
           <p className="eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
-            For engineers moving into product
+            {t('home.eyebrow')}
           </p>
           <h1>
-            Learn to decide <em>what</em> to build, not only how.
+            {t('home.h1a')}
+            <em>{t('home.h1em')}</em>
+            {t('home.h1b')}
           </h1>
-          <p className="lead">
-            Discovery, strategy, prioritization, execution, metrics and stakeholders, explained plainly and one idea at a time. Every lesson is a short,
-            animated whiteboard story you click through, with a quiz at the end.
-          </p>
-          <ul className="hero-stats" aria-label="Course at a glance">
+          <p className="lead">{t('home.lead')}</p>
+          <ul className="hero-stats" aria-label={t('home.glance')}>
             <li>
-              <b>{modules.length}</b> modules
+              <b>{num(modules.length)}</b> {plural(modules.length, 'module')}
             </li>
             <li>
-              <b>{allLessons.length}</b> lessons
+              <b>{num(allLessons.length)}</b> {plural(allLessons.length, 'lesson')}
             </li>
             <li>
-              <b>{hours >= 1 ? `${hours} h` : `${minutes} min`}</b> in total
+              <b>{hours >= 1 ? t('home.hours', { n: hours }) : t('home.mins', { n: minutes })}</b> {t('home.inTotal')}
             </li>
             <li>
               <b>
                 {done}/{allLessons.length}
               </b>{' '}
-              done
+              {t('home.done')}
             </li>
           </ul>
           {resume && resumeModule && (
             <a className="resume" href={href.lesson(resume.moduleId, resume.id)} data-color={resumeModule.color}>
               <IsoBadge icon={resumeModule.icon} size={44} className="resume-badge" />
               <span className="resume-main">
-                <span className="resume-label">{lastP && last === resume ? 'Continue where you left off' : done ? 'Up next' : 'Start here'}</span>
+                <span className="resume-label">{t(lastP && last === resume ? 'home.continue' : done ? 'home.upNext' : 'home.startHere')}</span>
                 <span className="resume-title">{resume.title}</span>
                 <span className="resume-meta">
-                  {resumeModule.title} · {resume.minutes} min
+                  {resumeModule.title} · {resume.minutes} {t('min')}
                 </span>
               </span>
               <span className="resume-go" aria-hidden="true">
@@ -92,7 +92,7 @@ export function Home() {
           )}
           {intro && resume?.key !== intro.key && (
             <a className="start-here" href={href.lesson(intro.moduleId, intro.id)}>
-              <b>Start here:</b> {intro.title}, the small app every lesson builds on ({intro.minutes} min)
+              <b>{t('home.startHereB')}</b> {t('home.startHereText', { title: intro.title, min: intro.minutes })}
               <UiIcon name="arrow-right" size={15} />
             </a>
           )}
@@ -107,9 +107,9 @@ export function Home() {
       <section aria-labelledby="modules-h">
         <div className="section-head">
           <h2 id="modules-h" className="section-title">
-            The course
+            {t('home.course')}
           </h2>
-          <p className="muted">Take the modules in order, or jump to what your new role needs right now.</p>
+          <p className="muted">{t('home.courseSub')}</p>
         </div>
         <ol className="module-grid">
           {modules.map((m) => {
@@ -129,10 +129,10 @@ export function Home() {
                     {total ? (
                       <>
                         <span className="module-meta">
-                          {total} lessons · {mins} min
+                          {count(total, 'lesson')} · {mins} {t('min')}
                         </span>
                         <span className="module-progress">
-                          <span className="bar small" aria-label={`${doneHere} of ${total} done`}>
+                          <span className="bar small" aria-label={t('home.ofDone', { done: doneHere, total })}>
                             <span style={{ width: `${(doneHere / total) * 100}%` }} />
                           </span>
                           <span className="num">
@@ -141,7 +141,7 @@ export function Home() {
                         </span>
                       </>
                     ) : (
-                      <span className="soon">Coming soon</span>
+                      <span className="soon">{t('home.comingSoon')}</span>
                     )}
                   </span>
                 </a>
@@ -163,24 +163,24 @@ export function ModulePage({ moduleId }: { moduleId: string }) {
   return (
     <div className="page module-page" data-color={m.color}>
       <a className="back-link" href={href.home()}>
-        <UiIcon name="arrow-left" size={16} /> All modules
+        <UiIcon name="arrow-left" size={16} /> {t('mod.all')}
       </a>
       <header className="module-head">
         <IsoBadge icon={m.icon} size={76} className="module-head-badge" />
         <div>
-          <span className="module-kicker">Module {moduleNumber(m)}</span>
+          <span className="module-kicker">{t('side.module', { n: moduleNumber(m) })}</span>
           <h1>{m.title}</h1>
           <p className="lead">{m.summary}</p>
           {m.lessons.length > 0 && (
             <ul className="chips">
               <li className="chip">
-                <UiIcon name="layers" size={14} /> {m.lessons.length} lessons
+                <UiIcon name="layers" size={14} /> {count(m.lessons.length, 'lesson')}
               </li>
               <li className="chip">
-                <UiIcon name="timer" size={14} /> {mins} min
+                <UiIcon name="timer" size={14} /> {mins} {t('min')}
               </li>
               <li className="chip">
-                <UiIcon name="circle-check" size={14} /> {doneHere} done
+                <UiIcon name="circle-check" size={14} /> {t('mod.doneChip', { n: doneHere })}
               </li>
             </ul>
           )}
@@ -190,8 +190,8 @@ export function ModulePage({ moduleId }: { moduleId: string }) {
         <div className="empty-state">
           <UiIcon name="clock" size={22} />
           <div>
-            <p className="empty-title">Lessons are on the way</p>
-            <p className="muted">This module is being written. Check back soon, or continue with another module.</p>
+            <p className="empty-title">{t('mod.emptyTitle')}</p>
+            <p className="muted">{t('mod.emptyText')}</p>
           </div>
         </div>
       ) : (
@@ -206,9 +206,9 @@ export function ModulePage({ moduleId }: { moduleId: string }) {
                     <span className="lesson-row-title">{l.title}</span>
                     <span className="lesson-row-summary">{l.summary}</span>
                     <span className="lesson-row-meta">
-                      <span>{l.minutes} min</span>
+                      <span>{l.minutes} {t('min')}</span>
                       <span>{LEVEL_LABEL[l.level] ?? l.level}</span>
-                      <span>{l.stepCount} steps</span>
+                      <span>{count(l.stepCount, 'step')}</span>
                     </span>
                   </span>
                   <LessonThumb lessonKey={l.key} />
@@ -261,15 +261,15 @@ function LessonThumb({ lessonKey }: { lessonKey: string }) {
   );
 }
 
-export function NotFound({ what }: { what: string }) {
+export function NotFound({ what }: { what: 'module' | 'lesson' }) {
   return (
     <div className="page">
       <div className="empty-state">
         <UiIcon name="search" size={22} />
         <div>
-          <p className="empty-title">That {what} does not exist</p>
+          <p className="empty-title">{t(what === 'module' ? 'nf.module' : 'nf.lesson')}</p>
           <p className="muted">
-            It may have been renamed. <a href={href.home()}>Go to the course home</a>.
+            {t('nf.text')} <a href={href.home()}>{t('nf.home')}</a>.
           </p>
         </div>
       </div>

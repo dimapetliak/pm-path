@@ -3,7 +3,8 @@ import { allLessons, modules, moduleNumber, type LessonMeta } from '../content';
 import { lessonRatio, useProgress } from '../progress';
 import { href, type Route } from '../router';
 import { UiIcon } from './UiIcon';
-import { BrandMark, IsoBadge, ProgressRing, ThemeToggle } from './bits';
+import { BrandMark, IsoBadge, LangSwitch, ProgressRing, ThemeToggle } from './bits';
+import { t } from '../i18n';
 
 export function Sidebar({ route, open, onClose, onCollapse }: { route: Route; open: boolean; onClose: () => void; onCollapse?: () => void }) {
   const progress = useProgress();
@@ -43,36 +44,37 @@ export function Sidebar({ route, open, onClose, onCollapse }: { route: Route; op
   return (
     <>
       <div className={`scrim${open ? ' show' : ''}`} onClick={onClose} aria-hidden="true" />
-      <aside className={`sidebar${open ? ' open' : ''}`} aria-label="Course navigation">
+      <aside className={`sidebar${open ? ' open' : ''}`} aria-label={t('side.nav')}>
         <div className="side-head">
           <a className="brand" href={href.home()} onClick={onClose}>
             <BrandMark />
             <span className="brand-text">
               <span className="brand-name">PM Path</span>
-              <span className="brand-sub">engineer → product manager</span>
+              <span className="brand-sub">{t('side.sub')}</span>
             </span>
           </a>
           <span className="theme-in-side">
+            <LangSwitch />
             <ThemeToggle />
             {onCollapse && (
-              <button type="button" className="icon-btn" onClick={onCollapse} aria-label="Hide sidebar (focus mode)" title="Hide sidebar">
+              <button type="button" className="icon-btn" onClick={onCollapse} aria-label={t('side.hide')} title={t('side.hideTitle')}>
                 <UiIcon name="sidebar" />
               </button>
             )}
           </span>
-          <button type="button" className="icon-btn side-close" onClick={onClose} aria-label="Close menu">
+          <button type="button" className="icon-btn side-close" onClick={onClose} aria-label={t('side.close')}>
             <UiIcon name="x" />
           </button>
         </div>
 
         <div className="side-progress">
           <div className="side-progress-row">
-            <span>Course progress</span>
+            <span>{t('side.progress')}</span>
             <span className="num">
               {done}/{total}
             </span>
           </div>
-          <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label="Lessons completed">
+          <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label={t('side.progressAria')}>
             <span style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
           </div>
         </div>
@@ -81,16 +83,16 @@ export function Sidebar({ route, open, onClose, onCollapse }: { route: Route; op
           <UiIcon name="search" size={16} />
           <input
             type="search"
-            placeholder="Search lessons"
+            placeholder={t('side.search')}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search lessons"
+            aria-label={t('side.search')}
           />
           {!query && <kbd>/</kbd>}
         </label>
 
         <nav className="side-nav">
-          {matches && matches.size === 0 && <p className="side-empty">No lessons match “{query}”.</p>}
+          {matches && matches.size === 0 && <p className="side-empty">{t('side.noMatch', { q: query })}</p>}
           {modules.map((m) => {
             const lessons = matches ? m.lessons.filter((l) => matches.has(l.key)) : m.lessons;
             if (matches && !lessons.length) return null;
@@ -103,19 +105,19 @@ export function Sidebar({ route, open, onClose, onCollapse }: { route: Route; op
                   <a className="side-module-link" href={href.module(m.id)} onClick={onClose}>
                     <IsoBadge icon={m.icon} size={30} className="side-badge" />
                     <span className="side-module-text">
-                      <span className="side-num">Module {moduleNumber(m)}</span>
+                      <span className="side-num">{t('side.module', { n: moduleNumber(m) })}</span>
                       <span className="side-module-title">{m.title}</span>
                     </span>
                   </a>
                   {empty ? (
-                    <span className="soon">Soon</span>
+                    <span className="soon">{t('side.soon')}</span>
                   ) : (
                     <button
                       type="button"
                       className={`icon-btn tiny chev${isOpen ? ' open' : ''}`}
                       onClick={() => toggle(m.id)}
                       aria-expanded={isOpen}
-                      aria-label={`${isOpen ? 'Collapse' : 'Expand'} ${m.title}`}
+                      aria-label={t(isOpen ? 'side.collapse' : 'side.expand', { title: m.title })}
                     >
                       <span className="side-count">
                         {doneHere}/{m.lessons.length}

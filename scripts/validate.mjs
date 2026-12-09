@@ -14,8 +14,11 @@ import {
 import { EDGE_ROUTES, layoutProblems, linkSceneRoutes, NODE_SHAPES, PACKET_KINDS } from '../shared/iso.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const CONTENT = join(ROOT, 'src', 'content');
-const filter = process.argv[2];
+// --lang=ru validates the Russian translation in src/content-ru instead.
+const args = process.argv.slice(2);
+const LANG = (args.find((a) => a.startsWith('--lang=')) || '--lang=en').slice(7);
+const CONTENT = join(ROOT, 'src', LANG === 'en' ? 'content' : `content-${LANG}`);
+const filter = args.find((a) => !a.startsWith('--'));
 
 const KNOWN_MODULES = {
   foundations: 1, discovery: 2, strategy: 3, prioritization: 4, execution: 5, metrics: 6, stakeholders: 7, 'ai-pm': 8, interviews: 9,

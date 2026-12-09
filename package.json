@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/validate.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/validate.mjs && node scripts/validate.mjs --lang=ru && tsc --noEmit && vite build",
     "preview": "vite preview",
     "validate": "node scripts/validate.mjs",
+    "validate:ru": "node scripts/validate.mjs --lang=ru",
     "typecheck": "tsc --noEmit",
     "qa": "node scripts/qa-audit.mjs"
   },
@@ -17,6 +18,7 @@
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
     "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/onest": "^5.3.2",
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

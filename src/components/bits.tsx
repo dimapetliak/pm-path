@@ -2,19 +2,20 @@ import { useEffect, useState } from 'react';
 import { UiIcon } from './UiIcon';
 import { ICONS } from '../../shared/schema.js';
 import { UI_ICONS } from '../uiIcons';
+import { LANGS, lang, setLang, t } from '../i18n';
 
 export function ProgressRing({ ratio, done, size = 18 }: { ratio: number; done?: boolean; size?: number }) {
   const r = size / 2 - 2;
   const c = 2 * Math.PI * r;
   if (done) {
     return (
-      <span className="ring done" style={{ width: size, height: size }} aria-label="Completed">
+      <span className="ring done" style={{ width: size, height: size }} aria-label={t('ring.done')}>
         <UiIcon name="check" size={size - 6} />
       </span>
     );
   }
   return (
-    <svg className="ring" width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-label={ratio > 0 ? 'In progress' : 'Not started'}>
+    <svg className="ring" width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-label={t(ratio > 0 ? 'ring.started' : 'ring.new')}>
       <circle className="ring-track" cx={size / 2} cy={size / 2} r={r} />
       {ratio > 0 && (
         <circle
@@ -61,26 +62,47 @@ export function ThemeToggle() {
     window.dispatchEvent(new Event('pmpath:theme'));
   };
   return (
-    <button type="button" className="icon-btn" onClick={flip} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`} title="Toggle dark mode">
+    <button type="button" className="icon-btn" onClick={flip} aria-label={t(theme === 'dark' ? 'theme.toLight' : 'theme.toDark')} title={t('theme.title')}>
       <UiIcon name={theme === 'dark' ? 'sun' : 'moon'} />
     </button>
   );
 }
 
+/** EN / RU switch. Switching saves the choice and reloads, so lessons and interface change together. */
+export function LangSwitch() {
+  return (
+    <div className="lang-switch" role="group" aria-label={t('lang.label')}>
+      {LANGS.map((l) => (
+        <button
+          key={l}
+          type="button"
+          className={`lang-opt${l === lang ? ' on' : ''}`}
+          aria-pressed={l === lang}
+          lang={l}
+          title={l === 'en' ? 'English' : 'Русский'}
+          onClick={() => setLang(l)}
+        >
+          {l.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export const CHAPTER_LABEL: Record<string, string> = {
-  setup: 'Where we are',
-  problem: 'The problem',
-  idea: 'The idea',
-  how: 'How it works',
-  example: 'Example',
-  'watch-out': 'Watch out',
-  recap: 'Recap',
+  setup: t('ch.setup'),
+  problem: t('ch.problem'),
+  idea: t('ch.idea'),
+  how: t('ch.how'),
+  example: t('ch.example'),
+  'watch-out': t('ch.watch-out'),
+  recap: t('ch.recap'),
 };
 
 export const LEVEL_LABEL: Record<string, string> = {
-  beginner: 'Beginner',
-  intermediate: 'Intermediate',
-  advanced: 'Advanced',
+  beginner: t('lvl.beginner'),
+  intermediate: t('lvl.intermediate'),
+  advanced: t('lvl.advanced'),
 };
 
 /**

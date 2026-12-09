@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { t } from '../i18n';
 import { ICONS } from '../../shared/schema.js';
 import type { Packet, ResolvedScene, SceneEdge, SceneNode, SceneNote, SceneZone } from '../../shared/schema.js';
 import {
@@ -575,7 +576,7 @@ function NamePlate({ n, L, leaving, delay, badge }: { n: SceneNode; L: NodeLayou
       className={`iso-plate kind-${kindOf(n)} ${st(n.status)}${leaving ? ' leaving' : ''}`}
       data-node={n.id}
       role="img"
-      aria-label={`${n.label}${n.status && n.status !== 'normal' ? ` (${n.status})` : ''}${pill ? `, ${pill.text}` : ''}`}
+      aria-label={`${n.label}${n.status && n.status !== 'normal' ? ` (${statusText(n.status)})` : ''}${pill ? `, ${pill.text}` : ''}`}
       style={{ ['--d' as string]: `${delay}s` }}
     >
       <g transform={`translate(${c.x},${c.y})`}>
@@ -821,6 +822,18 @@ function NoteBubble({ n, anchor, r, attached, leaving, delay }: { n: SceneNote; 
 }
 
 // ------------------------------------------------------------------ legend
+// PACKET_MEANING (shared/iso.js) stays English for the validator; the legend is translated here.
+const PACKET_LABEL: Record<string, string> = {
+  request: t('pk.request'),
+  response: t('pk.response'),
+  data: t('pk.data'),
+  secret: t('pk.secret'),
+  job: t('pk.job'),
+  error: t('pk.error'),
+};
+const STATUS_KEY = { ok: 'st.ok', warn: 'st.warn', error: 'st.error', active: 'st.active', dim: 'st.dim' } as const;
+const statusText = (s: string) => (s in STATUS_KEY ? t(STATUS_KEY[s as keyof typeof STATUS_KEY]) : s);
+
 /** One legend under the diagram: what the packet colours mean (only kinds in this step), and line styles. */
 function Legend({ scene }: { scene: ResolvedScene }) {
   const kinds = new Set<string>();
@@ -835,23 +848,23 @@ function Legend({ scene }: { scene: ResolvedScene }) {
   }
   if (!kinds.size && !styles.size) return null;
   return (
-    <ul className="scene-legend" aria-label="Diagram legend">
+    <ul className="scene-legend" aria-label={t('scene.legend')}>
       {PACKET_KINDS.filter((k) => kinds.has(k)).map((k) => (
         <li key={k}>
           <span className={`lg-dot pk-${k}`} aria-hidden="true" />
-          {(PACKET_MEANING as Record<string, string>)[k]}
+          {PACKET_LABEL[k] ?? (PACKET_MEANING as Record<string, string>)[k]}
         </li>
       ))}
       {styles.has('dashed') && (
         <li>
           <span className="lg-line dashed" aria-hidden="true" />
-          optional / later
+          {t('scene.dashed')}
         </li>
       )}
       {styles.has('dotted') && (
         <li>
           <span className="lg-line dotted" aria-hidden="true" />
-          background link
+          {t('scene.dotted')}
         </li>
       )}
     </ul>
@@ -1023,7 +1036,7 @@ export function SceneView({
       preserveAspectRatio="xMidYMid meet"
       style={frame === 'content' ? { aspectRatio: `${bounds.w} / ${bounds.h}` } : undefined}
       role="img"
-      aria-label={caption ? `${caption}. Shows: ${describe}` : `Diagram showing: ${describe}`}
+      aria-label={caption ? t('scene.shows', { caption, list: describe }) : t('scene.showing', { list: describe })}
     >
       {content}
     </svg>
@@ -1052,20 +1065,20 @@ export function SceneView({
           {controls && (
             <div className="scene-tools">
               {narrow && (
-                <button type="button" className="tool-btn" onClick={() => setExpanded(true)} aria-label="Open the diagram full screen">
+                <button type="button" className="tool-btn" onClick={() => setExpanded(true)} aria-label={t('scene.openFull')}>
                   <UiIcon name="expand" size={15} />
-                  <span className="tool-text">{zoomedIn ? 'Whole diagram' : 'Expand'}</span>
+                  <span className="tool-text">{t(zoomedIn ? 'scene.whole' : 'scene.expand')}</span>
                 </button>
               )}
               {!reduced && (
                 <>
-                  <button type="button" className="tool-btn" onClick={doReplay} aria-label="Replay this step">
+                  <button type="button" className="tool-btn" onClick={doReplay} aria-label={t('scene.replayAria')}>
                     <UiIcon name="rotate-ccw" size={15} />
-                    <span className="tool-text">Replay</span>
+                    <span className="tool-text">{t('scene.replay')}</span>
                   </button>
-                  <button type="button" className="tool-btn" onClick={togglePause} aria-pressed={paused} aria-label={paused ? 'Play the animation' : 'Pause the animation'}>
+                  <button type="button" className="tool-btn" onClick={togglePause} aria-pressed={paused} aria-label={t(paused ? 'scene.playAria' : 'scene.pauseAria')}>
                     <UiIcon name={paused ? 'play' : 'pause'} size={15} />
-                    <span className="tool-text">{paused ? 'Play' : 'Pause'}</span>
+                    <span className="tool-text">{t(paused ? 'scene.play' : 'scene.pause')}</span>
                   </button>
                 </>
               )}
@@ -1096,16 +1109,16 @@ function FullScreen({ s, prevScene, reduced, b, focus, onClose, caption }: { s: 
     return () => window.removeEventListener('keydown', onKey);
   }, [b, focus, onClose]);
   return (
-    <div className="scene-full" role="dialog" aria-modal="true" aria-label="Diagram, full screen">
+    <div className="scene-full" role="dialog" aria-modal="true" aria-label={t('scene.fullAria')}>
       <div className="scene-full-bar">
-        <span className="scene-full-hint">Drag to look around</span>
+        <span className="scene-full-hint">{t('scene.drag')}</span>
         <button type="button" className="tool-btn" onClick={onClose} autoFocus>
           <UiIcon name="x" size={15} />
-          <span className="tool-text">Close</span>
+          <span className="tool-text">{t('scene.close')}</span>
         </button>
       </div>
       <div className="scene-full-scroll" ref={scroller}>
-        <svg className="scene-svg" width={b.w * k} height={b.h * k} viewBox={`${b.x} ${b.y} ${b.w} ${b.h}`} role="img" aria-label={caption ?? 'Diagram'}>
+        <svg className="scene-svg" width={b.w * k} height={b.h * k} viewBox={`${b.x} ${b.y} ${b.w} ${b.h}`} role="img" aria-label={caption ?? t('scene.diagram')}>
           <SceneContent s={s} prevScene={prevScene} reduced={reduced} view={b} />
         </svg>
       </div>

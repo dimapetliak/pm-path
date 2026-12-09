@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CodeSnippet } from '../../shared/schema.js';
+import { t } from '../i18n';
 
 // A deliberately tiny highlighter: comments, strings, numbers, keywords,
 // JSON keys and HTTP header names. Good enough for teaching snippets.
@@ -105,15 +106,15 @@ export function CodeBlock({ snippet }: { snippet: CodeSnippet }) {
           <i />
           <i />
         </span>
-        <span className="code-name">{snippet.filename ?? 'snippet'}</span>
+        <span className="code-name">{snippet.filename ?? t('code.snippet')}</span>
         {more && (
           <span className="code-more" aria-hidden="true">
-            scroll →
+            {t('code.scroll')}
           </span>
         )}
         <span className="code-lang">{snippet.language}</span>
-        <button type="button" className={`code-copy${copied ? ' done' : ''}`} onClick={copy} aria-label="Copy code">
-          {copied ? 'Copied' : 'Copy'}
+        <button type="button" className={`code-copy${copied ? ' done' : ''}`} onClick={copy} aria-label={t('code.copyAria')}>
+          {t(copied ? 'code.copied' : 'code.copy')}
         </button>
       </div>
       <div className={`code-body${more ? ' more' : ''}`}>

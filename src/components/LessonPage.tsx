@@ -12,6 +12,7 @@ import { SceneView, sceneBounds } from './SceneView';
 import { linkSceneRoutes } from '../../shared/iso.js';
 import { UiIcon } from './UiIcon';
 import { NotFound } from './Home';
+import { count, t } from '../i18n';
 
 export function LessonPage({ moduleId, lessonId, at }: { moduleId: string; lessonId: string; at?: string }) {
   const meta = findLesson(moduleId, lessonId);
@@ -32,7 +33,7 @@ export function LessonPage({ moduleId, lessonId, at }: { moduleId: string; lesso
   }, [meta]);
 
   if (!meta) return <NotFound what="lesson" />;
-  if (error) return <div className="page"><p className="muted">Could not load this lesson: {error}</p></div>;
+  if (error) return <div className="page"><p className="muted">{t('lesson.loadError', { error })}</p></div>;
   if (!lesson) return <div className="page lesson-loading" aria-busy="true" />;
   return <LessonPlayer key={meta.key} meta={meta} lesson={lesson} at={at} />;
 }
@@ -110,7 +111,7 @@ function LessonPlayer({ meta, lesson, at }: { meta: LessonMeta; lesson: Lesson; 
     <GlossaryProvider glossary={lesson.glossary}>
       <div className={`lesson${pos === 'intro' ? ' is-intro' : ''}`} data-color={mod.color}>
         <header className="lesson-head">
-          <a className="lesson-badge-link" href={href.module(mod.id)} aria-label={`Module ${moduleNumber(mod)}: ${mod.title}`}>
+          <a className="lesson-badge-link" href={href.module(mod.id)} aria-label={`${t('side.module', { n: moduleNumber(mod) })}: ${mod.title}`}>
             <IsoBadge icon={mod.icon} size={40} />
           </a>
           <div className="lesson-head-text">
@@ -119,21 +120,21 @@ function LessonPlayer({ meta, lesson, at }: { meta: LessonMeta; lesson: Lesson; 
                 <span className="crumb-num">{moduleNumber(mod)}</span> <span className="crumb-text">{mod.title}</span>
               </a>
               <UiIcon name="chevron-right" size={13} />
-              <span className="crumb-lesson">Lesson {String(meta.nn).padStart(2, '0')}</span>
+              <span className="crumb-lesson">{t('lesson.n', { n: String(meta.nn).padStart(2, '0') })}</span>
             </div>
             <p className="lesson-head-title" aria-current="page">
               {lesson.title}
             </p>
           </div>
-          <ul className="chips lesson-chips" aria-label="About this lesson">
+          <ul className="chips lesson-chips" aria-label={t('lesson.about')}>
             <li className="chip">
-              <UiIcon name="timer" size={14} /> {lesson.minutes} min
+              <UiIcon name="timer" size={14} /> {lesson.minutes} {t('min')}
             </li>
             <li className="chip">
               <UiIcon name="level" size={14} /> {LEVEL_LABEL[lesson.level] ?? lesson.level}
             </li>
             <li className="chip">
-              <UiIcon name="steps" size={14} /> {n} steps
+              <UiIcon name="steps" size={14} /> {count(n, 'step')}
             </li>
           </ul>
           {pos !== 'intro' && (
@@ -188,8 +189,8 @@ function Intro({ lesson, meta, resumeAt, completed, onStart, preview }: { lesson
     <div className={`intro${preview ? ' has-preview' : ''}`}>
       <div className="intro-text">
       <p className="eyebrow">
-        Lesson {String(meta.nn).padStart(2, '0')}
-        {completed && <span className="pill ok">Completed</span>}
+        {t('lesson.n', { n: String(meta.nn).padStart(2, '0') })}
+        {completed && <span className="pill ok">{t('lesson.completed')}</span>}
       </p>
       <h1 tabIndex={-1} data-step-heading>
         {lesson.title}
@@ -197,10 +198,10 @@ function Intro({ lesson, meta, resumeAt, completed, onStart, preview }: { lesson
       <p className="lead">{lesson.summary}</p>
       <ul className="chips intro-meta">
         <li className="chip">
-          <UiIcon name="timer" size={14} /> {lesson.minutes} min
+          <UiIcon name="timer" size={14} /> {lesson.minutes} {t('min')}
         </li>
         <li className="chip">
-          <UiIcon name="steps" size={14} /> {n} steps + quiz
+          <UiIcon name="steps" size={14} /> {t('lesson.plusQuiz', { steps: count(n, 'step') })}
         </li>
         <li className="chip">
           <UiIcon name="level" size={14} /> {LEVEL_LABEL[lesson.level] ?? lesson.level}
@@ -208,7 +209,7 @@ function Intro({ lesson, meta, resumeAt, completed, onStart, preview }: { lesson
       </ul>
       {meta.key !== STORY_INTRO_KEY && isModuleOpener(meta) && <StoryLink />}
       <div className="learn">
-        <h2>You will learn</h2>
+        <h2>{t('lesson.learn')}</h2>
         <ul>
           {lesson.youWillLearn.map((t, i) => (
             <li key={i}>
@@ -220,7 +221,11 @@ function Intro({ lesson, meta, resumeAt, completed, onStart, preview }: { lesson
       </div>
       <div className="intro-actions">
         <button type="button" className="btn primary" onClick={() => onStart(resuming ? resumeAt! : 0)}>
-          {resuming ? `Resume at ${resumeAt! < n ? `step ${resumeAt! + 1}` : resumeAt === n ? 'the quiz' : 'the recap'}` : completed ? 'Review lesson' : 'Start lesson'}
+          {resuming
+            ? resumeAt! < n
+              ? t('lesson.resumeStep', { n: resumeAt! + 1 })
+              : t(resumeAt === n ? 'lesson.resumeQuiz' : 'lesson.resumeRecap')
+            : t(completed ? 'lesson.review' : 'lesson.start')}
           <UiIcon name="arrow-right" size={16} />
         </button>
         {resuming && (
@@ -232,12 +237,12 @@ function Intro({ lesson, meta, resumeAt, completed, onStart, preview }: { lesson
               onStart(0);
             }}
           >
-            Start over
+            {t('lesson.startOver')}
           </button>
         )}
       </div>
       <p className="hint">
-        Tip: use <kbd>←</kbd> <kbd>→</kbd> to move between steps. Underlined words show a definition.
+        {t('lesson.tipA')} <kbd>←</kbd> <kbd>→</kbd>{t('lesson.tipB')}
       </p>
       </div>
       {preview && <div className="intro-preview">{preview}</div>}
@@ -251,7 +256,7 @@ function StepText({ step, index, total }: { step: Step; index: number; total: nu
       <p className="step-eyebrow">
         <span className={`chapter ch-${step.chapter}`}>{CHAPTER_LABEL[step.chapter] ?? step.chapter}</span>
         <span className="step-count">
-          Step {index + 1} <span className="of">of {total}</span>
+          {t('lesson.stepOf', { n: index + 1 })} <span className="of">{t('lesson.of', { total })}</span>
         </span>
       </p>
       <h2 className="step-title" tabIndex={-1} data-step-heading>
@@ -289,7 +294,7 @@ function StoryLink() {
         <UiIcon name="sparkle" size={16} />
       </span>
       <span>
-        <b>New here? Meet Shiftly first.</b> The small app every lesson builds on, introduced piece by piece ({intro.minutes} min).
+        <b>{t('lesson.storyB')}</b> {t('lesson.storyText', { min: intro.minutes })}
       </span>
       <UiIcon name="arrow-right" size={16} />
     </a>
@@ -298,20 +303,20 @@ function StoryLink() {
 
 const CALLOUT_ICON: Record<string, string> = { tip: 'sparkles', warn: 'octagon-alert', analogy: 'bulb', 'engineer': 'terminal' };
 const CALLOUT_TITLE: Record<string, string> = {
-  tip: 'Tip',
-  warn: 'Watch out',
-  analogy: 'Think of it like this',
-  'engineer': 'Engineer instinct vs PM instinct',
+  tip: t('co.tip'),
+  warn: t('co.warn'),
+  analogy: t('co.analogy'),
+  engineer: t('co.engineer'),
 };
 
 function Controls({ pos, steps, furthest, onGo }: { pos: number; steps: Step[]; furthest: number; onGo: (p: number | 'intro') => void }) {
   const n = steps.length;
   const items = [
-    ...steps.map((s, i) => ({ full: `Step ${i + 1}: ${s.title}`, short: s.title.replace(/<[^>]+>/g, ''), kind: 'step', num: String(i + 1) })),
-    { full: 'Quiz', short: 'Quiz', kind: 'quiz', num: '' },
-    { full: 'Recap', short: 'Recap', kind: 'recap', num: '' },
+    ...steps.map((s, i) => ({ full: t('lesson.stepFull', { n: i + 1, title: s.title.replace(/<[^>]+>/g, '') }), short: s.title.replace(/<[^>]+>/g, ''), kind: 'step', num: String(i + 1) })),
+    { full: t('ctl.quiz'), short: t('ctl.quiz'), kind: 'quiz', num: '' },
+    { full: t('ctl.recap'), short: t('ctl.recap'), kind: 'recap', num: '' },
   ];
-  const nextLabel = pos < n - 1 ? 'Next' : pos === n - 1 ? 'Quiz' : pos === n ? 'Recap' : null;
+  const nextLabel = pos < n - 1 ? t('ctl.next') : pos === n - 1 ? t('ctl.quiz') : pos === n ? t('ctl.recap') : null;
   const railRef = useRef<HTMLOListElement>(null);
   useEffect(() => {
     const rail = railRef.current;
@@ -321,10 +326,10 @@ function Controls({ pos, steps, furthest, onGo }: { pos: number; steps: Step[]; 
   }, [pos]);
   const ratio = Math.max(0, Math.min(pos, items.length - 1)) / Math.max(1, items.length - 1);
   return (
-    <nav className="controls" aria-label="Lesson steps">
+    <nav className="controls" aria-label={t('lesson.steps')}>
       <button type="button" className="btn ghost ctrl-back" onClick={() => onGo(pos === 0 ? 'intro' : pos - 1)} aria-keyshortcuts="ArrowLeft">
         <UiIcon name="arrow-left" size={16} />
-        <span className="ctrl-text">Back</span>
+        <span className="ctrl-text">{t('ctl.back')}</span>
       </button>
       <ol className="timeline" ref={railRef} style={{ ['--done' as string]: ratio, ['--count' as string]: items.length }}>
         {items.map((it, i) => (
@@ -363,12 +368,12 @@ function Quiz({ lesson, lessonKey, total }: { lesson: Lesson; lessonKey: string;
   };
   return (
     <section className="quiz" aria-labelledby="quiz-h">
-      <p className="eyebrow">Check yourself</p>
+      <p className="eyebrow">{t('quiz.eyebrow')}</p>
       <h2 id="quiz-h" tabIndex={-1} data-step-heading>
-        Quick quiz
+        {t('quiz.title')}
       </h2>
       <p className="muted">
-        {lesson.quiz.length} questions. Pick one answer each; you will see why each option is right or wrong.
+        {t('quiz.intro', { questions: count(lesson.quiz.length, 'question') })}
       </p>
       {lesson.quiz.map((q, qi) => {
         const picked = answers[qi];
@@ -394,13 +399,13 @@ function Quiz({ lesson, lessonKey, total }: { lesson: Lesson; lessonKey: string;
                     </button>
                     {done && (picked === oi || o.correct) && (
                       <p className="why">
-                        <b>{o.correct ? (picked === oi ? 'Correct. ' : 'Right answer. ') : 'Not quite. '}</b>
+                        <b>{t(o.correct ? (picked === oi ? 'quiz.correct' : 'quiz.right') : 'quiz.wrong')}</b>
                         <Rich html={o.why} />
                       </p>
                     )}
                     {done && picked !== oi && !o.correct && (
                       <details className="why-more">
-                        <summary>Why not this one?</summary>
+                        <summary>{t('quiz.whyNot')}</summary>
                         <Rich html={o.why} as="p" />
                       </details>
                     )}
@@ -415,19 +420,19 @@ function Quiz({ lesson, lessonKey, total }: { lesson: Lesson; lessonKey: string;
         {answered === lesson.quiz.length ? (
           <>
             <span className="score">
-              {score === lesson.quiz.length ? 'All correct.' : `${score} of ${lesson.quiz.length} correct.`}
+              {score === lesson.quiz.length ? t('quiz.all') : t('quiz.score', { score, total: lesson.quiz.length })}
             </span>
             <button
               type="button"
               className="btn ghost small"
               onClick={() => updateLesson(lessonKey, { total, quiz: {} })}
             >
-              <UiIcon name="refresh" size={14} /> Try again
+              <UiIcon name="refresh" size={14} /> {t('quiz.retry')}
             </button>
           </>
         ) : (
           <span className="muted">
-            {answered} of {lesson.quiz.length} answered
+            {t('quiz.answered', { n: answered, total: lesson.quiz.length })}
           </span>
         )}
       </div>
@@ -443,9 +448,9 @@ function Recap({ lesson, meta }: { lesson: Lesson; meta: LessonMeta }) {
   const quizLeft = lesson.quiz.length - Object.keys(lp?.quiz ?? {}).length;
   return (
     <section className="recap" aria-labelledby="recap-h">
-      <p className="eyebrow">Recap</p>
+      <p className="eyebrow">{t('recap.eyebrow')}</p>
       <h2 id="recap-h" tabIndex={-1} data-step-heading>
-        Key takeaways
+        {t('recap.title')}
       </h2>
       <ol className="takeaways">
         {lesson.takeaways.map((t, i) => (
@@ -463,32 +468,32 @@ function Recap({ lesson, meta }: { lesson: Lesson; meta: LessonMeta }) {
                 <UiIcon name="check" size={18} />
               </span>
               <div>
-                <p className="complete-title">Lesson complete</p>
-                <p className="muted">Saved on this device.</p>
+                <p className="complete-title">{t('recap.complete')}</p>
+                <p className="muted">{t('recap.saved')}</p>
               </div>
             </div>
             <div className="complete-actions">
               {next ? (
                 <a className="btn primary" href={href.lesson(next.moduleId, next.id)}>
-                  Next: {next.title}
+                  {t('recap.next', { title: next.title })}
                   <UiIcon name="arrow-right" size={16} />
                 </a>
               ) : (
                 <a className="btn primary" href={href.home()}>
-                  Back to all modules
+                  {t('recap.backAll')}
                 </a>
               )}
               <button type="button" className="btn ghost small" onClick={() => updateLesson(meta.key, { total: lesson.steps.length, completed: false })}>
-                Mark as not done
+                {t('recap.undo')}
               </button>
             </div>
           </>
         ) : (
           <>
             <div>
-              <p className="complete-title">Done with this lesson?</p>
+              <p className="complete-title">{t('recap.doneQ')}</p>
               <p className="muted">
-                {quizLeft > 0 ? `You skipped ${quizLeft} quiz ${quizLeft === 1 ? 'question' : 'questions'}. You can still mark it complete.` : 'Mark it complete to track your progress.'}
+                {quizLeft > 0 ? t('recap.skipped', { questions: count(quizLeft, 'quizQuestion') }) : t('recap.markHint')}
               </p>
             </div>
             <button
@@ -496,7 +501,7 @@ function Recap({ lesson, meta }: { lesson: Lesson; meta: LessonMeta }) {
               className="btn primary"
               onClick={() => updateLesson(meta.key, { total: lesson.steps.length, completed: true, completedAt: new Date().toISOString() })}
             >
-              <UiIcon name="check" size={16} /> Mark complete
+              <UiIcon name="check" size={16} /> {t('recap.mark')}
             </button>
           </>
         )}

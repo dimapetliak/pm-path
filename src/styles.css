@@ -5,8 +5,8 @@
    ========================================================================== */
 
 :root {
-  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --font: 'Instrument Sans Variable', 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Onest Variable', ui-sans-serif, system-ui, sans-serif;
+  --font: 'Instrument Sans Variable', 'Instrument Sans', 'Onest Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
 
   --bg: #f1eadd;
@@ -478,6 +478,53 @@ kbd {
   display: flex;
   align-items: center;
   gap: 2px;
+}
+
+/* EN / RU segmented switch (sidebar header, phone top bar) */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  margin-right: 4px;
+  border-radius: 9px;
+  border: 1.5px solid var(--line-2);
+  background: var(--surface);
+  box-shadow: 0 2px 0 var(--line);
+}
+.lang-opt {
+  height: 24px;
+  min-width: 28px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.lang-opt:hover {
+  color: var(--ink);
+  background: var(--hover);
+}
+.lang-opt.on {
+  background: var(--ink);
+  color: var(--bg);
+  cursor: default;
+}
+.lang-opt:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 .sidebar {
   display: flex;

@@ -4,7 +4,8 @@ import { href, useRoute } from './router';
 import { Sidebar } from './components/Sidebar';
 import { Home, ModulePage } from './components/Home';
 import { LessonPage } from './components/LessonPage';
-import { BrandMark, ThemeToggle } from './components/bits';
+import { BrandMark, LangSwitch, ThemeToggle } from './components/bits';
+import { t } from './i18n';
 import { UiIcon } from './components/UiIcon';
 
 export function App() {
@@ -32,8 +33,8 @@ export function App() {
 
   useEffect(() => {
     const parts = ['PM Path'];
-    if (route.name === 'module') parts.unshift(findModule(route.moduleId)?.title ?? 'Module');
-    if (route.name === 'lesson') parts.unshift(findLesson(route.moduleId, route.lessonId)?.title ?? 'Lesson');
+    if (route.name === 'module') parts.unshift(findModule(route.moduleId)?.title ?? t('app.module'));
+    if (route.name === 'lesson') parts.unshift(findLesson(route.moduleId, route.lessonId)?.title ?? t('app.lesson'));
     document.title = parts.join(' · ');
   }, [route]);
 
@@ -60,17 +61,17 @@ export function App() {
   return (
     <div className={`app${sideHidden ? ' side-hidden' : ''}${inLesson ? ' in-lesson' : ''}`}>
       <a className="skip" href="#main">
-        Skip to content
+        {t('app.skip')}
       </a>
       <Sidebar route={route} open={menu} onClose={() => setMenu(false)} onCollapse={inLesson ? toggleSide : undefined} />
       <div className="main" id="main">
         {sideHidden && (
-          <button type="button" className="icon-btn side-open-btn" onClick={toggleSide} aria-label="Show course sidebar" title="Show sidebar">
+          <button type="button" className="icon-btn side-open-btn" onClick={toggleSide} aria-label={t('app.showSidebar')} title={t('app.showSidebarTitle')}>
             <UiIcon name="sidebar" />
           </button>
         )}
         <div className="topbar">
-          <button type="button" className="icon-btn menu-btn" onClick={() => setMenu(true)} aria-label="Open course menu">
+          <button type="button" className="icon-btn menu-btn" onClick={() => setMenu(true)} aria-label={t('app.openMenu')}>
             <UiIcon name="menu" />
           </button>
           <a className="topbar-brand" href={href.home()}>
@@ -78,6 +79,7 @@ export function App() {
             PM Path
           </a>
           <div className="topbar-right">
+            <LangSwitch />
             <ThemeToggle />
           </div>
         </div>

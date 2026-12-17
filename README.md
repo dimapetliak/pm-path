@@ -33,7 +33,7 @@ To add a module, create a folder with a `module.json`.
 
 ## Deploy
 
-Not deployed yet. With Vercel: `vercel link`, then `npm run build` and `vercel deploy --prod --yes`. `vercel.json` already sets the build command and output folder.
+Published on GitHub Pages by `.github/workflows/pages.yml` on every push to master: https://dimapetliak.github.io/pm-path/ . Alternatively, with Vercel: `vercel link`, then `npm run build` and `vercel deploy --prod --yes`. `vercel.json` already sets the build command and output folder.
 
 ## Where things live
 
